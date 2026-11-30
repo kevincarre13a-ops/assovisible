@@ -35,13 +35,15 @@ Toutes les images sont hébergées avec le site, dans `public/img/` :
 - `club/` : photos des albums du club (voyages 2024 et 2025) ;
 - `activites/` : images issues des contenus du club (vidéo informatique, séjour vélo) ;
 - `illustrations/` : photos libres de droits (Unsplash) affichées avec la mention « Photo d'illustration », à remplacer par des photos des séances dès qu'elles existent ;
-- `logo-cli.png` et `logo-cli@2x.png` : le logo du club sur fond transparent.
+- `fond/chaine-des-puys.jpg` : image de fond (plein écran sur l'accueil, en dégradé dans les coins des autres pages). Photo provisoire : la remplacer par celle du club en gardant le même nom (versions `-m.jpg` et `.jpg`) ;
+- `logo-cli.png` et `logo-cli@2x.png` : le logo officiel du club ;
+- `logo-ville-issoire.png` : le logo de la Ville d'Issoire (pied de page, sans lien).
 
 Chaque photo existe en deux tailles : `nom-m.jpg` (720 px) et `nom.jpg` (1600 px). Dans les données, on écrit le chemin sans extension, par exemple `"club/der24-25"`.
 Pour remplacer une illustration par une vraie photo : déposer les deux fichiers dans `public/img/…`, mettre le chemin dans `photos` de l'activité et passer `"illustration"` à `false`.
 
 ## Couleurs
-Les couleurs des thèmes sont celles du logo (`data/themes.json`) : rouge (Convivialité), orange (Solidarité, mélange du rouge et du jaune du logo), vert (Sorties), jaune (Ateliers), bleu (Nouvelles technologies). Chaque thème a une couleur vive (`couleur`), une version foncée lisible pour le texte (`fonce`) et une teinte claire (`teinte`).
+La charte n'utilise que les 4 couleurs du logo (`data/themes.json`) : rouge `#D85436` (Convivialité), bleu `#0096D8` (Solidarité et Nouvelles technologies), vert `#54BA4E` (Sorties), jaune `#FCC02A` (Ateliers). Chaque thème a une couleur vive (`couleur`), une version foncée lisible pour le texte (`fonce`) et une teinte claire (`teinte`).
 
 ## Fabriquer le site
 ```
@@ -50,5 +52,12 @@ node build.mjs
 Écrit les pages dans `dist/`. Netlify exécute cette commande à chaque déploiement (`netlify.toml`).
 
 ## Formulaire de contact
-Le formulaire utilise Netlify Forms (nom : `contact`). Pour recevoir un e-mail à chaque message :
-Netlify → Forms → contact → Settings & usage → Form notifications.
+Le formulaire utilise Netlify Forms. Chaque choix de la liste « Activité concernée » correspond à un formulaire distinct, `contact-<clé>` (liste dans `data/contacts.json`) : « Une question générale » → `contact-secretariat`, Gymnastique → `contact-gymnastique`, etc.
+Pour que chaque message arrive chez le bon responsable : Netlify → Forms → `contact-<clé>` → Settings & usage → Form notifications → Email notification, avec l'adresse du responsable (adresses o2switch à venir). Noter l'adresse dans le champ `email` de `data/contacts.json` pour garder la trace.
+Pour ajouter ou modifier un choix : éditer `data/contacts.json` (la clé d'une activité doit être son slug pour que le bouton « Venir essayer » la présélectionne).
+
+## Équipe (page Le club)
+`data/equipe.json` : `bureau` (rôle + nom), `comite` (liste de noms), `responsables` (activité, libellé, nom). Aucune photo de visage n'est affichée sans accord écrit : une silhouette est utilisée par défaut.
+
+## Liens PDF des activités
+Le nombre de liens (`liens` / documents) par activité n'est pas limité : on peut en mettre 4, 5 ou plus.

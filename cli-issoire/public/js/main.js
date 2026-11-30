@@ -161,10 +161,85 @@
   var sel = document.getElementById('f-activite');
   if (sel) {
     var m = /[?&]activite=([a-z0-9-]+)/.exec(location.search);
+    if (m && m[1] === 'randonnee-pedestre') m[1] = 'randonnee-r1-r2';
     if (m) {
       for (var i = 0; i < sel.options.length; i++) {
         if (sel.options[i].value === m[1]) { sel.selectedIndex = i; break; }
       }
     }
+  }
+
+  /* ---------- formulaire : envoi au responsable de l'activité choisie ---------- */
+  // Chaque choix correspond à un formulaire Netlify distinct (contact-<clé>) dont
+  // la notification e-mail est réglée vers le bon responsable.
+  var form = document.getElementById('form-contact');
+  if (form && sel) {
+    var formName = form.querySelector('input[name="form-name"]');
+    var syncForm = function () {
+      var name = 'contact-' + (sel.value || 'secretariat');
+      formName.value = name;
+      form.setAttribute('name', name);
+    };
+    sel.addEventListener('change', syncForm);
+    syncForm();
+  }
+
+  /* ---------- lecteur audio : lecture de la page à voix haute ---------- */
+  var reader = document.getElementById('reader');
+  if (reader && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+    reader.hidden = false;
+    var synth = window.speechSynthesis;
+    var playBtn = reader.querySelector('.reader__play');
+    var stopBtn = reader.querySelector('.reader__stop');
+    var label = playBtn.querySelector('.reader__label');
+    var state = 'idle', queue = [], index = 0, current = null;
+    function frenchVoice() {
+      var v = synth.getVoices().filter(function (x) { return /^fr/i.test(x.lang); });
+      return v.find(function (x) { return /fr-FR/i.test(x.lang); }) || v[0] || null;
+    }
+    function collect() {
+      var main = document.getElementById('contenu');
+      var nodes = main.querySelectorAll('h1, h2, h3, h4, p, li, dt, dd, td, figcaption');
+      var out = [];
+      [].forEach.call(nodes, function (n) {
+        if (n.closest('[hidden], .sr-only, nav, form, .lightbox, details:not([open])')) return;
+        if (n.querySelector('p, li, h2, h3')) return;
+        var t = n.textContent.replace(/\s+/g, ' ').trim();
+        if (t.length > 1) out.push({ el: n, text: t });
+      });
+      return out;
+    }
+    function mark(el) {
+      if (current) current.classList.remove('reading');
+      current = el;
+      if (el) { el.classList.add('reading'); el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+    }
+    function speakNext() {
+      if (state !== 'playing') return;
+      if (index >= queue.length) { stop(); return; }
+      var item = queue[index];
+      var u = new SpeechSynthesisUtterance(item.text);
+      u.lang = 'fr-FR'; u.rate = 0.92;
+      var voice = frenchVoice(); if (voice) u.voice = voice;
+      u.onend = function () { index++; speakNext(); };
+      u.onerror = function () { index++; speakNext(); };
+      mark(item.el);
+      synth.speak(u);
+    }
+    function setUi() {
+      label.textContent = state === 'playing' ? 'Pause' : (state === 'paused' ? 'Reprendre' : 'Écouter la page');
+      playBtn.setAttribute('aria-pressed', state === 'playing' ? 'true' : 'false');
+      stopBtn.hidden = state === 'idle';
+    }
+    function stop() { state = 'idle'; synth.cancel(); index = 0; mark(null); setUi(); }
+    playBtn.addEventListener('click', function () {
+      if (state === 'idle') { queue = collect(); index = 0; state = 'playing'; synth.cancel(); speakNext(); }
+      else if (state === 'playing') { state = 'paused'; synth.pause(); }
+      else { state = 'playing'; synth.resume(); }
+      setUi();
+    });
+    stopBtn.addEventListener('click', stop);
+    window.addEventListener('pagehide', function () { synth.cancel(); });
+    setUi();
   }
 })();

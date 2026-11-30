@@ -25,13 +25,18 @@
   ],
   "photos": [
     {
-      "src": "illustrations/danse",
-      "alt": "Danse en groupe",
-      "illustration": true
+      "src": "activites/danse-salle",
+      "alt": "Séance de danse du club en salle",
+      "illustration": false
     },
     {
-      "src": "illustrations/danse-2",
-      "alt": "Couples de danseurs de salon",
+      "src": "activites/danse-place",
+      "alt": "Danse en plein air sur une place d’Issoire",
+      "illustration": false
+    },
+    {
+      "src": "illustrations/danse",
+      "alt": "Danse en groupe",
       "illustration": true
     }
   ],

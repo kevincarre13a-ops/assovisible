@@ -34,8 +34,13 @@
   ],
   "photos": [
     {
+      "src": "activites/modelage",
+      "alt": "Mains façonnant une sculpture en argile à l’atelier modelage",
+      "illustration": false
+    },
+    {
       "src": "illustrations/poterie-modelage",
-      "alt": "Mains façonnant l'argile sur un tour de potier",
+      "alt": "Mains façonnant l’argile sur un tour de potier",
       "illustration": true
     }
   ],

@@ -78,13 +78,15 @@
       "Mentions légales"
     ]
   ],
-  "heroImage": "club/der24-25",
+  "heroImage": "fond/chaine-des-puys",
   "palette": {
-    "note": "Couleurs relevées sur le logo du CLI (rubans et lettres) ; l'orange est le mélange du rouge et du jaune du logo.",
-    "rouge": "#D8502F",
-    "orange": "#F08A24",
-    "jaune": "#FCC024",
-    "vert": "#54B448",
-    "bleu": "#0090D8"
-  }
+    "note": "Couleurs de la charte du logo CLI (4 couleurs). Solidarité et Nouvelles technologies partagent le bleu.",
+    "rouge": "#D85436",
+    "bleu": "#0096D8",
+    "vert": "#54BA4E",
+    "jaune": "#FCC02A"
+  },
+  "backgroundImage": "fond/chaine-des-puys",
+  "cotisation": "Cotisation annuelle de 22 € quel que soit le nombre d'activités (supplément éventuel selon l'activité)",
+  "logoVille": "logo-ville-issoire"
 }

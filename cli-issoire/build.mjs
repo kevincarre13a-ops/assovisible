@@ -19,6 +19,7 @@ const activites = listJSON('data/activites').map((f) => readJSON('data', 'activi
 const calendrier = readJSON('data', 'calendrier.json');
 const equipe = readJSON('data', 'equipe.json');
 const galerie = readJSON('data', 'galerie.json');
+const contacts = readJSON('data', 'contacts.json');
 const themeBySlug = Object.fromEntries(themes.map((t) => [t.slug, t]));
 const actBySlug = Object.fromEntries(activites.map((a) => [a.slug, a]));
 // Fond « club » (pages générales) : bleu nuit, accent jaune du logo.
@@ -42,7 +43,7 @@ const isExternal = (u) => /^https?:/.test(u);
 const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const todayISO = new Date().toISOString().slice(0, 10);
 // Couleur lisible posée sur la couleur vive du thème
-const onColor = (t) => (['ateliers', 'solidarite', 'club'].includes(t.slug) ? '#1F2430' : '#FFFFFF');
+const onColor = (t) => (['ateliers', 'club'].includes(t.slug) ? '#1F2430' : '#FFFFFF');
 const cvars = (t) => `--c:${t.couleur};--cd:${t.fonce};--t:${t.teinte};--on:${onColor(t)}`;
 const NEWTAB = ' target="_blank" rel="noopener"';
 const link = (l, cls = '') =>
@@ -81,6 +82,7 @@ const ICONS = {
   camera: '<path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
   people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5S15.5 16.4 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6 0 4.5 1.6 4.5 4.5"/>',
   sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>',
   book: '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 19V5.5"/>'
 };
 const icon = (n, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n] || ICONS.sparkle}</svg>`;
@@ -116,7 +118,7 @@ const navDesktop = (current) => {
 
 function layout({ file, title, description, body, hero = '' }) {
   const url = `${site.url}/${file === 'index.html' ? '' : file}`;
-  const fullTitle = file === 'index.html' ? `${site.sigle} Issoire — ${site.nom}, culture et loisirs pour seniors` : `${title} | ${site.sigle} Issoire`;
+  const fullTitle = file === 'index.html' ? `${site.sigle} Issoire — ${site.nom}, culture et loisirs à Issoire` : `${title} | ${site.sigle} Issoire`;
   const a = site.adresse;
   const member = site.espaceAdherent.url;
   const tel = site.telephonePermanence.replace(/\s/g, '');
@@ -144,7 +146,7 @@ function layout({ file, title, description, body, hero = '' }) {
 <link rel="stylesheet" href="/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body${file !== 'index.html' ? ' class="inner"' : ''}>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="topbar">
   <div class="container">
@@ -160,7 +162,7 @@ function layout({ file, title, description, body, hero = '' }) {
   <div class="container header-bar">
     <a class="brand" href="index.html" aria-label="${esc(site.nom)} — retour à l'accueil">
       <img class="brand__logo" src="${LOGO}" srcset="${LOGO} 1x, ${LOGO2X} 2x" width="204" height="200" alt="">
-      <span class="brand__text"><span class="brand__name">${esc(site.nom)}</span><span class="brand__sub">${esc(site.baseline)}</span></span>
+      <span class="brand__text"><span class="brand__name">${esc(site.nom)}</span></span>
     </a>
     <nav class="nav" aria-label="Navigation principale">${navDesktop(file)}</nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu">${icon('menu', 'ico--open')}${icon('close', 'ico--close')}<span class="burger__label">Menu</span></button>
@@ -188,14 +190,15 @@ ${body}
           <span class="plate"><img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO2X} 2x" width="204" height="200" alt="Logo du ${esc(site.nom)}" loading="lazy"></span>
           <strong>${esc(site.nom)}</strong>
         </div>
-        <p>${esc(site.baseline)}. Une association pour seniors actifs, au cœur d'Issoire.</p>
+        <p>${esc(site.baseline)}. Une association pour personnes actives, au cœur d'Issoire.</p>
         <a class="btn btn--light" href="${esc(member)}"${NEWTAB}>${icon('key')}Espace adhérent<span class="sr-only"> (nouvel onglet)</span></a>
       </div>
       <div>
         <h2>Coordonnées</h2>
         <address style="font-style:normal">
           ${esc(a.lieu)}<br>${esc(a.rue)}<br>${esc(a.codePostal)} ${esc(a.ville)}<br>
-          <a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a><br>
+          ${icon('phone')}<a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a><br>
+          ${icon('phone')}<a href="tel:${tel}">${esc(site.telephonePermanence)}</a> <small>(permanence)</small><br>
           <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>
         </address>
         <p style="margin-top:.8em">Permanence ${esc(site.permanence)}.</p>
@@ -216,9 +219,14 @@ ${body}
         </ul>
       </div>
     </div>
+    <div class="footer-partner"><img src="/img/${site.logoVille}.png" width="600" height="244" alt="Ville d'Issoire" loading="lazy"><span>Avec le soutien de la Ville d'Issoire</span></div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(site.nom)} — Issoire (Puy-de-Dôme)</span><span>Site sans cookie ni suivi.</span></div>
   </div>
 </footer>
+<div class="reader" id="reader" hidden>
+  <button class="reader__play" type="button" aria-pressed="false">${icon('speaker')}<span class="reader__label">Écouter la page</span></button>
+  <button class="reader__stop" type="button" hidden>${icon('close')}<span class="sr-only">Arrêter la lecture</span></button>
+</div>
 <script src="/js/main.js" defer></script>
 </body>
 </html>
@@ -352,15 +360,15 @@ function memberBand() {
 }
 
 function tryBand(text) {
+  const telP = site.telephonePermanence.replace(/\s/g, '');
   return `<section class="try">
   <div class="container try__inner">
     <div class="${reveal(0)}">
       <h2>${esc(text || "Envie d'essayer ? Venez nous rencontrer !")}</h2>
-      <p class="lead" style="color:var(--ink)">Passez à la permanence ${esc(site.permanence)}. On vous présente les activités, vous choisissez celle qui vous plaît.</p>
+      <p class="lead" style="color:var(--ink)"><strong>Passez à la permanence ${esc(site.permanence)}, ou appelez-nous au <a href="tel:${telP}">${esc(site.telephonePermanence)}</a>.</strong> On vous présente les activités, vous choisissez celle qui vous plaît.</p>
     </div>
     <div class="try__actions ${reveal(1)}">
       <a class="btn btn--nuit btn--big" href="contact.html#formulaire">${icon('mail')}Nous écrire</a>
-      <a class="btn btn--light btn--big" href="tel:${site.telephonePermanence.replace(/\s/g, '')}">${icon('phone')}${esc(site.telephonePermanence)}</a>
     </div>
   </div>
 </section>`;
@@ -378,28 +386,32 @@ const pages = {};
 
 /* Accueil */
 {
-  // Collage de photos du club (forme de la première version)
-  const COLLAGE = [
-    ['club/der24-25', 'Voyage 2024', 'sorties'], ['club/der24-14', 'Convivialité', 'convivialite'], ['club/dole-29', 'Randonnée', 'sorties'],
-    ['club/yvo-08', 'Léman', 'sorties'], ['club/der24-07', 'À table', 'convivialite'], ['club/dole-06', 'Pause', 'sorties'],
-    ['club/dole-12', 'Jura', 'sorties'], ['club/yvo-22', 'Pique-nique', 'convivialite']
-  ];
+  // 5 tuiles de thèmes, taille selon le nombre d'activités (maquette du groupe de travail)
+  const tiles = themes.map((t) => {
+    const acts = activites.filter((a) => a.theme === t.slug);
+    const photos = acts.map((a) => a.photos[0].src);
+    if (t.slug === 'solidarite' || t.slug === 'nouvelles-technologies') photos.splice(0, photos.length, t.image);
+    const n = acts.length;
+    return `<a class="ttile ttile--${t.slug}" href="${t.page}" style="${cvars(t)}">
+      <span class="ttile__grid" aria-hidden="true">${photos.map((src, k) => img(src, '', { sizes: t.slug === 'ateliers' ? '(min-width: 980px) 10vw, 18vw' : '(min-width: 980px) 20vw, 45vw', eager: k < 6 })).join('')}</span>
+      <span class="ttile__label">${esc(t.court)}<small>${n} activité${n > 1 ? 's' : ''}</small></span>
+    </a>`;
+  }).join('');
   const hero = `<section class="hero" aria-labelledby="titre-accueil">
   <div class="hero__bg" style="background-image:url('${esc(pic(site.heroImage, 'l'))}')" aria-hidden="true"></div>
   <div class="container hero__inner">
     <div>
+      <span class="hero__logo"><img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO2X} 2x" width="246" height="243" alt="Logo du ${esc(site.nom)}"></span>
       <span class="hero__kicker">${icon('pin')}Issoire · Puy-de-Dôme</span>
       <h1 id="titre-accueil">Club Culture et Loisirs <span>Issoirien</span></h1>
-      <p class="hero__lead">Des loisirs, de la culture et des amis à Issoire : ${site.chiffres.activites} activités pour les seniors qui aiment bouger, créer et partager.</p>
+      <p class="hero__lead">Des loisirs, de la culture et des amis à Issoire, si vous aimez bouger, créer et partager.</p>
       <div class="hero__cta">
         <a class="btn btn--big" href="#activites">Découvrir nos activités ${icon('arrow')}</a>
         <a class="btn btn--ghost btn--big" href="contact.html#formulaire">Venir essayer</a>
       </div>
       <ul class="hero__facts"><li><b>${site.chiffres.adherents}</b>adhérents</li><li><b>${site.chiffres.activites}</b>activités</li><li><b>${site.chiffres.themes}</b>thèmes</li></ul>
     </div>
-    <div class="collage" aria-hidden="true">
-      ${COLLAGE.map(([src, cap, th], i) => `<figure style="${cvars(themeBySlug[th])}">${img(src, '', { sizes: '(min-width: 980px) 25vw, 50vw', eager: i < 4 })}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}
-    </div>
+    <nav class="theme-tiles" aria-label="Nos 5 thèmes">${tiles}</nav>
   </div>
 </section>`;
 
@@ -423,7 +435,7 @@ const pages = {};
       <div class="theme-card__body">
         <h3>${esc(t.nom)}</h3>
         <p>${esc(t.accroche)}</p>
-        <ul class="theme-card__list" aria-label="Activités">${acts.map((a) => `<li>${esc(a.titre)}</li>`).join('')}</ul>
+        <ul class="theme-card__list" aria-label="Activités">${acts.map((a) => `<li class="has-link"><a href="${t.page}${acts.length > 1 ? '#' + a.slug : ''}">${esc(a.titre)}</a></li>`).join('')}</ul>
         <a class="theme-card__more" href="${t.page}">Découvrir ${esc(t.court.toLowerCase())} ${icon('arrow')}</a>
       </div>
     </article>`;
@@ -431,7 +443,6 @@ const pages = {};
 
   const c = site.chiffres;
   const counters = [[c.adherents, 'adhérents cette année', '--rouge'], [c.activites, 'activités', '--jaune'], [c.themes, 'thèmes', '--vert'], [c.niveauxRando, 'niveaux de randonnée', '--bleu']];
-  const strip = [['club/der24-25', 'Voyage 2024 dans les Alpes du Sud'], ['club/der24-14', 'À table pendant le voyage'], ['club/dole-29', 'En route vers la Dôle'], ['club/yvo-22', "Pique-nique au bord du Léman"], ['club/der24-16', 'Une pause en terrasse']];
   const body = `
 <section class="acts-section" id="activites" aria-labelledby="titre-activites">
   <div class="container">
@@ -444,6 +455,7 @@ const pages = {};
       </div>
       <p id="acts-status" class="sr-only" aria-live="polite"></p>
       <ul class="acts">${actCards}</ul>
+      <p class="cotisation">${icon('euro')}<span><strong>${esc(site.cotisation)}</strong></span></p>
     </div>
   </div>
 </section>
@@ -453,7 +465,6 @@ const pages = {};
     <div class="${reveal(0)}" style="max-width:760px;margin-bottom:40px">
       <span class="eyebrow">Nos 5 thèmes</span>
       <h2>Cinq univers aux couleurs du club</h2>
-      <p class="lead">Chaque thème reprend une couleur de notre logo. Choisissez celui qui vous ressemble, ou essayez-les tous !</p>
     </div>
     <div class="themes">${themeCards}</div>
   </div>
@@ -463,16 +474,6 @@ const pages = {};
   <div class="container">
     <h2 id="chiffres" class="${reveal(0)}" style="text-align:center;margin-bottom:36px">Le CLI en chiffres</h2>
     <div class="counters">${counters.map(([n, l, v], i) => `<div class="counter ${reveal(i)}" style="--c:var(${v})"><span class="counter__num" data-count="${n}">${n}</span><span class="counter__label">${esc(l)}</span></div>`).join('')}</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="${reveal(0)}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px">
-      <div><span class="eyebrow">La vie du club</span><h2 style="margin:0">Nos adhérents en sortie</h2></div>
-      <a class="btn btn--nuit" href="galerie.html">Voir la galerie ${icon('arrow')}</a>
-    </div>
-    <div class="club-strip ${reveal(1)}">${strip.map(([src, cap], i) => `<figure>${img(src, cap, { sizes: i ? '25vw' : '50vw' })}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
   </div>
 </section>
 
@@ -491,7 +492,7 @@ ${tryBand()}`;
   pages['index.html'] = layout({
     file: 'index.html',
     title: site.nom,
-    description: `${site.nom} à Issoire : ${site.chiffres.activites} activités de culture et de loisirs pour seniors (gym, danse, randonnées, ateliers, informatique…). ${site.chiffres.adherents} adhérents.`,
+    description: `${site.nom} à Issoire : ${site.chiffres.activites} activités de culture et de loisirs (gym, danse, randonnées, ateliers, informatique…). ${site.chiffres.adherents} adhérents.`,
     hero,
     body
   });
@@ -553,6 +554,8 @@ themes.forEach(themePage);
     theme: NEUTRAL, icone: 'people',
     photos: [{ src: 'club/der24-06' }, { src: 'club/der24-14' }, { src: 'club/dole-29' }, { src: 'club/yvo-22' }]
   });
+  // Pas de photo sans accord écrit : silhouette par défaut (champ "photo" facultatif)
+  const person = (nom, role, t, i) => `<div class="person ${reveal(i % 4)}" style="${cvars(t)}"><span class="person__avatar" aria-hidden="true">${icon('user')}</span><div><b>${esc(nom)}</b>${role ? `<span>${esc(role)}</span>` : ''}</div></div>`;
   const valeurs = [
     ['smile', 'Convivialité', "Le club est animé dans un esprit convivial : on vient pour s'amuser, apprendre et rencontrer du monde.", 'convivialite'],
     ['heart', 'Solidarité', "Un esprit solidaire, jusque dans l'activité Les Voix d'Yss qui prête sa voix aux personnes empêchées de lire.", 'solidarite'],
@@ -565,8 +568,8 @@ themes.forEach(themePage);
     <div class="${reveal(0)}">
       <span class="eyebrow">Présentation</span>
       <h2>Qui sommes-nous ?</h2>
-      <p>Le <strong>Club Culture et Loisirs Issoirien (CLI)</strong> est une association pour seniors, bien connue des Issoiriens. Elle a pour but d'organiser, dans un esprit convivial et solidaire, des activités culturelles et de loisirs.</p>
-      <p>Responsables et animateurs se donnent pour mission d'assurer un rôle d'acteur social au cœur de la cité. Cette année, le club compte <strong>${site.chiffres.adherents} adhérents</strong> et propose <strong>${site.chiffres.activites} activités</strong>, regroupées en ${site.chiffres.themes} thèmes.</p>
+      <p>Le <strong>Club Culture et Loisirs Issoirien (CLI)</strong> est une association bien connue des Issoiriens. Elle a pour but d'organiser, dans un esprit convivial et solidaire, des activités culturelles et de loisirs.</p>
+      <p>Responsables et animateurs se donnent pour mission d'assurer un rôle d'acteur social au cœur de la cité.</p>
       <p>Le club est installé à la <strong>${esc(site.adresse.lieu)}</strong>, ${esc(site.adresse.rue)}, ${esc(site.adresse.codePostal)} ${esc(site.adresse.ville)}.</p>
       <a class="btn btn--nuit" href="contact.html">Nous rejoindre ${icon('arrow')}</a>
     </div>
@@ -604,17 +607,17 @@ themes.forEach(themePage);
 <section class="section section--tint">
   <div class="container">
     <div class="${reveal(0)}" style="max-width:760px;margin-bottom:34px"><span class="eyebrow">Bureau et équipe</span><h2>Ceux qui font vivre le club</h2>
-    <p class="lead">Le club fonctionne grâce à ses bénévoles. Voici les responsables et animateurs des activités.</p></div>
-    <h3>Le bureau</h3>
-    <div class="people" style="margin-bottom:34px">${equipe.bureau.map((b, i) => `<div class="person ${reveal(i)}" style="--c:var(--nuit)"><b>${b.nom ? esc(b.nom) : todo('Nom à compléter')}</b><span>${esc(b.role)}</span></div>`).join('')}</div>
-    <h3>Responsables et animateurs d'activités</h3>
-    <div class="people">${equipe.responsables.map((r, i) => `<div class="person ${reveal(i % 4)}" style="${cvars(themeBySlug[actBySlug[r.activite].theme])}"><b>${esc(r.nom)}</b><span>${esc(r.role)}</span></div>`).join('')}</div>
-    <h3 style="margin-top:34px">Les animateurs informatique</h3>
-    <p>${equipe.informatique.map(esc).join(' · ')}</p>
+    <p class="lead">Le club fonctionne grâce à ses bénévoles : le bureau, le comité d'administration et les responsables d'activités.</p></div>
+    <h3 class="people-title">${icon('key')}Le bureau</h3>
+    <div class="people">${equipe.bureau.map((b, i) => person(b.nom, b.role, NEUTRAL, i)).join('')}</div>
+    <h3 class="people-title">${icon('people')}Le comité d'administration</h3>
+    <div class="people people--comite">${equipe.comite.map((n, i) => person(n, '', NEUTRAL, i)).join('')}</div>
+    <h3 class="people-title">${icon('sparkle')}Responsables d'activités</h3>
+    <div class="people">${equipe.responsables.map((r, i) => person(r.nom, r.libelle, themeBySlug[actBySlug[r.activite].theme], i)).join('')}</div>
   </div>
 </section>
 ${tryBand('Envie de nous rejoindre ?')}`;
-  pages['le-club.html'] = layout({ file: 'le-club.html', title: 'Le club : présentation, histoire, valeurs et équipe', description: `Découvrez le ${site.nom} : une association pour seniors à Issoire, ses valeurs, son histoire, son bureau et ses animateurs.`, hero, body });
+  pages['le-club.html'] = layout({ file: 'le-club.html', title: 'Le club : présentation, histoire, valeurs et équipe', description: `Découvrez le ${site.nom} : une association à Issoire, ses valeurs, son histoire, son bureau, son comité d'administration et ses responsables d'activités.`, hero, body });
 }
 
 /* Actualités */
@@ -679,7 +682,9 @@ ${tryBand()}`;
 {
   const a = site.adresse;
   const hero = pageHero({ eyebrow: 'Contact et adhésion', title: 'Nous contacter, nous rejoindre', lead: 'Une question ? Une envie de venir essayer ? Écrivez-nous, appelez-nous ou passez le samedi matin.', theme: NEUTRAL, icone: 'mail', photos: [{ src: 'club/der24-29' }, { src: 'club/dole-25' }] });
-  const opts = themes.map((t) => `<optgroup label="${esc(t.court)}">${activites.filter((x) => x.theme === t.slug).map((x) => `<option value="${x.slug}">${esc(x.titre)}</option>`).join('')}</optgroup>`).join('');
+  // Un formulaire Netlify par destinataire : contact-<clé> (voir data/contacts.json)
+  const opts = contacts.choix.map((c) => `<option value="${esc(c.cle)}">${esc(c.libelle)}</option>`).join('');
+  const shadowForms = contacts.choix.filter((c) => c.cle !== "secretariat").map((c) => `<form name="contact-${esc(c.cle)}" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nom"><input name="email"><input name="telephone"><input name="activite"><textarea name="message"></textarea><input name="consentement"></form>`).join('');
   const bbox = `${(a.longitude - 0.006).toFixed(4)},${(a.latitude - 0.003).toFixed(4)},${(a.longitude + 0.006).toFixed(4)},${(a.latitude + 0.003).toFixed(4)}`;
   const bubble = (t, ic) => `<span class="bubble" style="${cvars(themeBySlug[t])}">${icon(ic)}</span>`;
   const body = `
@@ -690,10 +695,9 @@ ${tryBand()}`;
         <h2 style="font-size:1.7rem">Coordonnées</h2>
         <ul class="info-list">
           <li>${bubble('convivialite', 'pin')}<div><b>${esc(a.lieu)}</b>${esc(a.rue)}<br>${esc(a.codePostal)} ${esc(a.ville)}</div></li>
-          <li>${bubble('solidarite', 'phone')}<div><b>Téléphone</b><a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a> (Maison des associations)<br><a href="tel:${site.telephonePermanence.replace(/\s/g, '')}">${esc(site.telephonePermanence)}</a> (permanence)</div></li>
+          <li>${bubble('solidarite', 'phone')}<div><b>Téléphone</b><a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a> (Maison des associations)<br><a href="tel:${site.telephonePermanence.replace(/\s/g, '')}">${esc(site.telephonePermanence)}</a> (permanence)<br><small class="note-perm">Permanence uniquement le samedi matin de 10h à 11h30 en salle Tournesol (1er étage).</small></div></li>
           <li>${bubble('ateliers', 'mail')}<div><b>Courriel</b><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></div></li>
           <li>${bubble('sorties', 'clock')}<div><b>Permanence</b>${esc(site.permanence.charAt(0).toUpperCase() + site.permanence.slice(1))}</div></li>
-          <li>${bubble('nouvelles-technologies', 'user')}<div><b>Personne à contacter</b>${esc(site.contactPrincipal.nom)}, ${esc(site.contactPrincipal.role.toLowerCase())}</div></li>
         </ul>
       </div>
       <div class="card ${reveal(1)}">
@@ -708,25 +712,27 @@ ${tryBand()}`;
           <li><strong>Essayez une activité</strong> : indiquez celle qui vous tente, nous vous orienterons.</li>
           <li><strong>Inscrivez-vous</strong> : les inscriptions ont lieu à la rentrée, fin août et début septembre.</li>
         </ol>
-        <p>Cotisation annuelle, pièces à fournir et modalités d'inscription : ${todo("Texte d'attente — à compléter par le bureau")}</p>
+        <p class="cotisation" style="margin:0 0 16px">${icon('euro')}<span><strong>${esc(site.cotisation)}</strong></span></p>
+        <p>Pièces à fournir et modalités d'inscription : ${todo("Texte d'attente — à compléter par le bureau")}</p>
         <p style="margin-bottom:0"><a class="btn btn--nuit" href="${esc(site.espaceAdherent.url)}"${NEWTAB}>${icon('key')}Espace adhérent<span class="sr-only"> (nouvel onglet)</span></a></p>
       </div>
     </div>
     <div class="card ${reveal(1)}" id="formulaire">
       <h2 style="font-size:1.9rem">Écrivez-nous</h2>
-      <p>Remplissez le formulaire : nous vous répondrons dès que possible.</p>
-      <form class="form" name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
+      <p>Remplissez le formulaire : votre message est transmis directement au responsable de l'activité choisie (ou au secrétariat pour une question générale).</p>
+      <form class="form" id="form-contact" name="contact-secretariat" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact-secretariat">
         <p class="trap" aria-hidden="true"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field"><label for="f-nom">Votre nom et prénom</label><input id="f-nom" name="nom" type="text" required autocomplete="name"></div>
         <div class="field"><label for="f-email">Votre adresse e-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
         <div class="field"><label for="f-tel">Votre téléphone <span class="hint">(facultatif)</span></label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
         <div class="field"><label for="f-activite">Activité concernée</label>
-          <select id="f-activite" name="activite"><option value="general">Une question générale</option>${opts}</select></div>
+          <select id="f-activite" name="activite">${opts}</select></div>
         <div class="field"><label for="f-message">Votre message</label><textarea id="f-message" name="message" required></textarea></div>
         <div class="check"><input id="f-rgpd" name="consentement" type="checkbox" required><label for="f-rgpd">J'accepte que ces informations soient utilisées pour répondre à ma demande (voir les <a href="mentions-legales.html#donnees">mentions légales</a>).</label></div>
         <button class="btn btn--nuit btn--big" type="submit">${icon('mail')}Envoyer mon message</button>
       </form>
+      <div hidden aria-hidden="true">${shadowForms}</div>
     </div>
   </div>
 </section>`;
@@ -752,7 +758,8 @@ ${tryBand()}`;
       <h2>Cookies et suivi</h2>
       <p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience. Les polices et les photos sont hébergées avec le site. Seul le plan de la page Contact est fourni par OpenStreetMap, qui peut recevoir votre adresse IP lors de son affichage.</p>
       <h2>Photographies</h2>
-      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'illustration de l'informatique provient de la vidéo de présentation des ateliers du club.</p>
+      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'illustration de l'informatique provient de la vidéo de présentation des ateliers du club. Les photos de danse et de modelage ont été fournies par le club. Le logo de la Ville d'Issoire a été fourni par le club.</p>
+      <p>L'image de fond de la Chaîne des Puys est une photo provisoire issue de la banque d'images libre Unsplash, en attente de la photo fournie par le club.</p>
       <p>Les photos marquées « Photo d'illustration » (gymnastique, pilates, danse, jeux de société, Les Voix d'Yss, randonnée cycliste et ateliers) proviennent de la banque d'images libre Unsplash (licence Unsplash) : elles ne montrent pas les adhérents du club et pourront être remplacées par des photos des séances.</p>
       <p>Toute personne reconnaissable qui souhaite le retrait d'une image peut écrire à <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> : elle sera retirée rapidement.</p>
       <h2>Propriété intellectuelle</h2>

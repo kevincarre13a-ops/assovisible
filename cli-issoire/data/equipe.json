@@ -1,15 +1,116 @@
 {
   "bureau": [
-    { "role": "Présidence", "nom": null },
-    { "role": "Secrétariat", "nom": null },
-    { "role": "Trésorerie", "nom": null }
+    {
+      "role": "Présidence",
+      "nom": "Christian Fuster"
+    },
+    {
+      "role": "Vice-présidence",
+      "nom": "Patrick Chesne"
+    },
+    {
+      "role": "Secrétariat",
+      "nom": "Christian Fuster"
+    },
+    {
+      "role": "Secrétariat adjoint",
+      "nom": "Jean-Pierre Vacher"
+    },
+    {
+      "role": "Trésorière",
+      "nom": "Nicole Barrault"
+    },
+    {
+      "role": "Trésorière adjointe",
+      "nom": "Brigitte Coquelin"
+    }
+  ],
+  "comite": [
+    "Christian Fuster",
+    "Patrick Chesne",
+    "Jean-Pierre Vacher",
+    "Nicole Barrault",
+    "Brigitte Coquelin",
+    "Catherine Bourdain",
+    "Dominique Brendle",
+    "Philippe Du Foresto",
+    "Frédéric Gerber",
+    "Chantal Mangold",
+    "Francis Ménard",
+    "Pierre Rossi",
+    "Richard Simon"
   ],
   "responsables": [
-    { "activite": "informatique", "nom": "Pierre Rossi", "role": "Responsable de l'activité informatique" },
-    { "activite": "peinture-sur-soie", "nom": "Monique Schena", "role": "Responsable de l'activité peinture sur soie" },
-    { "activite": "jeux-de-societe", "nom": "Régine Lemoine", "role": "Animatrice des jeux de société" },
-    { "activite": "gymnastique", "nom": "Betty Soares et Chantal Rique", "role": "Animatrices de gymnastique (USI)" },
-    { "activite": "poterie-modelage", "nom": "Joëlle, Henri et Aliette", "role": "Conseillers poterie et modelage" }
+    {
+      "activite": "danse",
+      "libelle": "Dansons ensemble",
+      "nom": "Christian Fuster"
+    },
+    {
+      "activite": "dessin-peinture",
+      "libelle": "Dessin – Peinture",
+      "nom": "Sylvie Lecherbonnier"
+    },
+    {
+      "activite": "gymnastique",
+      "libelle": "Gymnastique",
+      "nom": "Martine Mestre"
+    },
+    {
+      "activite": "informatique",
+      "libelle": "Informatique",
+      "nom": "Pierre Rossi"
+    },
+    {
+      "activite": "jeux-de-societe",
+      "libelle": "Jeux de société",
+      "nom": "Annie Dufour"
+    },
+    {
+      "activite": "marqueterie",
+      "libelle": "Marqueterie",
+      "nom": "Bernard Estève"
+    },
+    {
+      "activite": "peinture-sur-soie",
+      "libelle": "Peinture sur soie",
+      "nom": "Maryse Dautricourt"
+    },
+    {
+      "activite": "poterie-modelage",
+      "libelle": "Modelage céramique",
+      "nom": "Christian Fuster"
+    },
+    {
+      "activite": "randonnee-cycliste",
+      "libelle": "Randonnée cycliste",
+      "nom": "Philippe Combe"
+    },
+    {
+      "activite": "randonnee-pedestre",
+      "libelle": "Randonnée (R1-R2)",
+      "nom": "Patrick Borel"
+    },
+    {
+      "activite": "randonnee-pedestre",
+      "libelle": "Randonnée (R3-R4)",
+      "nom": "Gérard Schena"
+    },
+    {
+      "activite": "remue-meninges",
+      "libelle": "Remue-méninges",
+      "nom": "Martine Mestre"
+    },
+    {
+      "activite": "vannerie",
+      "libelle": "Vannerie",
+      "nom": "Bernard Estève"
+    },
+    {
+      "activite": "voix-d-yss",
+      "libelle": "Les Voix d'Yss",
+      "nom": "Catherine Bourdain et Philippe Coudé du Foresto"
+    }
   ],
-  "informatique": ["Chantal Mangold", "Roberte Veyrat", "Bernard Dunesme", "Philippe Combe", "Martine Dehors", "Jean-François Robert", "Didier Rebollo", "Pierre Rossi"]
+  "note": "Photos des membres : à ajouter uniquement avec leur accord. Sans accord, une silhouette est affichée."
 }

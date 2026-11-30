@@ -82,6 +82,11 @@
   ],
   "photos": [
     {
+      "src": "club/dole-20",
+      "alt": "Randonneurs du CLI en montée à travers les sapins (voyage 2025)",
+      "illustration": false
+    },
+    {
       "src": "club/dole-12",
       "alt": "Randonneurs du CLI sur un sentier du Jura (voyage 2025)",
       "illustration": false
