@@ -1,5 +1,5 @@
 {
-  "_aide": "Agenda. Une ligne par rendez-vous. date au format AAAA-MM-JJ ; 'fin' pour un événement sur plusieurs jours ; type parmi permanence, evenement, defi, atelier. Si 'lieu' ou 'horaires' sont absents, les valeurs par défaut ci-dessous s'appliquent.",
+  "_aide": "Agenda. Une ligne par rendez-vous. date au format AAAA-MM-JJ ; 'fin' pour un événement sur plusieurs jours ; type parmi permanence, evenement, defi, atelier. Si 'lieu' ou 'horaires' sont absents, les valeurs par défaut ci-dessous s'appliquent. Food en Fête : animation tous les 1ers vendredis du mois sous les Halles de Soustons (sauf janvier 2027).",
   "lieuParDefaut": "Salle Tourren, 2 rue du Grand Tourren, Saint-Vincent-de-Tyrosse",
   "horairesParDefaut": "9h30 à 12h30",
   "evenements": [
@@ -55,9 +55,24 @@
       "affichePdf": "images/affiche-vente-solidaire-28-novembre-2026.pdf"
     },
     {
+      "date": "2026-12-04",
+      "titre": "Graines de Cabane à Food en Fête",
+      "type": "evenement",
+      "lieu": "Sous les Halles de Soustons",
+      "horaires": "19h à 22h",
+      "description": "Graines de Cabane anime la soirée Food en Fête, avec ses jeux en bois. Bracelet à 2 € : accès aux jeux toute la soirée.",
+      "affiche": "images/affiche-food-en-fete-4-decembre-2026.jpg",
+      "affichePdf": "images/affiche-food-en-fete-4-decembre-2026.pdf"
+    },
+    {
       "date": "2026-12-05",
-      "titre": "Grands jeux en bois + tombola de jeux et livres-jeux de Noël",
-      "type": "permanence"
+      "titre": "Dernière vente de jeux solidaires de l'année chez KoH",
+      "type": "evenement",
+      "lieu": "KoH Concept Store, 22 avenue du Maréchal de Lattre de Tassigny, Soustons",
+      "horaires": "14h à 18h",
+      "description": "Un espace pour venir dégotter des jeux en bois pour tout-petits, des puzzles en bois, une collection de livres pour petits et les derniers jeux du stock ! Chez Graines de Cabane, toujours des jeux de seconde main et loin des derniers cris. Un peu de partage et de paix pour retrouver bonne humeur et sérénité.",
+      "affiche": "images/affiche-vente-solidaire-koh-5-decembre-2026.jpg",
+      "affichePdf": "images/affiche-vente-solidaire-koh-5-decembre-2026.pdf"
     },
     {
       "date": "2026-12-12",
@@ -90,6 +105,14 @@
       "type": "permanence"
     },
     {
+      "date": "2027-02-05",
+      "titre": "Graines de Cabane à Food en Fête",
+      "type": "evenement",
+      "lieu": "Sous les Halles de Soustons",
+      "horaires": "19h à 22h",
+      "description": "Graines de Cabane anime la soirée Food en Fête, avec ses jeux en bois. Bracelet à 2 € : accès aux jeux toute la soirée."
+    },
+    {
       "date": "2027-02-06",
       "titre": "Des jeux du monde sur le monde",
       "type": "permanence"
@@ -106,6 +129,14 @@
       "type": "evenement"
     },
     {
+      "date": "2027-03-05",
+      "titre": "Graines de Cabane à Food en Fête",
+      "type": "evenement",
+      "lieu": "Sous les Halles de Soustons",
+      "horaires": "19h à 22h",
+      "description": "Graines de Cabane anime la soirée Food en Fête, avec ses jeux en bois. Bracelet à 2 € : accès aux jeux toute la soirée."
+    },
+    {
       "date": "2027-03-06",
       "titre": "Permanence ludique",
       "type": "permanence",
@@ -116,6 +147,14 @@
       "titre": "Permanence ludique",
       "type": "permanence",
       "description": "Thème à venir."
+    },
+    {
+      "date": "2027-04-02",
+      "titre": "Graines de Cabane à Food en Fête",
+      "type": "evenement",
+      "lieu": "Sous les Halles de Soustons",
+      "horaires": "19h à 22h",
+      "description": "Graines de Cabane anime la soirée Food en Fête, avec ses jeux en bois. Bracelet à 2 € : accès aux jeux toute la soirée."
     },
     {
       "date": "2027-04-03",

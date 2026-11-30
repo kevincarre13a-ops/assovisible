@@ -28,7 +28,7 @@
       "lat": 43.7811,
       "lng": -1.2181,
       "lieux": [
-        "12 bis rue Brémontier, en face des Arènes"
+        "Association Chanterive"
       ]
     },
     {
@@ -45,6 +45,22 @@
       "lng": -1.1036,
       "lieux": [
         "ALSH"
+      ]
+    },
+    {
+      "commune": "Saint-Geours-de-Maremne",
+      "lat": 43.6886,
+      "lng": -1.2306,
+      "lieux": [
+        "ALSH (école de Saint-Geours-de-Maremne)"
+      ]
+    },
+    {
+      "commune": "Pissos",
+      "lat": 44.3083,
+      "lng": -0.7786,
+      "lieux": [
+        "ALSH, 1090 route de Daugnague"
       ]
     }
   ]

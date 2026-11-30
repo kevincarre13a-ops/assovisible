@@ -2,6 +2,18 @@
   "_aide": "Affiches programme affichées en vignettes (Agenda, Permanences).",
   "affiches": [
     {
+      "image": "images/affiche-food-en-fete-4-decembre-2026.jpg",
+      "vignette": "images/vignettes/affiche-food-en-fete-4-decembre-2026.webp",
+      "pdf": "images/affiche-food-en-fete-4-decembre-2026.pdf",
+      "titre": "Food en Fête, vendredi 4 décembre 2026, Halles de Soustons"
+    },
+    {
+      "image": "images/affiche-vente-solidaire-koh-5-decembre-2026.jpg",
+      "vignette": "images/vignettes/affiche-vente-solidaire-koh-5-decembre-2026.webp",
+      "pdf": "images/affiche-vente-solidaire-koh-5-decembre-2026.pdf",
+      "titre": "Vente de jeux solidaire chez KoH, samedi 5 décembre 2026"
+    },
+    {
       "image": "images/affiche-vente-solidaire-28-novembre-2026.png",
       "vignette": "images/vignettes/affiche-vente-solidaire-28-novembre-2026.webp",
       "pdf": "images/affiche-vente-solidaire-28-novembre-2026.pdf",
