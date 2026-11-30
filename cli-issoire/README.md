@@ -43,7 +43,7 @@ Chaque photo existe en deux tailles : `nom-m.jpg` (720 px) et `nom.jpg` (1600 px
 Pour remplacer une illustration par une vraie photo : déposer les deux fichiers dans `public/img/…`, mettre le chemin dans `photos` de l'activité et passer `"illustration"` à `false`.
 
 ## Couleurs
-La charte n'utilise que les 4 couleurs du logo (`data/themes.json`) : rouge `#D85436` (Convivialité), bleu `#0096D8` (Solidarité et Nouvelles technologies), vert `#54BA4E` (Sorties), jaune `#FCC02A` (Ateliers). Chaque thème a une couleur vive (`couleur`), une version foncée lisible pour le texte (`fonce`) et une teinte claire (`teinte`).
+La charte n'utilise que les 4 couleurs du logo (`data/themes.json`) : rouge `#D32F2F` (Convivialité), bleu `#0096D8` (Solidarité et Nouvelles technologies), vert `#54BA4E` (Sorties), jaune `#FCC02A` (Ateliers). Chaque thème a une couleur vive (`couleur`), une version foncée lisible pour le texte (`fonce`) et une teinte claire (`teinte`).
 
 ## Fabriquer le site
 ```

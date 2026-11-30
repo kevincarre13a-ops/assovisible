@@ -4,13 +4,13 @@
     "page": "convivialite.html",
     "nom": "La Convivialité",
     "court": "Convivialité",
-    "couleur": "#D85436",
-    "teinte": "#FBE6E1",
+    "couleur": "#D32F2F",
+    "teinte": "#FDE8E8",
     "icone": "smile",
     "accroche": "Bouger, danser, jouer : le plaisir d'être ensemble.",
     "intro": "Gymnastique, pilates, danse et jeux de société : des moments joyeux, à son rythme, où l'on rencontre du monde.",
     "image": "activites/danse-salle",
-    "fonce": "#B23A1E"
+    "fonce": "#A61B1B"
   },
   {
     "slug": "solidarite",

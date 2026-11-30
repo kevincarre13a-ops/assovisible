@@ -1,6 +1,6 @@
 /* ==========================================================================
    CLI Issoire — feuille de style unique
-   Charte : les couleurs du logo (rubans rouge, orange, jaune, vert, bleu),
+   Charte : les 4 couleurs du logo (rouge, bleu, vert, jaune), sans orange,
    un bleu nuit pour les fonds sombres, un crème chaud pour le fond.
    Chaque thème a 3 tons : --c (vif, du logo), --cd (foncé, pour le texte),
    --t (teinte claire), --on (couleur lisible posée sur --c).
@@ -16,7 +16,7 @@
   --nuit-2: #1D3755;
   --fond-puys: url("/img/fond/chaine-des-puys.jpg");
 
-  --rouge: #D85436;
+  --rouge: #D32F2F;
   --jaune: #FCC02A;
   --vert: #54BA4E;
   --bleu: #0096D8;
@@ -52,7 +52,7 @@ li { margin-bottom: .4em; }
 
 .container { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .section { padding: clamp(52px, 8vw, 100px) 0; }
-.section--tint { background: #FFF3E3; }
+.section--tint { background: #EEF3F8; }
 .section--nuit { background: var(--nuit); color: #fff; }
 .section--nuit h2, .section--nuit h3 { color: #fff; }
 .lead { font-size: 1.18em; color: var(--ink-soft); max-width: 62ch; }
@@ -144,7 +144,7 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- séparateur volcans ---------- */
 .volcans { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(56px, 8vw, 110px); background: var(--bg); -webkit-mask: var(--volcans) bottom / 100% 100% no-repeat; mask: var(--volcans) bottom / 100% 100% no-repeat; pointer-events: none; z-index: 1; }
-.volcans--tint { background: #FFF3E3; }
+.volcans--tint { background: #EEF3F8; }
 
 /* ---------- héro accueil (forme d'origine : texte + collage de photos) ---------- */
 .hero { position: relative; color: #fff; background: var(--nuit); overflow: hidden; isolation: isolate; }
@@ -516,7 +516,7 @@ code { background: rgba(0, 0, 0, .07); padding: .05em .4em; border-radius: 6px; 
 /* ---------- chaîne des Puys en « aérographe » (pages intérieures) : coin bas gauche de l'écran ---------- */
 body.inner::after { content: ""; position: fixed; left: 0; bottom: 0; z-index: -1; width: min(760px, 75vw); height: min(520px, 60vh); background: var(--fond-puys) left bottom / cover no-repeat; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0% 100%, #000 0%, rgba(0, 0, 0, .45) 40%, transparent 72%); mask-image: radial-gradient(ellipse 100% 100% at 0% 100%, #000 0%, rgba(0, 0, 0, .45) 40%, transparent 72%); pointer-events: none; }
 body.inner::before { content: ""; position: fixed; right: 0; top: 0; z-index: -1; width: min(760px, 75vw); height: min(520px, 60vh); background: var(--fond-puys) right top / cover no-repeat; opacity: .45; -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, .45) 40%, transparent 72%); mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, .45) 40%, transparent 72%); pointer-events: none; }
-.section--tint { background: rgba(255, 243, 227, .88); }
+.section--tint { background: rgba(238, 243, 248, .9); }
 
 /* ---------- cotisation ---------- */
 .cotisation { display: flex; align-items: center; gap: 14px; margin: 26px 0 0; padding: 16px 20px; border-radius: 18px; background: #FFF6D9; border-left: 8px solid var(--jaune); font-size: 1.1rem; }
