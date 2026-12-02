@@ -116,6 +116,7 @@ window.IB = {
      photos du club. Remplacer par les photos officielles (autorisations
      parentales obligatoires pour les mineurs). */
   galerie: [
+    { src: "assets/img/club-equipe-villejuif.webp", alt: "Les jeunes d’IB Academy en tenue verte avec leur éducateur (photo : Guide des sports de Villejuif 2025/2026)", album: "Le club" },
     { src: "assets/img/hero-nuit.webp", alt: "Entraînement en nocturne sous les projecteurs", album: "Entraînements" },
     { src: "assets/img/ballons-entrainement.webp", alt: "Ballons alignés sur la pelouse avant la séance", album: "Entraînements" },
     { src: "assets/img/duel.webp", alt: "Duel au ballon, vue sur les jambes des joueurs", album: "Matchs" },
