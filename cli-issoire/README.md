@@ -43,7 +43,7 @@ Chaque photo existe en deux tailles : `nom-m.jpg` (720 px) et `nom.jpg` (1600 px
 Pour remplacer une illustration par une vraie photo : déposer les deux fichiers dans `public/img/…`, mettre le chemin dans `photos` de l'activité et passer `"illustration"` à `false`.
 
 ## Couleurs
-La charte n'utilise que les 4 couleurs du logo (`data/themes.json`) : rouge `#D32F2F` (Convivialité), bleu `#0096D8` (Solidarité et Nouvelles technologies), vert `#54BA4E` (Sorties), jaune `#FCC02A` (Ateliers). Chaque thème a une couleur vive (`couleur`), une version foncée lisible pour le texte (`fonce`) et une teinte claire (`teinte`).
+Couleurs de la charte officielle du logo (Créambulle, 2017) — 4 couleurs, dans `data/themes.json` : rouge `#DA4725` (R218 V71 B37, Convivialité), bleu `#0095DA` (R0 V149 B218, Solidarité et Nouvelles technologies), vert `#50B848` (R80 V184 B72, Sorties), jaune `#FFC20E` (R255 V194 B14, Ateliers). Chaque thème a une couleur vive (`couleur`), une version foncée lisible pour le texte (`fonce`) et une teinte claire (`teinte`).
 
 ## Fabriquer le site
 ```

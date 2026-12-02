@@ -81,10 +81,10 @@
   "heroImage": "fond/chaine-des-puys",
   "palette": {
     "note": "Couleurs de la charte du logo CLI (4 couleurs). Solidarité et Nouvelles technologies partagent le bleu.",
-    "rouge": "#D32F2F",
-    "bleu": "#0096D8",
-    "vert": "#54BA4E",
-    "jaune": "#FCC02A"
+    "rouge": "#DA4725",
+    "bleu": "#0095DA",
+    "vert": "#50B848",
+    "jaune": "#FFC20E"
   },
   "backgroundImage": "fond/chaine-des-puys",
   "cotisation": "Cotisation annuelle de 22 € quel que soit le nombre d'activités (supplément éventuel selon l'activité)",

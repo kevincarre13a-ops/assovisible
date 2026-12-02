@@ -1,6 +1,6 @@
 /* ==========================================================================
    CLI Issoire — feuille de style unique
-   Charte : les 4 couleurs du logo (rouge, bleu, vert, jaune), sans orange,
+   Charte officielle du logo (Créambulle 2017) : rouge R218 V71 B37, bleu R0 V149 B218, vert R80 V184 B72, jaune R255 V194 B14,
    un bleu nuit pour les fonds sombres, un crème chaud pour le fond.
    Chaque thème a 3 tons : --c (vif, du logo), --cd (foncé, pour le texte),
    --t (teinte claire), --on (couleur lisible posée sur --c).
@@ -16,10 +16,10 @@
   --nuit-2: #1D3755;
   --fond-puys: url("/img/fond/chaine-des-puys.jpg");
 
-  --rouge: #D32F2F;
-  --jaune: #FCC02A;
-  --vert: #54BA4E;
-  --bleu: #0096D8;
+  --rouge: #DA4725;
+  --jaune: #FFC20E;
+  --vert: #50B848;
+  --bleu: #0095DA;
   /* ordre des rubans du logo : rouge, bleu, vert, jaune */
   --ruban: linear-gradient(90deg, var(--rouge) 0 25%, var(--bleu) 25% 50%, var(--vert) 50% 75%, var(--jaune) 75% 100%);
   --ruban-doux: linear-gradient(90deg, var(--rouge), var(--bleu), var(--vert), var(--jaune));
@@ -147,9 +147,9 @@ body.menu-open { overflow: hidden; }
 .volcans--tint { background: #EEF3F8; }
 
 /* ---------- héro accueil (forme d'origine : texte + collage de photos) ---------- */
-.hero { position: relative; color: #fff; background: var(--nuit); overflow: hidden; isolation: isolate; }
-.hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center 40%; opacity: .75; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(19, 38, 61, .92) 0%, rgba(19, 38, 61, .72) 45%, rgba(19, 38, 61, .35) 100%); }
+.hero { position: relative; color: #fff; background: #4A4FA8; overflow: hidden; isolation: isolate; }
+.hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: 62% 35%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(36, 34, 98, .72) 0%, rgba(40, 40, 110, .42) 42%, rgba(40, 40, 110, .08) 70%, rgba(40, 40, 110, .2) 100%); }
 .hero__inner { display: grid; gap: 40px; padding-block: clamp(44px, 7vw, 84px) clamp(100px, 12vw, 150px); align-items: center; }
 @media (min-width: 980px) { .hero__inner { grid-template-columns: 1fr 1fr; gap: 56px; } }
 .hero__kicker { display: inline-flex; align-items: center; gap: .6em; margin-bottom: 1.1em; padding: .4em 1em; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); font: 800 .95rem var(--font-title); letter-spacing: .02em; }
@@ -550,7 +550,15 @@ body.inner::before { content: ""; position: fixed; right: 0; top: 0; z-index: -1
 .reader .reader__stop[hidden] { display: none; }
 .reader .ico { width: 1.4em; height: 1.4em; }
 @media (max-width: 560px) { .reader { right: 10px; bottom: 10px; } .reader button { min-height: 52px; padding: 0 1em; font-size: 1rem; } }
-.reading { outline: 4px solid var(--jaune); outline-offset: 4px; border-radius: 6px; background: rgba(252, 192, 42, .15); }
+.reading { outline: 4px solid var(--jaune); outline-offset: 4px; border-radius: 6px; background: rgba(255, 194, 14, .15); }
 .site-footer address .ico { width: 1em; height: 1em; margin-right: .45em; vertical-align: -.12em; color: var(--jaune); }
 .site-footer address small { color: #B9C7D6; }
-.note-perm { display: block; margin-top: 6px; line-height: 1.45; color: var(--ink-soft); font-size: .95rem; }
+.note-perm { display: block; margin: 6px 0 4px; line-height: 1.45; color: var(--ink); font-weight: 800; font-size: 1rem; }
+
+/* ---------- haut de l'accueil : logo sur la Chaîne des Puys (maquette du club) ---------- */
+.hero__brand { margin: 0 0 .5em; line-height: 0; }
+.hero__brand img { width: clamp(190px, 22vw, 290px); height: auto; filter: drop-shadow(0 3px 6px rgba(20, 18, 70, .45)); }
+.hero__lead { color: #fff; text-shadow: 0 1px 12px rgba(20, 18, 70, .55); }
+.hero__facts li { background: rgba(30, 28, 90, .35); }
+/* ---------- tableau à groupes (ateliers annuels / modules trimestriels) ---------- */
+.table__group th { background: var(--t); color: var(--cd); font: 900 1.05rem var(--font-title); text-align: left; padding: .7em 1em; }

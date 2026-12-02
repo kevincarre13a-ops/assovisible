@@ -65,8 +65,8 @@
   },
   "photos": [
     {
-      "src": "illustrations/voix-d-yss-livre",
-      "alt": "Livre ouvert et casque audio",
+      "src": "illustrations/voix-d-yss-micro",
+      "alt": "Un micro d'enregistrement posé devant un livre ouvert",
       "illustration": true
     }
   ],

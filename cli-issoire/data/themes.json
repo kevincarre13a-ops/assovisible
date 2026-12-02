@@ -4,25 +4,25 @@
     "page": "convivialite.html",
     "nom": "La Convivialité",
     "court": "Convivialité",
-    "couleur": "#D32F2F",
-    "teinte": "#FDE8E8",
+    "couleur": "#DA4725",
+    "teinte": "#FBE4DE",
     "icone": "smile",
     "accroche": "Bouger, danser, jouer : le plaisir d'être ensemble.",
     "intro": "Gymnastique, pilates, danse et jeux de société : des moments joyeux, à son rythme, où l'on rencontre du monde.",
     "image": "activites/danse-salle",
-    "fonce": "#A61B1B"
+    "fonce": "#A93218"
   },
   {
     "slug": "solidarite",
     "page": "solidarite.html",
     "nom": "La Solidarité",
     "court": "Solidarité",
-    "couleur": "#0096D8",
+    "couleur": "#0095DA",
     "teinte": "#DDF0FA",
     "icone": "heart",
     "accroche": "Prêter sa voix à ceux qui ne peuvent pas lire.",
     "intro": "Les Voix d'Yss enregistrent des livres audio pour les personnes empêchées de lire.",
-    "image": "illustrations/voix-d-yss-livre",
+    "image": "illustrations/voix-d-yss-micro",
     "fonce": "#00679E"
   },
   {
@@ -30,7 +30,7 @@
     "page": "sorties.html",
     "nom": "Les Sorties",
     "court": "Sorties",
-    "couleur": "#54BA4E",
+    "couleur": "#50B848",
     "teinte": "#E3F4E0",
     "icone": "mountain",
     "accroche": "Les volcans d'Auvergne et bien au-delà, à pied ou à vélo.",
@@ -43,7 +43,7 @@
     "page": "ateliers.html",
     "nom": "Les Ateliers",
     "court": "Ateliers",
-    "couleur": "#FCC02A",
+    "couleur": "#FFC20E",
     "teinte": "#FFF4D2",
     "icone": "palette",
     "accroche": "Créer de ses mains, et faire travailler sa tête.",
@@ -56,12 +56,12 @@
     "page": "nouvelles-technologies.html",
     "nom": "Les Nouvelles Technologies",
     "court": "Nouvelles technologies",
-    "couleur": "#0096D8",
+    "couleur": "#0095DA",
     "teinte": "#DDF0FA",
     "icone": "laptop",
     "accroche": "Le numérique sans stress, entre bénévoles patients.",
     "intro": "Des ateliers d'informatique, de smartphone et d'intelligence artificielle, du lundi au vendredi.",
-    "image": "activites/informatique",
+    "image": "illustrations/nouvelles-technologies",
     "fonce": "#00679E"
   }
 ]

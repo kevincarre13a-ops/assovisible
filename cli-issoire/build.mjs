@@ -23,7 +23,7 @@ const contacts = readJSON('data', 'contacts.json');
 const themeBySlug = Object.fromEntries(themes.map((t) => [t.slug, t]));
 const actBySlug = Object.fromEntries(activites.map((a) => [a.slug, a]));
 // Fond « club » (pages générales) : bleu nuit, accent jaune du logo.
-const NEUTRAL = { slug: 'club', couleur: '#FCC024', fonce: '#13263D', teinte: '#E8EEF5', court: 'Club', image: site.heroImage };
+const NEUTRAL = { slug: 'club', couleur: '#FFC20E', fonce: '#13263D', teinte: '#E8EEF5', court: 'Club', image: site.heroImage };
 const CLUB = { slug: 'vie-du-club', titre: 'Vie du club', theme: 'club', icone: 'people' };
 const labelFor = (slug) => actBySlug[slug] || CLUB;
 const themeOf = (slug) => themeBySlug[labelFor(slug).theme] || { ...NEUTRAL, couleur: '#13263D', teinte: '#E8EEF5' };
@@ -152,8 +152,7 @@ function layout({ file, title, description, body, hero = '' }) {
   <div class="container">
     <ul class="topbar__info">
       <li>${icon('pin')}${esc(a.lieu)}, ${esc(a.rue)}, ${esc(a.ville)}</li>
-      <li>${icon('clock')}Permanence le samedi, 10h–11h30</li>
-      <li>${icon('phone')}<a href="tel:${tel}">${esc(site.telephonePermanence)}</a></li>
+      <li>${icon('clock')}Permanence le samedi, 10h–11h30 : ${icon('phone')}<a href="tel:${tel}">${esc(site.telephonePermanence)}</a></li>
     </ul>
     <a class="topbar__member" href="${esc(member)}"${NEWTAB}>${icon('key')}Espace adhérent<span class="sr-only"> (nouvel onglet)</span></a>
   </div>
@@ -173,7 +172,7 @@ function layout({ file, title, description, body, hero = '' }) {
   <nav aria-label="Navigation mobile">${navMobile(file)}</nav>
   <div style="max-width:560px;margin:0 auto">
     <a class="btn btn--nuit" href="${esc(member)}"${NEWTAB}>${icon('key')}Espace adhérent</a>
-    <p class="mm-tel">${icon('phone')} <a href="tel:${tel}">${esc(site.telephonePermanence)}</a></p>
+    <p class="mm-tel">${icon('phone')} <a href="tel:${tel}">${esc(site.telephonePermanence)}</a> <small>(permanence le samedi, 10h–11h30)</small></p>
   </div>
 </div>
 <main id="contenu">
@@ -198,7 +197,6 @@ ${body}
         <address style="font-style:normal">
           ${esc(a.lieu)}<br>${esc(a.rue)}<br>${esc(a.codePostal)} ${esc(a.ville)}<br>
           ${icon('phone')}<a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a><br>
-          ${icon('phone')}<a href="tel:${tel}">${esc(site.telephonePermanence)}</a> <small>(permanence)</small><br>
           <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>
         </address>
         <p style="margin-top:.8em">Permanence ${esc(site.permanence)}.</p>
@@ -264,7 +262,7 @@ function seance(s) {
       ${seanceRow('calendar', 'Jours', s.jours)}
       ${seanceRow('clock', 'Horaires', s.horaires)}
       ${seanceRow('pin', 'Lieu', s.lieu)}
-      ${seanceRow('user', 'Animateur', s.animateur)}
+      ${seanceRow('user', s.animateurLabel || 'Animateur', s.animateur)}
       ${seanceRow('euro', 'Tarif', s.tarif)}
     </dl>
     ${s.note ? `<p class="seance__note">${esc(s.note)}</p>` : ''}
@@ -292,7 +290,7 @@ function tableau(a) {
     <h3>${esc(a.tableauTitre || 'Tableau')}</h3>
     <div class="table-wrap"><table class="table">
       <thead><tr>${t.colonnes.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-      <tbody>${t.lignes.map((l) => `<tr>${l.map((c, i) => `<td data-label="${esc(t.colonnes[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      ${(t.groupes || [{ lignes: t.lignes }]).map((g) => `<tbody>${g.titre ? `<tr class="table__group"><th scope="rowgroup" colspan="${t.colonnes.length}">${esc(g.titre)}</th></tr>` : ''}${g.lignes.map((l) => `<tr>${l.map((c, i) => `<td data-label="${esc(t.colonnes[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}
     </table></div>
   </div>`;
 }
@@ -365,7 +363,7 @@ function tryBand(text) {
   <div class="container try__inner">
     <div class="${reveal(0)}">
       <h2>${esc(text || "Envie d'essayer ? Venez nous rencontrer !")}</h2>
-      <p class="lead" style="color:var(--ink)"><strong>Passez à la permanence ${esc(site.permanence)}, ou appelez-nous au <a href="tel:${telP}">${esc(site.telephonePermanence)}</a>.</strong> On vous présente les activités, vous choisissez celle qui vous plaît.</p>
+      <p class="lead" style="color:var(--ink)"><strong>Passez à la permanence ${esc(site.permanence)}, ou appelez-nous au <a href="tel:${telP}">${esc(site.telephonePermanence)}</a> durant les horaires de la permanence.</strong> On vous présente les activités, vous choisissez celle qui vous plaît.</p>
     </div>
     <div class="try__actions ${reveal(1)}">
       <a class="btn btn--nuit btn--big" href="contact.html#formulaire">${icon('mail')}Nous écrire</a>
@@ -401,9 +399,8 @@ const pages = {};
   <div class="hero__bg" style="background-image:url('${esc(pic(site.heroImage, 'l'))}')" aria-hidden="true"></div>
   <div class="container hero__inner">
     <div>
-      <span class="hero__logo"><img src="${LOGO}" srcset="${LOGO} 1x, ${LOGO2X} 2x" width="246" height="243" alt="Logo du ${esc(site.nom)}"></span>
+      <h1 id="titre-accueil" class="hero__brand"><img src="/img/logo-cli-hero.png" width="500" height="509" alt="${esc(site.nom)}"></h1>
       <span class="hero__kicker">${icon('pin')}Issoire · Puy-de-Dôme</span>
-      <h1 id="titre-accueil">Club Culture et Loisirs <span>Issoirien</span></h1>
       <p class="hero__lead">Des loisirs, de la culture et des amis à Issoire, si vous aimez bouger, créer et partager.</p>
       <div class="hero__cta">
         <a class="btn btn--big" href="#activites">Découvrir nos activités ${icon('arrow')}</a>
@@ -695,7 +692,7 @@ ${tryBand()}`;
         <h2 style="font-size:1.7rem">Coordonnées</h2>
         <ul class="info-list">
           <li>${bubble('convivialite', 'pin')}<div><b>${esc(a.lieu)}</b>${esc(a.rue)}<br>${esc(a.codePostal)} ${esc(a.ville)}</div></li>
-          <li>${bubble('solidarite', 'phone')}<div><b>Téléphone</b><a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a> (Maison des associations)<br><a href="tel:${site.telephonePermanence.replace(/\s/g, '')}">${esc(site.telephonePermanence)}</a> (permanence)<br><small class="note-perm">Permanence uniquement le samedi matin de 10h à 11h30 en salle Tournesol (1er étage).</small></div></li>
+          <li>${bubble('solidarite', 'phone')}<div><b>Téléphone</b><a href="tel:${site.telephone.replace(/\s/g, '')}">${esc(site.telephone)}</a> (Maison des associations)<br><strong class="note-perm">Permanence uniquement le samedi matin de 10h à 11h30 en salle Tournesol (1er étage)</strong><a href="tel:${site.telephonePermanence.replace(/\s/g, '')}">${esc(site.telephonePermanence)}</a> (permanence)</div></li>
           <li>${bubble('ateliers', 'mail')}<div><b>Courriel</b><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></div></li>
           <li>${bubble('sorties', 'clock')}<div><b>Permanence</b>${esc(site.permanence.charAt(0).toUpperCase() + site.permanence.slice(1))}</div></li>
         </ul>
@@ -758,9 +755,8 @@ ${tryBand()}`;
       <h2>Cookies et suivi</h2>
       <p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience. Les polices et les photos sont hébergées avec le site. Seul le plan de la page Contact est fourni par OpenStreetMap, qui peut recevoir votre adresse IP lors de son affichage.</p>
       <h2>Photographies</h2>
-      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'illustration de l'informatique provient de la vidéo de présentation des ateliers du club. Les photos de danse et de modelage ont été fournies par le club. Le logo de la Ville d'Issoire a été fourni par le club.</p>
-      <p>L'image de fond de la Chaîne des Puys est une photo provisoire issue de la banque d'images libre Unsplash, en attente de la photo fournie par le club.</p>
-      <p>Les photos marquées « Photo d'illustration » (gymnastique, pilates, danse, jeux de société, Les Voix d'Yss, randonnée cycliste et ateliers) proviennent de la banque d'images libre Unsplash (licence Unsplash) : elles ne montrent pas les adhérents du club et pourront être remplacées par des photos des séances.</p>
+      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'image de fond de la Chaîne des Puys, les photos de danse et de modelage, les illustrations des Nouvelles technologies et des Voix d'Yss, le logo du club et celui de la Ville d'Issoire ont été fournis par le club.</p>
+      <p>Les autres photos marquées « Photo d'illustration » (gymnastique, pilates, jeux de société, randonnée cycliste et ateliers) proviennent de la banque d'images libre Unsplash (licence Unsplash) : elles ne montrent pas les adhérents du club et pourront être remplacées par des photos des séances.</p>
       <p>Toute personne reconnaissable qui souhaite le retrait d'une image peut écrire à <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> : elle sera retirée rapidement.</p>
       <h2>Propriété intellectuelle</h2>
       <p>Les textes et images du site appartiennent au ${esc(site.nom)} ou à leurs auteurs. Le logo et les contenus proviennent de l'ancien site www.cli63.com du club. Polices : Nunito et Atkinson Hyperlegible (licence SIL OFL).</p>
