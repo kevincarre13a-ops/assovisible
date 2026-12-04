@@ -46,7 +46,9 @@
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      // Seuil 0 : un bloc apparaît dès que son haut entre à l'écran, même s'il est
+      // plus haut que l'écran (longue liste d'actualités, grande galerie…).
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" }
     );
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
