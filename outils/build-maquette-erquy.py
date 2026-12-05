@@ -5,13 +5,18 @@ OUT = "/home/user/assovisible/erquy-enscene"
 HELLO = "https://www.helloasso.com/associations/erquy-en-scene"
 OT = "https://www.capderquy-valandre.com/"
 MAIRIE = "https://www.ville-erquy.com/"
-AGENDA = "https://www.agendaou.fr/culture.html"
+CRI = "https://cridelormeau.com/"
 PASS = "https://pass.culture.fr/"
 TEL = "02 57 25 22 22"; TELHREF = "tel:+33257252222"
 BASE_TITLE = "Erquy en Scène"
-AUJOURDHUI = datetime.date(2026, 11, 28)
+AUJOURDHUI = datetime.date(2026, 12, 5)
 
 def esc(s): return html.escape(s, quote=True)
+
+# Bloc réservation demandé par le client (l'office de tourisme n'a pas de site de réservation)
+RESA = f"""<div class="encadre resa"><h3>Réservations</h3>
+<p><strong>Office de tourisme d'Erquy</strong> — <a href="{TELHREF}">{TEL}</a><br>3, rue du 19 mars 1962, BP 81, 22430 Erquy<br><a href="mailto:info@cela.bzh">info@cela.bzh</a></p>
+<p style="margin:0"><strong>Internet :</strong> <a class="btn btn-or" style="margin-left:8px" href="{HELLO}" target="_blank" rel="noopener">Réserver sur HelloAsso</a></p></div>"""
 
 RULE = "Pour bénéficier du tarif réduit de 17 € et de 22 € par et selon le spectacle, il faut en choisir 3 en dehors de celui du Festival du Théâtre des Amateurs."
 VERRE = "Pour rappel, après chaque spectacle, nous partageons le verre de l'amitié, sauf pour les spectacles du Festival du Théâtre des Amateurs."
@@ -28,13 +33,13 @@ S = [
       recit="Lucie est une autrice à succès… mais depuis qu'elle est heureuse, elle n'écrit plus une ligne. Elle qui n'a jamais écrit que sur le malheur a perdu l'inspiration le jour où elle a trouvé le bonheur. Si seulement quelqu'un pouvait la rendre un peu malheureuse… Heureusement, la vie est mal faite : l'arrivée de Thomas, son nouveau voisin, va tout changer. Matthieu Delaporte et Alexandre de la Patellière, les auteurs du « Prénom », explorent ici l'alchimie d'une rencontre : d'où vient cette attraction inexplicable qui rapproche deux êtres que tout sépare ? Une comédie aux dialogues ciselés, « coup de cœur » Avignon 2025.",
       citations=[("Un ravissement pur… inoubliable","Ouest-France"),("Les dialogues claquent et l'humour mordant fait mouche","Culture Avignon")]),
  dict(id="terreur", type="spectacle", titre="Terreur", genre="Procès fiction · Les spectateurs sont les jurés", date="Samedi 31 octobre 2026", heure="20h30",
-      iso="2026-10-31", court="31 oct.", prix=["25 €","22 €"], img="terreur.jpg", photo="photo-terreur.jpg", yt=None,
+      iso="2026-10-31", court="31 oct.", duree="1h30", prix=["25 €","22 €"], img="terreur.jpg", photo="photo-terreur.jpg", yt=None,
       chapo="Condamner ou acquitter ? C'est vous, le jury, qui décidez.",
       recit="Le 26 septembre 2024, Laura Koch, pilote de chasse de l'armée allemande, abat un avion de ligne détourné par un terroriste. Le pirate de l'air menaçait d'écraser l'appareil sur un stade où 70 000 personnes assistaient à un match international. Laura Koch a choisi de désobéir à sa hiérarchie et de tirer. Avait-elle le droit de sacrifier les 164 occupants de l'avion pour sauver les spectateurs du stade ? Sur la scène transformée en salle d'audience, vous entendrez les témoins, la partie civile, la défense et l'avocat général, avant de voter en votre âme et conscience. Un évènement théâtral singulier, joué dans le monde entier.",
       distribution=[("Texte","Ferdinand von Schirach, traduction de Michel Deutsch (L'Arche, éditeur et agence théâtrale)"),("Compagnie","Hercub'"),("Avec","Michel Burstin, Frédéric Jeannot, Céline Martin-Sisteron, Bruno Rochette, Sylvie Rolland, Johanne Thibaut et Laëtitia Leroy"),("Mise en scène","M. Burstin, B. Rochette, S. Rolland")],
       citations=[("Une réflexion passionnante sur les démocraties face au terrorisme","Le Figaro"),("Une véritable expérience sociologique","La Provence"),("Le jeu des 7 comédiens est à la juste mesure de l'émotion","L'Humanité")]),
  dict(id="contre-temps", type="spectacle", titre="Contre-temps", genre="Biopic musical", date="Dimanche 29 novembre 2026", heure="17h",
-      iso="2026-11-29", heure_iso="17:00", court="29 nov.", prix=["20 €","17 €"], img="contretemps.jpg", photo="photo-contretemps.jpg", yt="V-UcRqqk3os",
+      iso="2026-11-29", heure_iso="17:00", court="29 nov.", duree="1h25", prix=["20 €","17 €"], img="contretemps.jpg", photo="photo-contretemps.jpg", yt="V-UcRqqk3os",
       chapo="De Paris à Broadway, une plongée euphorique dans la comédie musicale.",
       recit="À travers la vie fantasque de François Courdot, chef d'orchestre français exilé en Amérique, Contre-temps offre une plongée euphorique dans l'histoire de l'opérette et de la comédie musicale au XXe siècle, d'Offenbach à Cole Porter, de Duke Ellington à Leonard Bernstein. Deux chanteuses exceptionnelles embarquent le public, avec humour et énergie, dans un voyage de Paris à Broadway. Théâtre, jazz, opérette, comédie musicale, romance, biographie, voyages : autant de facettes pour découvrir l'insaisissable François Courdot. Signée Samuel Séné, la pièce a obtenu six nominations aux Trophées de la comédie musicale.",
       citations=[("Épatant récit, on s'y régale !","Télérama"),("Une comédie musicale menée tambour battant.","France Inter"),("Aussi déconcertant que désopilant.","Le Canard enchaîné")]),
@@ -83,7 +88,6 @@ NAV = [
  (PROCHAIN["page"],"Prochain spectacle"),
  ("saison-2026-2027.html","Saison 2026-2027"),
  ("qui-sommes-nous.html","Qui sommes-nous"),
- ("galerie-videos.html","Galerie & vidéos"),
  ("en-pratique.html","En pratique"),
  ("contact.html","Contact"),
 ]
@@ -100,7 +104,7 @@ def head(title, desc, og="img/contretemps.jpg"):
 <meta property="og:title" content="{esc(title)} | {BASE_TITLE}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{og}">
-<link rel="icon" href="img/logo.jpg">
+<link rel="icon" href="img/logo-hd.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -117,7 +121,7 @@ def header(actif):
         items += f'<li><a href="{f}"{cur}>{label}</a></li>\n'
     return f"""<header class="site-header">
 <div class="wrap">
-  <a class="logo" href="index.html" aria-label="Erquy en Scène — accueil"><img src="img/logo.jpg" alt="Erquy en Scène" width="149" height="75"></a>
+  <a class="logo" href="index.html" aria-label="Erquy en Scène — accueil"><img src="img/logo-hd.jpg" alt="Erquy en Scène" width="720" height="343"></a>
   <nav aria-label="Navigation principale"><ul class="menu" id="menu">
 {items}  </ul></nav>
   <div class="header-droite">
@@ -127,8 +131,14 @@ def header(actif):
 </div>
 </header>
 <main id="contenu">
-<div class="ruban-maquette">Maquette de refonte (version 2) présentée au client — contenus issus du site actuel, éléments à compléter signalés « À compléter ».</div>
+<div class="ruban-maquette">Maquette de refonte (version 3) présentée au client — contenus issus du site actuel, éléments à compléter signalés « À compléter ».</div>
 """
+
+LOGOS = """<div class="logos-partenaires">
+ <span class="logo-attente" title="Logo à fournir">Ville d'Erquy<br><small>logo à fournir</small></span>
+ <img src="img/logo-lamballe-terre-mer.png" alt="Lamballe Terre &amp; Mer, communauté d'agglomération" width="400" height="376">
+ <img src="img/logo-avignon-off.png" alt="Avignon Festival &amp; Cies — le OFF" width="125" height="120">
+</div>"""
 
 def footer():
     spect = "".join(f'<li><a href="{s["page"]}">{esc(s["titre"])}</a></li>' for s in SPEC)
@@ -137,7 +147,7 @@ def footer():
 <div class="wrap">
  <div class="pied-grille">
   <div>
-   <a class="logo-pied" href="index.html"><img src="img/logo.jpg" alt="Erquy en Scène" width="149" height="75"></a>
+   <a class="logo-pied" href="index.html"><img src="img/logo-hd.jpg" alt="Erquy en Scène" width="720" height="343"></a>
    <p>Association loi 1901 qui programme le théâtre municipal d'Erquy, la salle de l'Ancre des Mots, d'octobre à mai.</p>
    <p><strong>Mairie d'Erquy</strong><br>11 Square de l'Hôtel de Ville<br>22430 Erquy</p>
    <p>Tél. <a href="tel:+33781211204">07 81 21 12 04</a><br><a href="mailto:contact@erquy-enscene.fr">contact@erquy-enscene.fr</a></p>
@@ -152,16 +162,17 @@ def footer():
     <li><a href="en-pratique.html">En pratique</a></li>
     <li><a href="contact.html">Contact</a></li>
     <li><a href="{HELLO}" target="_blank" rel="noopener">HelloAsso — billetterie</a></li>
-    <li><a href="{OT}" target="_blank" rel="noopener">Office de tourisme Cap d'Erquy</a></li>
     <li><a href="{MAIRIE}" target="_blank" rel="noopener">Mairie d'Erquy</a></li>
-    <li><a href="{AGENDA}" target="_blank" rel="noopener">Agendaou — agenda culturel</a></li>
+    <li><a href="{CRI}" target="_blank" rel="noopener">Le Cri de l'Ormeau — agenda</a></li>
     <li><a href="{PASS}" target="_blank" rel="noopener">Pass Culture</a></li>
     <li><a href="mentions-legales.html">Mentions légales</a></li>
    </ul>
   </div>
   <div>
-   <h4>Réseaux sociaux</h4>
-   <p><span class="attente-tag">À compléter</span>Liens Facebook, Instagram et YouTube de l'association.</p>
+   <h4>Partenaires</h4>
+   {LOGOS}
+   <h4 style="margin-top:22px">Réseaux sociaux</h4>
+   <p><span class="attente-tag">À compléter</span>Liens Facebook et Instagram de l'association.</p>
   </div>
  </div>
  <div class="pied-bas"><span>© 2026 Erquy en Scène — association loi 1901</span><span>Maquette de refonte</span></div>
@@ -200,7 +211,9 @@ def carte_saison(s):
         btns = f'<a class="btn btn-or" href="{s["page"]}">Voir la fiche du spectacle</a>'
         if not s["passe"]:
             btns += f'<a class="btn btn-ligne" href="{HELLO}" target="_blank" rel="noopener">Réserver</a>'
-        corps = f'<p>{esc(s["chapo"])}</p>'
+        corps = f'<p>{esc(s["chapo"])}</p><p class="meta">Durée : {esc(s["duree"]) if s.get("duree") else '<span class="attente-tag">À confirmer</span>'}</p>'
+        if s.get("yt"):
+            corps += f'<p><a href="https://www.youtube.com/watch?v={s["yt"]}" target="_blank" rel="noopener">▶ Voir le teaser</a></p>'
     else:
         img = f'<img src="img/{s["img"]}" alt="Affiche : {esc(s["titre"])}" loading="lazy">' if s["img"] else \
               '<div style="background:linear-gradient(135deg,#1f6fa8,#0f3d5e);display:grid;place-items:center;font-family:var(--titre);font-size:1.8rem;min-height:180px;padding:20px;text-align:center">Concert<br>d\'ouverture</div>'
@@ -281,7 +294,7 @@ def home():
         <a class="btn btn-or" href="{HELLO}" target="_blank" rel="noopener">Réserver sur HelloAsso</a>
         <a class="btn btn-ligne" href="{p["page"]}">Découvrir le spectacle</a>
       </div>
-      <p style="margin-top:18px">Billetterie à l'office de tourisme d'Erquy : <a href="{TELHREF}">{TEL}</a></p>
+      <p style="margin-top:18px">Réservations : office de tourisme d'Erquy, <a href="{TELHREF}">{TEL}</a><br>3, rue du 19 mars 1962, BP 81, 22430 Erquy · <a href="mailto:info@cela.bzh">info@cela.bzh</a></p>
     </div>
     <div class="affiche-cadre contenu"><div class="projecteur" aria-hidden="true"></div>
       <img src="img/{p["img"]}" alt="Affiche de {esc(p["titre"])}" width="617" height="861" fetchpriority="high"></div>
@@ -324,7 +337,7 @@ def home():
  <div class="wrap">
   <div class="grille deux">
    <div class="encadre verre reveal"><h3>Le verre de l'amitié</h3><p style="margin:0">{esc(VERRE)}</p></div>
-   <div class="encadre reveal"><h3>Agenda culturel</h3><p>Retrouvez nos dates sur l'agenda externe Agendaou.</p><a class="btn btn-ligne" href="{AGENDA}" target="_blank" rel="noopener">Ouvrir Agendaou</a></div>
+   <div class="encadre reveal"><h3>Agenda culturel</h3><p>Retrouvez nos dates dans Le Cri de l'Ormeau.</p><a class="btn btn-ligne" href="{CRI}" target="_blank" rel="noopener">Ouvrir Le Cri de l'Ormeau</a></div>
   </div>
  </div>
 </section>
@@ -333,12 +346,13 @@ def home():
  <div class="wrap">
   <div class="titre-section reveal"><span class="kicker">Ils nous soutiennent</span><h2>Nos partenaires</h2></div>
   <div class="partenaires reveal">
+   {LOGOS}
+  </div>
+  <div class="partenaires reveal" style="margin-top:24px">
    <a href="{MAIRIE}" target="_blank" rel="noopener">Mairie d'Erquy</a>
-   <a href="{OT}" target="_blank" rel="noopener">Office de tourisme Cap d'Erquy</a>
    <a href="{HELLO}" target="_blank" rel="noopener">HelloAsso</a>
-   <a href="{AGENDA}" target="_blank" rel="noopener">Agendaou</a>
+   <a href="{CRI}" target="_blank" rel="noopener">Le Cri de l'Ormeau</a>
    <a href="{PASS}" target="_blank" rel="noopener">Pass Culture</a>
-   <span class="encadre attente" style="margin:0;padding:12px 20px"><span class="attente-tag">À compléter</span>Autres partenaires à confirmer</span>
   </div>
  </div>
 </section>
@@ -352,7 +366,7 @@ def fiche(s, i):
     o = head(f"{s['titre']} — {s['date']}", f"{s['titre']} ({s['genre'].lower()}), {s['date'].lower()} à {s['heure']} à l'Ancre des Mots d'Erquy. {s['chapo']}", "img/" + s["img"])
     o += header(PROCHAIN["page"] if s.get("prochain") else "saison-2026-2027.html")
     o += page_hero(esc(s["titre"]), f'{esc(s["genre"])} — {esc(s["date"])} à {esc(s["heure"])}', s["photo"], s["titre"], ("saison-2026-2027.html", "Saison 2026-2027"))
-    btns = "" if s["passe"] else f'<div class="btn-groupe" style="margin-bottom:26px"><a class="btn btn-or" href="{HELLO}" target="_blank" rel="noopener">Réserver sur HelloAsso</a><a class="btn btn-ligne" href="{OT}" target="_blank" rel="noopener">Office de tourisme</a></div><p>Par téléphone : <a href="{TELHREF}">{TEL}</a> (office de tourisme d\'Erquy)</p>'
+    btns = "" if s["passe"] else RESA
     if s["passe"]:
         btns = '<div class="encadre"><p style="margin:0">Ce spectacle a déjà eu lieu. Merci aux spectateurs ! Retrouvez la suite de la saison ci-dessous.</p></div>'
     dist = ""
@@ -374,6 +388,7 @@ def fiche(s, i):
     <div><dt>Heure</dt><dd>{esc(s["heure"])}</dd></div>
     <div><dt>Lieu</dt><dd>{esc(s["lieu"])}</dd></div>
     <div><dt>Tarifs</dt><dd>{s["prix"][0]} / réduit {s["prix"][1]}</dd></div>
+    <div><dt>Durée</dt><dd>{esc(s["duree"]) if s.get("duree") else "à confirmer"}</dd></div>
    </dl>
    {"" if s["passe"] else cd(s)}
    <p class="recit">{esc(s["recit"])}</p>
@@ -435,7 +450,7 @@ def saison():
    <div class="encadre"><p style="font-size:1.25rem;margin:0">{esc(RULE)}</p></div>
    <p>Le tarif réduit s'applique aussi, sur présentation d'un justificatif, aux moins de 25 ans, aux étudiants et aux demandeurs d'emploi, ainsi qu'aux abonnés d'Erquy en Scène et du Festival d'Avignon OFF 2026.</p>
    <div class="encadre verre"><h3>Le verre de l'amitié</h3><p style="margin:0">{esc(VERRE)}</p></div>
-   <div class="btn-groupe"><a class="btn btn-or" href="en-pratique.html#tarifs">Tous les tarifs</a><a class="btn btn-ligne" href="{AGENDA}" target="_blank" rel="noopener">Agenda Agendaou</a></div>
+   <div class="btn-groupe"><a class="btn btn-or" href="en-pratique.html#tarifs">Tous les tarifs</a><a class="btn btn-ligne" href="{CRI}" target="_blank" rel="noopener">Le Cri de l'Ormeau</a></div>
   </div>
   <div class="reveal cadre-or"><img src="img/affiche-generale.jpg" alt="Affiche générale de la saison 2026-2027 d'Erquy en Scène" loading="lazy" style="max-width:420px;margin:auto"></div>
  </div>
@@ -445,64 +460,66 @@ def saison():
 
 # ================= QUI SOMMES-NOUS =================
 def qui():
-    o = head("Qui sommes-nous ? L'association et le théâtre d'Erquy", "Erquy en Scène, association de bénévoles née en 2004, programme les spectacles du théâtre municipal d'Erquy, l'Ancre des Mots, d'octobre à mai.")
+    def b(img, alt):
+        return f'<a><img src="img/{img}" alt="{esc(alt)}" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"><span>{esc(alt)}</span></a>'
+    o = head("Qui sommes-nous ? L'association et le théâtre d'Erquy", "Depuis 2004, Erquy en Scène diffuse le spectacle vivant professionnel à Erquy, au théâtre de l'Ancre des Mots, d'octobre à mai.")
     o += header("qui-sommes-nous.html")
-    o += page_hero("Qui sommes-nous ?", "Une équipe de bénévoles passionnés, au service de la scène à Erquy depuis 2004.", "bando.jpg", "Qui sommes-nous")
+    o += page_hero("Qui sommes-nous ?", "Une équipe de bénévoles passionnés, au service du spectacle vivant professionnel à Erquy depuis 2004.", "ancre-facade.jpg", "Qui sommes-nous")
     o += f"""<section>
  <div class="wrap duo">
   <div class="reveal">
    <span class="kicker">L'association</span><h2>Erquy en Scène, association loi 1901</h2>
-   <p>Née en 2004, Erquy en Scène fait vivre le spectacle vivant à Erquy. Son équipe de bénévoles met en œuvre l'ensemble de la saison : de sept à huit spectacles ou festivals, d'octobre à mai.</p>
-   <p>Le programme est choisi collégialement, à partir des retours des festivals d'Avignon et de Barjac ou de la cérémonie des Molières : théâtre, musique, chant, danse, humour… Une fois la saison établie, la communication et la billetterie se mettent en place, à l'office de tourisme d'Erquy.</p>
-   <p>L'association accueille aussi les artistes et les équipes techniques, et gère la salle les jours de spectacle. Elle travaille avec la municipalité et l'agglomération, qui la soutiennent financièrement et mettent l'Ancre des Mots à sa disposition.</p>
+   <p>Depuis 2004, Erquy en Scène diffuse le spectacle vivant professionnel à Erquy. Son équipe de bénévoles met en œuvre l'ensemble de la saison, d'octobre à mai, au rythme d'un spectacle par mois.</p>
+   <p>Le programme est choisi collégialement, à partir des retours du Festival d'Avignon, de la cérémonie des Molières ou de spectacles appréciés par les bénévoles : théâtre, musique, chant, danse, humour… Une fois la programmation établie, la billetterie est mise en place à l'office de tourisme d'Erquy et sur internet (HelloAsso). Pour chaque spectacle, Erquy en Scène assure la communication dans les médias : affichage, distribution de flyers sur les marchés, presse quotidienne et hebdomadaire locale, réseaux sociaux (Facebook et Instagram).</p>
+   <p>À chaque représentation, l'association accueille les artistes et les équipes techniques, et gère la salle les jours de spectacle.</p>
+   <p>La municipalité soutient financièrement Erquy en Scène et met à sa disposition le théâtre de l'Ancre des Mots. Le Festival de théâtre amateur est également parrainé par la communauté d'agglomération.</p>
   </div>
-  <div class="reveal cadre-or"><img src="img/logo.jpg" alt="Logo Erquy en Scène : deux masques de théâtre et un ruban rouge" style="background:var(--creme);padding:30px;border-radius:14px;width:100%;max-width:420px;margin:auto" width="149" height="75"></div>
+  <div class="reveal"><img src="img/logo-hd.jpg" alt="Logo Erquy en Scène : deux masques de théâtre et un ruban rouge" style="background:#fff;padding:30px;border-radius:14px;width:100%;max-width:460px;margin:auto" width="720" height="343"></div>
  </div>
 </section>
 
 <section class="ocean">
  <div class="wrap"><div class="titre-section reveal"><span class="kicker">Nos valeurs</span><h2>Ce qui nous anime</h2></div>
-  <div class="grille trois">
-   <div class="carte reveal"><div class="corps"><h3>Le choix collectif</h3><p>Chaque spectacle est choisi ensemble, pour la qualité des textes et des interprètes.</p></div></div>
-   <div class="carte reveal"><div class="corps"><h3>Le plaisir du public</h3><p>Une salle conviviale, des spectacles pour tous les âges, et le verre de l'amitié partagé après la représentation.</p></div></div>
-   <div class="carte reveal"><div class="corps"><h3>L'amateur à l'honneur</h3><p>Chaque année, le Festival de théâtre amateur donne la scène aux troupes de Bretagne et d'ailleurs.</p></div></div>
+  <div class="grille deux">
+   <div class="carte reveal"><div class="corps"><h3>Le choix collectif</h3><p>Chaque spectacle est sélectionné pour sa qualité : texte, mise en scène, interprétation. Les choix de programmation font l'objet d'une concertation de l'ensemble des bénévoles.</p></div></div>
+   <div class="carte reveal"><div class="corps"><h3>Le plaisir du public</h3><p>Notre programmation éclectique permet d'offrir des spectacles variés et souvent originaux. La salle de l'Ancre des Mots accueille jusqu'à 300 spectateurs. Au terme de chaque représentation, spectateurs, comédiens et bénévoles se rencontrent autour d'un verre de l'amitié.</p></div></div>
   </div></div>
 </section>
 
 <section class="sombre">
  <div class="wrap">
-  <div class="titre-section reveal"><span class="kicker">Repères</span><h2>Histoire de l'association</h2></div>
-  <ol class="frise reveal" style="justify-content:center">
-   <li><time>2004</time><strong>Création</strong><em>Naissance d'Erquy en Scène, association loi 1901</em></li>
-   <li><time>2004 → 2026</time><strong>Saison après saison</strong><em>Un spectacle environ par mois, d'octobre à mai</em></li>
-   <li class="prochain"><time>2026-2027</time><strong>Saison en cours</strong><em>Dix dates</em></li>
-   <li><time>Mai 2027</time><strong>20e Festival</strong><em>Théâtre amateur, pièce courte</em></li>
-  </ol>
-  {attente("Chronologie détaillée (premières saisons, faits marquants) : à compléter avec les archives de l'association.")}
+  <div class="titre-section reveal"><span class="kicker">Souvenirs de scène</span><h2>Quelques spectacles joués à l'Ancre des Mots ces dernières années</h2></div>
+  <div class="carrousel reveal" role="region" aria-label="Diaporama des spectacles des dernières saisons">
+   <div class="piste" tabindex="0">
+    {b("graeme.jpg","Graeme Allwright")}{b("intramuros.jpg","Intra Muros")}{b("porteur.jpg","Porteur d'histoire")}{b("voulez.jpg","Voulez-vous danser")}{b("photo-tcqvv.jpg","Tout ce que vous voulez")}{b("photo-terreur.jpg","Terreur")}
+   </div>
+   <div class="fleches"><button class="fleche" data-prev aria-label="Photos précédentes">‹</button><button class="fleche" data-next aria-label="Photos suivantes">›</button></div>
+  </div>
+  {attente("Photos des dernières saisons à fournir par l'association : elles remplaceront et compléteront ce diaporama.")}
  </div>
 </section>
 
 <section>
  <div class="wrap duo inverse">
-  <div class="reveal cadre-or"><img src="img/ancre.jpg" alt="Façade de l'Ancre des Mots, théâtre municipal d'Erquy" loading="lazy"></div>
+  <div class="reveal cadre-or"><img src="img/ancre-facade.jpg" alt="Façade de l'Ancre des Mots, théâtre municipal d'Erquy" loading="lazy"></div>
   <div class="reveal">
-   <span class="kicker">Le théâtre municipal</span><h2>L'Ancre des Mots</h2>
-   <p>Scène culturelle de la ville, l'Ancre des Mots accueille théâtre, musique, danse, chanson et humour dans le centre d'Erquy, Square de la mairie. C'est là que se jouent les spectacles de la saison.</p>
-   <p>Selon des sources tierces, la salle compte environ 315 places, dont quatre emplacements pour fauteuils roulants en parterre — <em>à confirmer</em>.</p>
-   {attente("Historique du bâtiment : à compléter avec la mairie.")}
+   <span class="kicker">Le théâtre</span><h2>L'Ancre des Mots</h2>
+   <p>Scène culturelle de la ville, l'Ancre des Mots accueille théâtre, musique, danse, chanson et humour dans le centre d'Erquy, Square de la mairie. C'est là que se jouent tous les spectacles de la saison.</p>
+   <h3>Historique</h3>
+   <p>L'actuelle salle de spectacle fut construite en 1954 sur proposition d'André Cornu (1892-1980). Fils d'un préfet des Côtes-d'Armor, il fut député de Saint-Brieuc de 1932 à 1936, conseiller général de 1945 à 1948, puis, ami de René Pleven et membre du même parti de la gauche démocratique, sénateur de 1948 à 1971, maire d'Erquy de 1953 à 1971 et, de 1951 à 1954, secrétaire d'État aux Beaux-Arts.</p>
+   <p>Il en confia la réalisation à Jean Fauny, architecte briochin, qui conçut le complexe salle de théâtre, salle des fêtes et mairie que l'on connaît encore aujourd'hui.</p>
+   <p>C'est lors de la rénovation de la salle en 2004 que l'association Erquy en Scène, créée à cette époque pour y programmer des spectacles, a proposé le nom d'Ancre des Mots.</p>
+   <p>Au cœur de la commune, attenante à la mairie, l'Ancre des Mots est un point central de la vie culturelle locale. Équipée d'un matériel de qualité en son, lumière, audio et vidéo, elle est un lieu privilégié pour les spectacles, séminaires et conférences. La salle peut accueillir aujourd'hui plus de 300 spectateurs, dont quatre emplacements pour fauteuils roulants en parterre.</p>
+   {attente("Photos de l'intérieur de la salle, à réaliser.")}
   </div>
  </div>
 </section>
 
 <section class="velours">
- <div class="wrap">
-  <div class="titre-section reveal"><span class="kicker">L'équipe</span><h2>Bureau &amp; bénévoles</h2></div>
-  <div class="grille trois">
-   <div class="carte reveal"><div class="corps"><span class="genre">Présidence</span><h3><span class="attente-tag">À compléter</span>Nom</h3><p>Photo et mot de bienvenue à ajouter.</p></div></div>
-   <div class="carte reveal"><div class="corps"><span class="genre">Trésorerie</span><h3><span class="attente-tag">À compléter</span>Nom</h3><p>Composition du bureau à confirmer.</p></div></div>
-   <div class="carte reveal"><div class="corps"><span class="genre">Secrétariat</span><h3><span class="attente-tag">À compléter</span>Nom</h3><p>Composition du bureau à confirmer.</p></div></div>
-  </div>
-  <p class="lead reveal" style="margin:30px auto 0;text-align:center">Et toute l'équipe de bénévoles, présente à chaque spectacle : accueil du public, billetterie sur place, accueil des artistes, technique et verre de l'amitié.</p>
+ <div class="wrap" style="text-align:center">
+  <div class="titre-section reveal"><span class="kicker">L'équipe</span><h2>Les bénévoles d'Erquy en Scène</h2></div>
+  <div class="video-attente reveal" style="max-width:900px;margin:0 auto"><div><p style="font-size:1.2rem"><span class="attente-tag">À compléter</span>Photo de groupe des bénévoles, décontractée : sur la scène de l'Ancre des Mots ou sur la plage.</p></div></div>
+  <p class="lead reveal" style="margin:30px auto 0">Présents à chaque spectacle : accueil du public, billetterie sur place, accueil des artistes, technique et verre de l'amitié.</p>
  </div>
 </section>
 """
@@ -555,7 +572,7 @@ def galerie():
 def pratique():
     o = head("En pratique : accès, tarifs, billetterie", "Comment venir à l'Ancre des Mots d'Erquy, tarifs de la saison 2026-2027, billetterie, abonnement, Pass Culture et verre de l'amitié.")
     o += header("en-pratique.html")
-    o += page_hero("En pratique", "Tout pour préparer votre venue à l'Ancre des Mots.", "ancre.jpg", "En pratique")
+    o += page_hero("En pratique", "Tout pour préparer votre venue à l'Ancre des Mots.", "ancre-drapeaux.jpg", "En pratique")
     o += f"""<section>
  <div class="wrap grille deux">
   <div class="reveal">
@@ -595,14 +612,12 @@ def pratique():
     <p>Il s'applique sur présentation d'un justificatif aux moins de vingt-cinq ans, aux étudiants et aux chômeurs, aux abonnés d'Erquy en Scène pour la saison 2026-2027 et aux abonnés du Festival d'Avignon OFF 2026.</p></div>
     <div class="encadre"><h3>Abonnement</h3><p style="margin:0">Abonnement nominatif à partir de trois spectacles (hors Festival Théâtre Amateur et Murder Party). La carte d'abonnement donne aussi droit au tarif réduit pour les autres spectacles de la saison.</p></div></div>
    <div class="reveal"><h3>Où réserver ?</h3>
+    {RESA}
     <ul class="coches">
-     <li>Office de tourisme d'Erquy : <a href="{TELHREF}">{TEL}</a></li>
-     <li>En ligne : <a href="{HELLO}" target="_blank" rel="noopener">HelloAsso</a></li>
      <li>Par courrier, avec un chèque et une enveloppe timbrée à votre adresse</li>
      <li>Sur place, le soir du spectacle, s'il reste des places</li>
      <li>Le Pass Culture est accepté (<a href="{PASS}" target="_blank" rel="noopener">pass.culture.fr</a>)</li>
-    </ul>
-    <div class="btn-groupe"><a class="btn btn-or" href="{HELLO}" target="_blank" rel="noopener">Réserver sur HelloAsso</a></div></div>
+    </ul></div>
   </div>
  </div>
 </section>
@@ -610,7 +625,7 @@ def pratique():
 <section class="velours" id="verre">
  <div class="wrap duo">
   <div class="reveal"><span class="kicker">Convivialité</span><h2>Le verre de l'amitié</h2><p style="font-size:1.25rem">{esc(VERRE)}</p></div>
-  <div class="reveal"><div class="encadre"><h3>Agenda externe</h3><p>Retrouvez les dates sur Agendaou.</p><a class="btn btn-ligne" href="{AGENDA}" target="_blank" rel="noopener">Ouvrir Agendaou</a></div></div>
+  <div class="reveal"><img src="img/ancre-facade.jpg" alt="Façade de l'Ancre des Mots" loading="lazy" style="border-radius:14px"></div>
  </div>
 </section>
 
@@ -652,14 +667,13 @@ def contact():
     <li><strong>Adresse :</strong> Mairie d'Erquy, 11 Square de l'Hôtel de Ville, 22430 Erquy</li>
     <li><strong>Téléphone :</strong> <a href="tel:+33781211204">07 81 21 12 04</a></li>
     <li><strong>E-mail :</strong> <a href="mailto:contact@erquy-enscene.fr">contact@erquy-enscene.fr</a></li>
-    <li><strong>Billetterie :</strong> office de tourisme d'Erquy, <a href="{TELHREF}">{TEL}</a></li>
+    <li><strong>Réservations :</strong> office de tourisme d'Erquy, <a href="{TELHREF}">{TEL}</a>, 3, rue du 19 mars 1962, BP 81, 22430 Erquy, <a href="mailto:info@cela.bzh">info@cela.bzh</a>, ou en ligne sur <a href="{HELLO}" target="_blank" rel="noopener">HelloAsso</a></li>
    </ul>
    <h3>Liens utiles</h3>
    <div class="partenaires" style="justify-content:flex-start">
     <a href="{HELLO}" target="_blank" rel="noopener">HelloAsso</a>
     <a href="{MAIRIE}" target="_blank" rel="noopener">Mairie d'Erquy</a>
-    <a href="{OT}" target="_blank" rel="noopener">Office de tourisme</a>
-    <a href="{AGENDA}" target="_blank" rel="noopener">Agendaou</a>
+    <a href="{CRI}" target="_blank" rel="noopener">Le Cri de l'Ormeau</a>
    </div>
   </div>
  </div>
@@ -693,13 +707,13 @@ def mentions():
     o += footer(); write("mentions-legales.html", o)
 
 # Nettoyage des pages supprimées de la v1
-for old in ("prochain-spectacle.html", "festival-theatre-amateur-2027.html", "murder-party-2027.html"):
+for old in ("prochain-spectacle.html", "festival-theatre-amateur-2027.html", "murder-party-2027.html", "galerie-videos.html"):
     p = os.path.join(OUT, old)
     if os.path.exists(p): os.remove(p)
 # Anciennes adresses redirigées (Netlify)
 with open(os.path.join(OUT, "_redirects"), "w") as f:
-    f.write(f"/prochain-spectacle.html  /{PROCHAIN['page']}  301\n/festival-theatre-amateur-2027.html  /saison-2026-2027.html#festival  301\n/murder-party-2027.html  /saison-2026-2027.html#murder-party  301\n")
+    f.write(f"/prochain-spectacle.html  /{PROCHAIN['page']}  301\n/festival-theatre-amateur-2027.html  /saison-2026-2027.html#festival  301\n/murder-party-2027.html  /saison-2026-2027.html#murder-party  301\n/galerie-videos.html  /saison-2026-2027.html  301\n")
 
-home(); saison(); qui(); galerie(); pratique(); contact(); merci(); mentions()
+home(); saison(); qui(); pratique(); contact(); merci(); mentions()
 for i, s in enumerate(SPEC): fiche(s, i)
 print("ok — prochain :", PROCHAIN["titre"])
