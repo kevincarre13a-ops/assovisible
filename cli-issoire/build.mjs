@@ -252,7 +252,7 @@ function pageHero({ eyebrow, title, lead, theme, icone, photos = [] }) {
 }
 
 const seanceRow = (ico, label, val) =>
-  `<div class="row">${icon(ico)}<div><dt>${label}</dt><dd>${val ? esc(val) : todo()}</dd></div></div>`;
+  val === false ? '' : `<div class="row">${icon(ico)}<div><dt>${label}</dt><dd>${val ? esc(val) : todo()}</dd></div></div>`;
 
 function seance(s) {
   return `<div class="seance">
@@ -301,9 +301,9 @@ function participer(a) {
   const p = a.participer;
   return `<div>
     <h3>${esc(p.titre)}</h3>
-    <div class="duo">
+    <div class="${p.beneficier ? 'duo' : ''}">
       <div><h3 style="margin-top:0">${icon('mic')} Participer</h3><p>${esc(p.participer)}</p><a class="btn btn--theme" href="contact.html?activite=${a.slug}#formulaire">Rejoindre le groupe ${icon('arrow')}</a></div>
-      <div><h3 style="margin-top:0">${icon('book')} En bénéficier</h3><p>${esc(p.beneficier)}</p>${a.liens && a.liens[0] ? `<a class="btn btn--ghost" href="${esc(a.liens[0].url)}"${NEWTAB}>${esc(a.liens[0].texte)} ${icon('external')}</a>` : ''}</div>
+      ${p.beneficier ? `<div><h3 style="margin-top:0">${icon('book')} En bénéficier</h3><p>${esc(p.beneficier)}</p>${a.liens && a.liens[0] ? `<a class="btn btn--ghost" href="${esc(a.liens[0].url)}"${NEWTAB}>${esc(a.liens[0].texte)} ${icon('external')}</a>` : ''}</div>` : ''}
     </div>
   </div>`;
 }
@@ -319,6 +319,7 @@ function fiche(a) {
   <div class="fiche__body fiche__body--split">
     <div class="fiche__text">
       ${cover ? `<figure class="cover">${img(cover.src, cover.alt)}<figcaption class="credit">${creditLabel(cover)}</figcaption></figure>` : ''}
+      ${a.descriptionTitre ? `<h3>${esc(a.descriptionTitre)}</h3>` : ''}
       ${a.description.map((p) => `<p>${esc(p)}</p>`).join('')}
       ${a.faits ? `<div class="facts">${a.faits.map((f) => `<div class="fact"><b data-count="${f.valeur}"${f.format === 'annee' ? ' data-plain="1"' : ''}>${f.valeur}</b><span>${esc(f.label)}</span></div>`).join('')}</div>` : ''}
       ${a.points ? `<h3>${esc(a.pointsTitre || 'À savoir')}</h3><ul class="points">${a.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
@@ -589,15 +590,33 @@ themes.forEach(themePage);
   <div class="container split" style="align-items:start">
     <div class="${reveal(0)}">
       <span class="eyebrow">Histoire</span>
-      <h2>Quelques repères</h2>
-      <p>Le CLI est une association très ancienne et très ancrée dans la vie locale. Cette page attend le récit de son histoire, écrit par ceux qui l'ont vécue.</p>
-      <p>${todo("Texte de l'histoire du club à compléter")}</p>
+      <h2>L'histoire du CLI</h2>
+      <h3>L'idée de randonneurs</h3>
+      <p>L'association a été fondée en 1999 par un groupe d'amateurs de randonnée souhaitant organiser des activités culturelles et de loisirs pour adultes dans un esprit de convivialité et de solidarité.</p>
+      <blockquote class="quote"><p>« Tout a commencé pendant une randonnée. On était un groupe de marcheurs qui se retrouvait pour des balades sur la journée et qui voulait élargir leurs horizons en organisant des sorties de trois à cinq jours dans nos montagnes. Le CLI est né. »</p><cite>Michel Denoux, membre fondateur</cite></blockquote>
+      <h3>Premiers ateliers chez des particuliers</h3>
+      <p>Avant de s'installer à la Maison des associations en 2003, le CLI a navigué entre le Centre Pomel et la Maison des jeunes.</p>
+      <blockquote class="quote"><p>« On a même fait de la ferronnerie, mais cela n'a pas tenu car cela demandait trop de moyens. Le théâtre a aussi fait une brève apparition. »</p><p>« Au début, les cours d'informatique se faisaient chez un particulier qui avait un bureau équipé. Et le premier livre audio a été enregistré chez Michel, c'était un sketch dans un bar. »</p><cite>Jean Gay</cite></blockquote>
+      <h3>Un bêtisier en préparation…</h3>
+      <p>Deux fois par semaine, l'atelier Les Voix d'Yss se retrouve pour enregistrer des livres audio. Ceux-ci sont ensuite prêtés à des personnes empêchées de lire.</p>
+      <blockquote class="quote"><p>« On a enregistré un livre de 600 pages. Un an de travail pour 10-12 heures d'écoute. Forcément, il y a eu des loupés, et donc des fous rires. J'avais d'ailleurs commencé à faire un bêtisier avec tous ces enregistrements ! »</p><cite>Jean Chappe</cite></blockquote>
+      <p>Le club multi-activités Culture et Loisirs Issoirien est devenu un acteur incontournable de la vie associative issoirienne.</p>
     </div>
-    <ol class="timeline ${reveal(1)}">
-      <li><b>${todo('Année de création')}</b><br>Fondation du Club Culture et Loisirs Issoirien.</li>
-      <li><b>Mars 2004</b><br>Naissance des Voix d'Yss, à l'initiative d'Andrée Malet, avec l'aide logistique de Michel Denoux.</li>
-      <li><b>Aujourd'hui</b><br>${site.chiffres.adherents} adhérents, ${site.chiffres.activites} activités et des bénévoles qui animent le club toute la semaine.</li>
-    </ol>
+    <div class="${reveal(1)}">
+      <figure class="history-photo">${img('club/veterans-1999', 'Photo de groupe des membres du club en 1999', { sizes: '(min-width: 900px) 520px, 100vw' })}<figcaption>Photo souvenir des « vétérans » de 1999. Merci à Stan Surowka.</figcaption></figure>
+      <ol class="timeline">
+        <li><b>1999</b><br>Fondation du Club Culture et Loisirs Issoirien par un groupe de randonneurs.</li>
+        <li><b>2003</b><br>Installation à la Maison des associations, après le Centre Pomel et la Maison des jeunes.</li>
+        <li><b>Mars 2004</b><br>Naissance des Voix d'Yss, à l'initiative d'Andrée Malet, avec l'aide logistique de Michel Denoux.</li>
+        <li><b>Aujourd'hui</b><br>${site.chiffres.adherents} adhérents, ${site.chiffres.activites} activités et des bénévoles qui animent le club toute la semaine.</li>
+      </ol>
+      <div class="founders">
+        <h3>Les membres fondateurs (le bureau)</h3>
+        <p>Michel Denoux · Paul Dumas · Madeleine Fouihloux · Monique Toribio · Guy Vignal</p>
+        <h3>Avec ceux du premier conseil d'administration</h3>
+        <p>Henry Cambon · Michèle Chaumés · Hélène Cornand · Nicole Gergois · René Langlois · François Lemoine · Gisèle Rieuf</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -755,7 +774,7 @@ ${tryBand()}`;
       <h2>Cookies et suivi</h2>
       <p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience. Les polices et les photos sont hébergées avec le site. Seul le plan de la page Contact est fourni par OpenStreetMap, qui peut recevoir votre adresse IP lors de son affichage.</p>
       <h2>Photographies</h2>
-      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'image de fond de la Chaîne des Puys, les photos de danse et de modelage, les illustrations des Nouvelles technologies et des Voix d'Yss, le logo du club et celui de la Ville d'Issoire ont été fournis par le club.</p>
+      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'image de fond de la Chaîne des Puys, les photos de danse (dont celle de l'équipe de Dansons Ensemble), de modelage et de vannerie, les illustrations des Nouvelles technologies et des Voix d'Yss, le logo du club et celui de la Ville d'Issoire ont été fournis par le club. La photo souvenir des « vétérans » de 1999 (page Le club) est due à Stan Surowka.</p>
       <p>Les autres photos marquées « Photo d'illustration » (gymnastique, pilates, jeux de société, randonnée cycliste et ateliers) proviennent de la banque d'images libre Unsplash (licence Unsplash) : elles ne montrent pas les adhérents du club et pourront être remplacées par des photos des séances.</p>
       <p>Toute personne reconnaissable qui souhaite le retrait d'une image peut écrire à <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> : elle sera retirée rapidement.</p>
       <h2>Propriété intellectuelle</h2>

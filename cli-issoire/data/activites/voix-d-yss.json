@@ -6,7 +6,7 @@
   "icone": "mic",
   "resume": "Enregistrer des livres audio pour les personnes malvoyantes ou empêchées de lire.",
   "description": [
-    "Les Voix d'Yss sont au service des personnes, jeunes ou adultes, empêchées de lire en raison d'un handicap visuel, moteur, cognitif ou d'un trouble « dys ». Elles enregistrent des ouvrages destinés exclusivement à la Bibliothèque Sonore de Chamalières, qui fait partie du réseau des 120 Bibliothèques Sonores de France, au sein de l'Association des Donneurs de Voix, reconnue d'utilité publique depuis 1977.",
+    "Les Voix d'Yss enregistrent des ouvrages destinés exclusivement aux Bibliothèques Sonores par l'intermédiaire de la Bibliothèque Sonore de Chamalières, qui fait partie du réseau des 120 Bibliothèques Sonores de France, au sein de l'Association des Donneurs de Voix, reconnue d'utilité publique depuis 1977.",
     "Cette activité du CLI a été créée en mars 2004, à l'initiative d'Andrée Malet, avec l'aide logistique de Michel Denoux."
   ],
   "faits": [
@@ -35,8 +35,8 @@
       "jours": "Mardi",
       "horaires": "10h00–12h00",
       "lieu": "Salle Danube, Maison des associations",
-      "animateur": null,
-      "tarif": null,
+      "animateur": "Philippe Coudé de Foresto",
+      "tarif": "Activité incluse dans l'adhésion au club",
       "note": null
     },
     {
@@ -45,8 +45,8 @@
       "jours": "Vendredi",
       "horaires": "14h00–17h00",
       "lieu": "Salle Danube, Maison des associations",
-      "animateur": null,
-      "tarif": null,
+      "animateur": "Catherine Bourdain",
+      "tarif": "Activité incluse dans l'adhésion au club",
       "note": null
     }
   ],
@@ -55,13 +55,11 @@
     "Chaque groupe choisit son livre, à condition que le titre ne figure pas déjà au catalogue de la Bibliothèque Sonore.",
     "L'enregistrement se fait avec 8 micros reliés à une table de mixage et à un ordinateur portable. Le logiciel libre Audacity sert à enregistrer, nettoyer et monter les enregistrements.",
     "Une heure d'écoute représente environ 3 heures d'enregistrement brut et 12 heures de montage. Le montage est fait par certains lecteurs, chez eux, sur leur propre ordinateur.",
-    "Le livre terminé est transmis à la Bibliothèque Sonore au format MP3.",
-    "Le mardi de 9h à 10h, en marge des Bibliothèques Sonores, une institutrice fait enregistrer à ses élèves des ouvrages destinés aux jeunes."
+    "Le livre terminé est transmis à la Bibliothèque Sonore au format MP3."
   ],
   "participer": {
-    "titre": "Comment participer ou en bénéficier ?",
-    "participer": "Vous aimez lire à voix haute, ou le montage audio vous intéresse ? Venez rencontrer le groupe : écrivez-nous depuis la page Contact en choisissant « Les Voix d'Yss », ou passez à la permanence du samedi.",
-    "beneficier": "Les livres enregistrés sont destinés exclusivement aux adhérents de la Bibliothèque Sonore de Chamalières. Pour en bénéficier, renseignez-vous auprès d'elle ou de l'Association des Donneurs de Voix."
+    "titre": "Comment participer ?",
+    "participer": "Vous aimez lire à voix haute, ou le montage audio vous intéresse ? Venez rencontrer le groupe : écrivez-nous depuis la page Contact en choisissant « Les Voix d'Yss », ou passez à la permanence du samedi."
   },
   "photos": [
     {

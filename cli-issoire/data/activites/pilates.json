@@ -12,11 +12,11 @@
     {
       "intitule": "Pilates",
       "description": null,
-      "jours": null,
-      "horaires": null,
-      "lieu": null,
-      "animateur": null,
-      "tarif": null,
+      "jours": "Jeudi",
+      "horaires": "9h15–10h15 et 10h30–11h30",
+      "lieu": "Salle du Parquet, Maison des associations",
+      "animateur": "Betty Soares (USI)",
+      "tarif": "21 € par trimestre",
       "note": null
     }
   ],
@@ -28,5 +28,5 @@
     }
   ],
   "liens": [],
-  "source": "Activité absente de l'ancien site : toutes les informations pratiques sont à renseigner par le responsable (fichier data/activites/pilates.json)."
+  "source": "Informations fournies par le club (décembre 2026). Présentation de l'activité à compléter."
 }

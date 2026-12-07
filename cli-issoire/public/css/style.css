@@ -562,3 +562,16 @@ body.inner::before { content: ""; position: fixed; right: 0; top: 0; z-index: -1
 .hero__facts li { background: rgba(30, 28, 90, .35); }
 /* ---------- tableau à groupes (ateliers annuels / modules trimestriels) ---------- */
 .table__group th { background: var(--t); color: var(--cd); font: 900 1.05rem var(--font-title); text-align: left; padding: .7em 1em; }
+
+/* Histoire du club */
+.quote { margin: 18px 0 22px; padding: 16px 22px; background: #fff; border-left: 6px solid var(--bleu); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.quote p { margin: 0 0 8px; font-style: italic; }
+.quote cite { display: block; font-style: normal; font-weight: 700; color: var(--nuit); }
+.quote cite::before { content: "— "; }
+.history-photo { margin: 0 0 30px; }
+.history-photo img { width: 100%; height: auto; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.history-photo figcaption { margin-top: 8px; font-size: .95rem; color: #4a4f5c; }
+.founders { margin-top: 30px; background: #fff; padding: 20px 24px; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.founders h3 { font-size: 1.1rem; margin: 0 0 6px; }
+.founders p { margin: 0 0 16px; }
+.founders p:last-child { margin-bottom: 0; }

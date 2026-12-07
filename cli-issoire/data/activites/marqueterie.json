@@ -15,10 +15,11 @@
       "description": null,
       "jours": "Lundi et mardi (jours non fériés)",
       "horaires": "14h00–18h00 (après-midi)",
-      "lieu": "Maison des associations",
-      "animateur": null,
-      "tarif": null,
-      "note": null
+      "lieu": "Salle l'Atelier, Maison des associations",
+      "animateur": "Lundi : Bernard Estève · Mardi : Georges Morvan",
+      "tarif": "Format A4 : 10 €. Colle d'os et nerf : 1,50 €. Les prix sont ajustables en fonction du coût de la matière première.",
+      "note": null,
+      "animateurLabel": "Animateurs"
     }
   ],
   "photos": [
@@ -28,11 +29,6 @@
       "illustration": true
     }
   ],
-  "liens": [
-    {
-      "texte": "Calendrier marqueterie saison 2025-2026 (PDF, archive)",
-      "url": "https://web.archive.org/web/2026/https://www.cli63.com/documents/calendrier-marqueterie-2025-26.pdf"
-    }
-  ],
-  "source": "Ancien site cli63.com (archives web), page « La Marqueterie ». Animateur et tarif à renseigner."
+  "liens": [],
+  "source": "Fiche mise à jour par le club (décembre 2026)."
 }

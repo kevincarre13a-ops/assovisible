@@ -2,32 +2,27 @@
   "ordre": 9,
   "slug": "poterie-modelage",
   "theme": "ateliers",
-  "titre": "Poterie et modelage",
+  "titre": "Modelage Céramique",
   "icone": "vase",
-  "resume": "Pots, plats, sculptures : le plaisir de transformer l'argile, au four de la Maison des associations.",
+  "resume": "Créer avec la terre, un moyen de se reconnecter en direct avec la matière, de ralentir, de lâcher-prise et de s'exprimer autrement pour découvrir la beauté de l'imperfection maîtrisée.",
   "description": [
-    "Le travail de l'argile traverse les millénaires et tous les pays du monde. Modestement mais avec passion, le groupe essaie de retrouver les gestes et les techniques de nos lointains ancêtres, mais aussi ceux des céramistes et sculpteurs contemporains.",
-    "Guidés par les plus expérimentés, les participants découvrent le plaisir de transformer des blocs d'argile au gré de leurs envies, avec des surprises, des succès, et parfois des déceptions : réussites ou échecs donnent envie de recommencer. Toutes les séances réunissent débutants et anciens, dans l'entraide et la bonne humeur.",
-    "Chaque année, le groupe progresse en participant à un stage de céramique Raku chez un potier de la région et/ou à un stage de sculpture avec un sculpteur professionnel et un modèle vivant. Ces stages sont payants et facultatifs."
+    "Vous avez dit « keramos » ??? C'est quoi ça ???",
+    "Effectivement ! C'est ce dont nous parlons : la céramique, le premier art du feu maîtrisé par l'homme il y a très très longtemps.",
+    "Nous pourrions évoquer aussi : poterie, modelage, terre cuite et cuisson raku, grès émaillé, faïence, porcelaine et bien d'autres encore… C'est bien cet art ancestral, la céramique, qui rassemble toutes ses déclinaisons.",
+    "De la terre à l'objet ; manipulée, façonnée, décorée, colorée, séchée et enfin cuite, c'est avec application et concentration qu'entre nos mains la terre prend forme et se transforme en objets d'art, utilitaires ou décoratifs, figuratifs ou abstraits.",
+    "Tenez ! Voilà une superbe silhouette drapée d'une robe d'un rouge profond qui s'approche de la maisonnette au toit couleur paille, aux volets bleus ; c'est aussi ce chat noir et blanc qui la regarde, entouré de fleurs multicolores, la pomme d'un jaune éclatant posée juste à côté d'un superbe ours blanc rayé de fines lignes noires ; que dire de ce bol carré percé de cœurs et d'étoiles ; impossible d'y déguster un quelconque thé ! Cette scène improbable se déroule à près de 1000 degrés dans le four de la Maison des associations.",
+    "C'est dans l'atelier de cette maison que les artistes du CLI nous proposent ces créations sorties de leur imaginaire, libres de créer à leur propre rythme, conseillés par les plus expérimentés.",
+    "Notre activité, le modelage céramique, nous permet d'explorer notre créativité, d'améliorer notre savoir-faire, de le partager, de progresser pour transmettre cette passion aux débutants. Nous essayons ainsi de perpétuer cet art magique aux résultats parfois imprévisibles mais toujours riches d'enseignements."
   ],
   "seances": [
     {
-      "intitule": "Poterie",
-      "description": "Pots, plats, coupes, boîtes et objets décoratifs : plaques, colombins, tournage, moulage… Après séchage, les pièces sont cuites puis émaillées dans le four de la Maison des associations.",
-      "jours": "Jeudi et/ou vendredi",
-      "horaires": "Jeudi 13h30–17h30 · Vendredi 14h00–18h00",
-      "lieu": "Salle Atelier, Maison des associations",
-      "animateur": "Joëlle et Henri (conseillers)",
-      "tarif": null,
-      "note": null
-    },
-    {
-      "intitule": "Modelage",
-      "description": "Sculptures plus ou moins figuratives : figures humaines, animaux réalistes ou fabuleux. Après séchage, les œuvres sont cuites, puis le plus souvent patinées et cirées.",
-      "jours": "Lundi",
-      "horaires": "9h00–12h00",
-      "lieu": "Salle Atelier, Maison des associations",
-      "animateur": "Aliette",
+      "intitule": "Atelier céramique",
+      "description": null,
+      "jours": "Lundi, mardi, jeudi et vendredi",
+      "horaires": "Lundi et mardi 8h45–12h00 · Jeudi 13h30–16h45 et 17h00–20h15 · Vendredi 13h30–16h45",
+      "lieu": "Salle l'Atelier, Maison des associations",
+      "animateur": "Christian Fuster",
+      "animateurLabel": "Responsable et conseils",
       "tarif": null,
       "note": null
     }
@@ -45,5 +40,6 @@
     }
   ],
   "liens": [],
-  "source": "Ancien site cli63.com (archives web), page « Activités poterie et modelage »."
+  "source": "Texte et informations fournis par le responsable de l'activité (décembre 2026).",
+  "descriptionTitre": "L'atelier Céramique"
 }

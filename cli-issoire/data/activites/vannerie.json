@@ -6,7 +6,7 @@
   "icone": "basket",
   "resume": "Tresser l'osier : trois créneaux par semaine pour apprendre et créer.",
   "description": [
-    "L'atelier de vannerie se pratique trois fois par semaine. Un calendrier de l'année en cours précise les dates des séances."
+    "L'atelier de vannerie se pratique trois fois par semaine. Un calendrier de la saison précise les dates des séances."
   ],
   "seances": [
     {
@@ -14,24 +14,24 @@
       "description": null,
       "jours": "Jeudi, vendredi et samedi",
       "horaires": "Jeudi 8h45–11h45 · Vendredi 8h45–11h45 · Samedi 9h00–12h00",
-      "lieu": null,
-      "animateur": null,
-      "tarif": null,
+      "lieu": "Salle l'Atelier, Maison des associations",
+      "animateur": "Bernard Estève",
+      "tarif": "Le prix de l'ouvrage réalisé est fonction de son poids : 0,041 € le gramme au 1er décembre 2026. Les prix sont ajustables en fonction du coût de la matière première.",
       "note": null
     }
   ],
   "photos": [
     {
-      "src": "illustrations/vannerie",
-      "alt": "Mains qui tressent l'osier",
-      "illustration": true
+      "src": "activites/vannerie-panier",
+      "alt": "Panier en osier blanc à anses, réalisé à l'atelier vannerie",
+      "illustration": false
     }
   ],
   "liens": [
     {
-      "texte": "Calendrier vannerie 2025-2026 (PDF, archive)",
-      "url": "https://web.archive.org/web/2025/https://www.cli63.com/documents/calendrier-vannerie-2025-26.pdf"
+      "texte": "Calendrier vannerie 2026-2027 (PDF)",
+      "url": "/documents/calendrier-vannerie-2026-27.pdf"
     }
   ],
-  "source": "Ancien site cli63.com (archives web). Lieu, animateur et tarif à renseigner."
+  "source": "Fiche mise à jour par le club (décembre 2026)."
 }

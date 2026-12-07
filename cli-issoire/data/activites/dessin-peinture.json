@@ -6,17 +6,19 @@
   "icone": "brush",
   "resume": "Un atelier le lundi après-midi, dans la lumière de la salle Tournesol.",
   "description": [
-    "L’activité peinture se déroule au premier étage de la Maison des associations, en salle Tournesol, le lundi après-midi."
+    "L'aquarelle, la peinture à l'huile, l'acrylique, le pastel, sont les différentes techniques utilisées. Chaque adhérent utilise son matériel. Des chevalets de peinture, des pinceaux et différents produits sont à disposition.",
+    "L'activité est accessible à tous. Elle favorise la créativité, l'expression, la convivialité, le relationnel. Les plus expérimentés nous conseillent sur notre projet.",
+    "Les séances se déroulent dans une très bonne ambiance malgré l'absence de professeur."
   ],
   "seances": [
     {
       "intitule": "Atelier dessin et peinture",
       "description": null,
       "jours": "Lundi",
-      "horaires": "14h00–17h30 (après-midi)",
+      "horaires": "13h30–17h00",
       "lieu": "Salle Tournesol, 1er étage de la Maison des associations",
-      "animateur": null,
-      "tarif": null,
+      "animateur": "Sylvie Lecherbonnier",
+      "tarif": "Activité incluse dans l'adhésion au club",
       "note": null
     }
   ],
@@ -28,5 +30,5 @@
     }
   ],
   "liens": [],
-  "source": "Ancien site cli63.com (archives web), page « L'activité peinture ». Animateur et tarif à renseigner."
+  "source": "Fiche mise à jour par le club (décembre 2026)."
 }

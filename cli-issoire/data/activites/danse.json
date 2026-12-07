@@ -4,26 +4,35 @@
   "theme": "convivialite",
   "titre": "Danse",
   "icone": "music",
-  "resume": "« Dansons ensemble » : valse, cha-cha, tango, madison et nouveautés, sans prise de tête.",
+  "resume": "Nous vous proposons de danser avec nous dans une ambiance détendue et conviviale.",
   "description": [
-    "La danse de société est accessible à tous. C'est une activité culturelle divertissante qui favorise la convivialité, le relationnel et le lien social, en solo, en couple ou en groupe.",
-    "Elle entretient la mémoire et la souplesse du corps, éloigne le stress et la timidité. La danse en ligne développe la mobilité, le rythme, la mémoire, la coordination et la confiance en soi.",
-    "L'activité « Dansons Ensemble » propose une initiation aux danses françaises (valse, java), aux danses standard (tango, paso doble, cha-cha), aux danses traditionnelles (chapelloise, brise-pieds) et aux nouveautés (koudourou, cumbia, jerusalema).",
-    "Dès la première séance, vous posez vos pas sur des rythmes modernes et entraînants. Durant la première année d'initiation, vous découvrez les danses de base incontournables : madison, valse, cha-cha, tango et rock."
+    "« Dansons Ensemble » est une activité culturelle divertissante, attrayante ; elle favorise la convivialité, le relationnel, le lien social.",
+    "Elle fait découvrir la musique et le rythme, améliore le maintien et le savoir-vivre en communauté ; elle entretient la mémoire et la souplesse du corps, elle éloigne le stress et la timidité.",
+    "Les effets de la danse de société dépassent le simple plaisir corporel. Elle donne un sentiment d'unité à un groupe animé par les mêmes mouvements et un rythme commun.",
+    "La danse en ligne développe la mobilité, le rythme, la mémoire, la coordination et la confiance en soi. Elle fait travailler simultanément le corps et l'esprit.",
+    "L'activité « Dansons Ensemble » s'intéresse non seulement aux authentiques danses françaises (valse, java…) mais aussi aux danses standard (tango, paso doble, cha-cha…), aux danses trad (chapelloise, brise-pieds…) et à toute danse nouvelle (koudourou, cumbia, jerusalema…).",
+    "Dès la première séance, vous aurez appris à poser vos pas sur des rythmes modernes et entraînants. Vous enchaînerez les séances et l'apprentissage de nouvelles chorégraphies aux tons musicaux variés.",
+    "C'est dans une ambiance détendue et conviviale que vous goûterez au plaisir de la danse."
   ],
   "seances": [
     {
-      "intitule": "Dansons ensemble",
+      "intitule": "Dansons Ensemble",
       "description": null,
-      "jours": null,
-      "horaires": null,
-      "lieu": null,
-      "animateur": null,
+      "jours": "Vendredi",
+      "horaires": "Débutants à 17h00 · Intermédiaires à 18h00 · Confirmés de 19h00 à 20h00",
+      "lieu": "Salle de l'Amicale Laïque",
+      "animateur": "Christian Fuster",
+      "animateurLabel": "Responsable de l'activité",
       "tarif": null,
-      "note": "Venez essayer : la première séance est une découverte."
+      "note": "Venez essayer… avec l'équipe de Dansons Ensemble !"
     }
   ],
   "photos": [
+    {
+      "src": "activites/danse-equipe",
+      "alt": "L'équipe de Dansons Ensemble, tout sourire, invite à venir danser",
+      "illustration": false
+    },
     {
       "src": "activites/danse-salle",
       "alt": "Séance de danse du club en salle",
@@ -41,5 +50,5 @@
     }
   ],
   "liens": [],
-  "source": "Texte repris de l'ancien site. Jours, horaires, lieu et animateur n'y figuraient pas : à renseigner par le responsable."
+  "source": "Texte et informations fournis par le club (décembre 2026). Tarif à confirmer."
 }

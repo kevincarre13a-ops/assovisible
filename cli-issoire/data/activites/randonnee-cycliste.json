@@ -4,21 +4,21 @@
   "theme": "sorties",
   "titre": "Randonnée cycliste",
   "icone": "bike",
-  "resume": "Sorties à vélo entre amis et séjours de plusieurs jours.",
+  "resume": "Deux sorties hebdomadaires de 50 à 70 km, et un séjour vélo chaque année en mai.",
   "description": [
-    "La section randonnée cycliste du CLI organise des sorties et des séjours à vélo.",
-    "Elle propose notamment un séjour annuel : en 2026, du 18 au 22 mai, à Mauriac, dans le Cantal. Un clip vidéo en garde le souvenir.",
-    "Les jours, horaires, lieux de rendez-vous et règles de la section sont à compléter par son responsable."
+    "La section randonnée cycliste du CLI propose tout au long de l'année deux sorties hebdomadaires entre 50 et 70 kilomètres, dans la campagne environnante.",
+    "Les itinéraires sont décidés sur place au moment du départ. Selon les effectifs présents, deux groupes sont constitués.",
+    "Chaque année au mois de mai, il est organisé un séjour vélo à l'extérieur."
   ],
   "seances": [
     {
       "intitule": "Sorties à vélo",
       "description": null,
-      "jours": null,
-      "horaires": null,
-      "lieu": null,
-      "animateur": null,
-      "tarif": null,
+      "jours": "Lundi et jeudi",
+      "horaires": "13h30",
+      "lieu": "Parking du Coq Hardi à Issoire",
+      "animateur": "Philippe Combe",
+      "tarif": false,
       "note": null
     }
   ],
@@ -27,11 +27,6 @@
       "src": "illustrations/randonnee-cycliste",
       "alt": "Cyclistes seniors sur une petite route",
       "illustration": true
-    },
-    {
-      "src": "activites/velo-route-des-fromages",
-      "alt": "Le parcours « Route des fromages » vers Salers, du séjour vélo du club",
-      "illustration": false
     }
   ],
   "liens": [
@@ -40,5 +35,5 @@
       "url": "https://youtu.be/9U1uh0BSjiQ"
     }
   ],
-  "source": "Ancien site cli63.com : les règles de la section n'y figuraient que sous forme d'image. Informations pratiques à renseigner."
+  "source": "Fiche mise à jour par le club (décembre 2026)."
 }
