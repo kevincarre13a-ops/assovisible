@@ -49,7 +49,8 @@
     "accroche": "Créer de ses mains, et faire travailler sa tête.",
     "intro": "Vannerie, modelage céramique, peinture sur soie, dessin, marqueterie et exercices pour la mémoire.",
     "image": "activites/modelage",
-    "fonce": "#8A6100"
+    "fonce": "#8A6100",
+    "heroUneParActivite": true
   },
   {
     "slug": "nouvelles-technologies",

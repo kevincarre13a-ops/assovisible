@@ -4,9 +4,9 @@
   "theme": "convivialite",
   "titre": "Pilates",
   "icone": "leaf",
-  "resume": "Activité à présenter : fiche en attente du responsable.",
+  "resume": "Un renforcement musculaire doux, pour les muscles profonds et la posture.",
   "description": [
-    "La présentation du pilates est à rédiger par le responsable de l’activité : contenu de la séance, public, matériel à apporter."
+    "Le Pilates est une méthode de renforcement musculaire doux qui cible les muscles profonds, améliore la posture et associe mouvements contrôlés et respiration."
   ],
   "seances": [
     {
@@ -28,5 +28,5 @@
     }
   ],
   "liens": [],
-  "source": "Informations fournies par le club (décembre 2026). Présentation de l'activité à compléter."
+  "source": "Informations fournies par le club (décembre 2026)."
 }

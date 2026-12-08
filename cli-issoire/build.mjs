@@ -46,8 +46,9 @@ const todayISO = new Date().toISOString().slice(0, 10);
 const onColor = (t) => (['ateliers', 'club'].includes(t.slug) ? '#1F2430' : '#FFFFFF');
 const cvars = (t) => `--c:${t.couleur};--cd:${t.fonce};--t:${t.teinte};--on:${onColor(t)}`;
 const NEWTAB = ' target="_blank" rel="noopener"';
+const opensNewTab = (u) => isExternal(u) || /\.pdf$/i.test(u);
 const link = (l, cls = '') =>
-  `<a href="${esc(l.url)}"${isExternal(l.url) ? NEWTAB : ''}${cls ? ` class="${cls}"` : ''}>${esc(l.texte)}${isExternal(l.url) ? '<span class="sr-only"> (nouvel onglet)</span>' : ''}</a>`;
+  `<a href="${esc(l.url)}"${opensNewTab(l.url) ? NEWTAB : ''}${cls ? ` class="${cls}"` : ''}>${esc(l.texte)}${opensNewTab(l.url) ? '<span class="sr-only"> (nouvel onglet)</span>' : ''}</a>`;
 
 const ICONS = {
   smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2.5 4 2.5S16 14 16 14"/><path d="M9 9.5h.01M15 9.5h.01"/>',
@@ -232,9 +233,9 @@ ${body}
 }
 
 /* ---------- briques ---------- */
-function pageHero({ eyebrow, title, lead, theme, icone, photos = [] }) {
+function pageHero({ eyebrow, title, lead, theme, icone, photos = [], max = 4 }) {
   const t = theme || NEUTRAL;
-  const figs = photos.slice(0, 4).map((p) => `<figure>${img(p.src, '', { sizes: '25vw' })}</figure>`).join('');
+  const figs = photos.slice(0, max).map((p) => `<figure>${img(p.src, '', { sizes: '25vw' })}</figure>`).join('');
   return `<section class="page-hero${t.slug === 'club' ? ' page-hero--club' : ''}" style="${cvars(t)}">
   ${t.image ? `<div class="page-hero__bg" style="background-image:url('${esc(pic(t.image, 'l'))}')" aria-hidden="true"></div>` : ''}
   <div class="page-hero__band" aria-hidden="true"></div>
@@ -245,7 +246,7 @@ function pageHero({ eyebrow, title, lead, theme, icone, photos = [] }) {
       <h1>${esc(title)}</h1>
       <p class="lead">${esc(lead)}</p>
     </div>
-    ${figs ? `<div class="page-hero__photos" aria-hidden="true">${figs}</div>` : ''}
+    ${figs ? `<div class="page-hero__photos${max > 4 ? ' page-hero__photos--6' : ''}" aria-hidden="true">${figs}</div>` : ''}
   </div>
   <div class="volcans" aria-hidden="true"></div>
 </section>`;
@@ -499,8 +500,9 @@ ${tryBand()}`;
 /* Pages de thèmes */
 function themePage(t) {
   const acts = activites.filter((a) => a.theme === t.slug);
-  const photos = acts.flatMap((a) => a.photos || []);
-  const hero = pageHero({ eyebrow: 'Notre thème', title: t.nom, lead: t.intro, theme: t, icone: t.icone, photos });
+  // heroUneParActivite : une tuile par activité (première photo de chaque fiche)
+  const photos = t.heroUneParActivite ? acts.map((a) => (a.photos || [])[0]).filter(Boolean) : acts.flatMap((a) => a.photos || []);
+  const hero = pageHero({ eyebrow: 'Notre thème', title: t.nom, lead: t.intro, theme: t, icone: t.icone, photos, max: t.heroUneParActivite ? 6 : 4 });
   let extra = '';
   if (t.slug === 'sorties') {
     const ev = calendrier.evenements.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -774,7 +776,7 @@ ${tryBand()}`;
       <h2>Cookies et suivi</h2>
       <p>Ce site n'utilise aucun cookie de suivi ni outil de mesure d'audience. Les polices et les photos sont hébergées avec le site. Seul le plan de la page Contact est fourni par OpenStreetMap, qui peut recevoir votre adresse IP lors de son affichage.</p>
       <h2>Photographies</h2>
-      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'image de fond de la Chaîne des Puys, les photos de danse (dont celle de l'équipe de Dansons Ensemble), de modelage et de vannerie, les illustrations des Nouvelles technologies et des Voix d'Yss, le logo du club et celui de la Ville d'Issoire ont été fournis par le club. La photo souvenir des « vétérans » de 1999 (page Le club) est due à Stan Surowka. L'illustration du peloton cycliste a été fournie par le club.</p>
+      <p>Les photos de sorties, de voyages et de la vie du club proviennent des albums des adhérents du club (voyages 2024 et 2025). L'image de fond de la Chaîne des Puys, les photos de danse (dont celle de l'équipe de Dansons Ensemble), de modelage et de vannerie, les illustrations des Nouvelles technologies et des Voix d'Yss, le logo du club et celui de la Ville d'Issoire ont été fournis par le club. La photo souvenir des « vétérans » de 1999 (page Le club) est due à Stan Surowka. L'illustration du peloton cycliste est une image créée par intelligence artificielle par le responsable de la section, avec l'accord des adhérents dont elle s'inspire.</p>
       <p>Les autres photos marquées « Photo d'illustration » (gymnastique, pilates, jeux de société et ateliers) proviennent de la banque d'images libre Unsplash (licence Unsplash) : elles ne montrent pas les adhérents du club et pourront être remplacées par des photos des séances.</p>
       <p>Toute personne reconnaissable qui souhaite le retrait d'une image peut écrire à <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> : elle sera retirée rapidement.</p>
       <h2>Propriété intellectuelle</h2>

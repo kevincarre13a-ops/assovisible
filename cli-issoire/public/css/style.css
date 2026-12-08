@@ -575,3 +575,9 @@ body.inner::before { content: ""; position: fixed; right: 0; top: 0; z-index: -1
 .founders h3 { font-size: 1.1rem; margin: 0 0 6px; }
 .founders p { margin: 0 0 16px; }
 .founders p:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .page-hero__photos--6 { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .page-hero__photos--6 figure { border-radius: 18px; }
+  .page-hero__photos--6 figure:nth-child(3n+2) { transform: rotate(2deg) translateY(14px); }
+  .page-hero__photos--6 figure:nth-child(3n+1), .page-hero__photos--6 figure:nth-child(3n) { transform: rotate(-2deg); }
+}
