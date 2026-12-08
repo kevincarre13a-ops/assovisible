@@ -204,16 +204,10 @@ main:focus { outline: none; }
 .etagere__planche { height: 18px; margin-top: -1px; background: linear-gradient(#3a2b1e, #20170f); box-shadow: 0 14px 22px -10px rgba(0, 0, 0, .45); position: relative; }
 .etagere__planche::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: #6b4f36; }
 
-/* ---------- livre-objet : couverture mise en scène ---------- */
-.livre-objet { position: relative; perspective: 900px; }
-.livre-objet picture { position: relative; transform-origin: 10% 50%; transform: rotateY(-14deg) rotateZ(-1.2deg); transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s; box-shadow: var(--ombre); border-radius: 1px 4px 4px 1px; overflow: hidden; background: var(--papier-clair); }
-.livre-objet picture::after { /* dos et reflet */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, .28) 0, rgba(255, 255, 255, .25) 1.6%, rgba(0, 0, 0, .08) 3.4%, transparent 6%, transparent 70%, rgba(255, 255, 255, .12) 100%);
-}
-a:hover .livre-objet picture, a:focus-visible .livre-objet picture, .livre-objet:hover picture { transform: rotateY(0) rotateZ(0) translateY(-8px); box-shadow: 0 2px 2px rgba(0, 0, 0, .1), 0 30px 40px -18px rgba(27, 23, 18, .55); }
-.etagere__livre:nth-child(even) .livre-objet picture { transform: rotateY(-10deg) rotateZ(1deg); }
-.livre-objet--grand picture { transform: rotateY(-8deg) rotateZ(-1deg); }
+/* ---------- couvertures : image brute, à plat, légère animation au survol ---------- */
+.livre-objet { position: relative; }
+.livre-objet picture, .couverture picture { position: relative; transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; box-shadow: 0 1px 2px rgba(27, 23, 18, .12), 0 12px 24px -14px rgba(27, 23, 18, .45); background: var(--papier-clair); }
+a:hover .livre-objet picture, a:focus-visible .livre-objet picture { transform: translateY(-6px); box-shadow: 0 2px 3px rgba(0, 0, 0, .1), 0 22px 32px -18px rgba(27, 23, 18, .55); }
 
 /* ---------- présentation (texte de l'éditeur) ---------- */
 .presentation { display: grid; gap: 1rem 4rem; }
@@ -564,7 +558,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--vermillon);
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .revele { opacity: 1; transform: none; }
-  .livre-objet picture, .etagere__livre:nth-child(even) .livre-objet picture { transform: none; }
   .frise__trait path { stroke-dashoffset: 0 !important; }
 }
 
@@ -572,3 +565,17 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--vermillon);
   .entete, .pied, .appel, .feuilletage, .outils { display: none; }
   body { background: #fff; }
 }
+
+/* ---------- ajouts : accueil sobre, sommaire, grilles ---------- */
+.heros--sobre { padding-bottom: 0; }
+.heros--sobre .heros__titre { margin-bottom: 0; }
+.presentation--accueil .tampon--grand { margin-top: 1rem; }
+@media (max-width: 899px) { .presentation--accueil .presentation__col { display: none; } }
+.presentation--accueil .presentation__texte p { font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); }
+.couverture--grande { max-width: 420px; margin-inline: auto; }
+.nouveaute__texte .chapo { margin-bottom: 0; }
+.sommaire ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.sommaire a { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--encre); border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 500; }
+.sommaire a:hover { background: var(--encre); color: var(--papier-clair); }
+@media (min-width: 900px) { .grille-livres--5 { grid-template-columns: repeat(5, 1fr); gap: 2.5rem 1.8rem; } .grille-livres--5 .carte-livre__titre { font-size: 1.2rem; } }
+.carte-livre__pied .prix, .carte-livre__pied .lien-fleche { white-space: nowrap; }

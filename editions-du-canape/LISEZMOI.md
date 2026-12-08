@@ -59,7 +59,6 @@ Quand une information manque (ISBN, imprimeur, directeur de publication…), éc
   "sousTitre": "sous-titre",
   "accroche": "Une ou deux phrases pour donner envie.",
   "ordre": 9,
-  "categories": ["jeunesse", "poesie"],
   "auteurs": ["Prénom Nom"],
   "illustrateurs": ["Prénom Nom"],
   "credits": [
@@ -67,6 +66,10 @@ Quand une information manque (ISBN, imprimeur, directeur de publication…), éc
     { "role": "Illustrations", "noms": "Prénom Nom" },
     { "role": "Maquette et conception graphique", "noms": "Thomas Gerbier" }
   ],
+  "texte": "Prénom Nom",
+  "illustrations": "Prénom Nom",
+  "maquette": "Thomas Gerbier",
+  "editeur": "éditions du Canapé",
   "presentation": ["Premier paragraphe.", "Deuxième paragraphe."],
   "reliure": "livre broché",
   "pages": 64,
@@ -76,7 +79,6 @@ Quand une information manque (ISBN, imprimeur, directeur de publication…), éc
   "isbn": "978-2-9591989-?-?",
   "date": "janvier 2027",
   "dateISO": "2027-01",
-  "impression": "à préciser",
   "librairies": ["bedelire", "jeux-de-pages"],
   "commande": "Pour commander *Titre du livre*, utilisez le formulaire de contact.",
   "couverture": { "src": "images/livres/nom-du-livre/couverture.jpg", "alt": "Description de la couverture pour les personnes aveugles." },
@@ -88,22 +90,40 @@ Quand une information manque (ISBN, imprimeur, directeur de publication…), éc
 ```
 
 - **`slug`** : le nom du dossier, il sert aussi d’adresse de la page (`/livres/nom-du-livre/`).
-- **`ordre`** : la place du livre dans le catalogue et sur l’étagère de l’accueil (1 = en premier).
-- **`categories`** : choisissez parmi `jeunesse`, `poesie`, `photo-art`, `bilingue`, `ateliers` (livres faits avec des classes), `recherche`. Un livre `ateliers` ou `recherche` apparaît aussi dans la rubrique « Livres en partage ».
+- **`ordre`** : la place du livre dans le catalogue (1 = en premier).
+- **`texte`, `illustrations`, `maquette`, `editeur`** : les lignes de la fiche technique (identiques pour tous les livres). Mettez `"—"` quand il n'y a pas d'illustrations ou de texte. Pour une coédition, indiquez les deux éditeurs dans `editeur`.
+- **`credits`** : ne sert plus qu'au lien « découvrir son travail » (voir *Vox Corporis*) ; vous pouvez le laisser tel quel.
 - **`prix`** : un nombre avec un point (`14.9` pour 14,90 €), ou `null` si le livre n’est pas vendu.
 - **`disponibilite`** : `"en vente"` (bouton « Commander ce livre »), `"hors commerce"` (bouton « Demander un exemplaire ») ou `"épuisé"`.
 - **`librairies`** : les identifiants de `data/librairies.json`.
-- **`nouveaute": true`** : met le livre en avant sur l’accueil (à n’utiliser que pour un seul livre ; enlevez-le de l’ancien).
-- Facultatifs : `"public"`, `"techniques"`, `"langues": ["fr", "it"]`, `"epigraphe"`, `"citation"`, `"avertissement"`, `"partage": true`.
+- Facultatifs : `"public"`, `"epigraphe"`, `"citation"`, `"avertissement"`, `"partage": true` (le livre apparaît alors dans « Des livres en partage », sur la page La maison).
 - **`alt`** : décrivez l’image en une phrase. C’est indispensable pour l’accessibilité et pour Google.
 
-Le livre apparaîtra automatiquement dans le catalogue, l’étagère de l’accueil, la liste déroulante du bon de commande, les « livres proches », la carte des librairies et le plan du site.
+Le livre apparaîtra automatiquement dans le catalogue, la liste déroulante du bon de commande, la liste des librairies et le plan du site.
+
+## Changer l’actualité de l’accueil
+
+L’accueil affiche le texte de présentation et **une seule actualité** (nouveauté, salon, parution prochaine…). Elle se règle dans `data/site.json`, rubrique `"actualite"` :
+
+```json
+"actualite": {
+  "surtitre": "Nouveauté",
+  "date": "septembre 2026",
+  "titre": "Miette la mouette",
+  "texte": "Un poème, des gravures, une mouette et un héron… Découvrez la nouvelle parution du Canapé.",
+  "image": { "src": "images/livres/miette-la-mouette/couverture.jpg", "alt": "Couverture de Miette la mouette." },
+  "lien": "/livres/miette-la-mouette/",
+  "libelleLien": "Découvrir le livre"
+}
+```
+
+Pour un salon : `"surtitre": "Actualité"`, un autre titre, un autre texte, une photo dans `images/carnet/`, et éventuellement un lien vers l’article du Carnet. `image` et `lien` sont facultatifs.
 
 ## Ajouter un projet « À paraître »
 
 1. Déposez le visuel dans `images/projets/nom-du-projet/vignette.jpg` (et éventuellement `image-01.jpg`, `image-02.jpg`…).
-2. Dans `data/projets.json`, copiez un projet existant et adaptez-le. Le champ **`statut`** accepte : `"en préparation"`, `"sous presse"`, `"bientôt disponible"`, `"à paraître"` ou `"à préciser"`. Ajoutez `"archive": true` pour ranger un projet dans « Encore dans les cartons ».
-3. Le projet apparaît sur la page « À paraître », sur l’accueil (les 4 premiers de la liste) et dans le formulaire « Être prévenu de la sortie ».
+2. Dans `data/projets.json`, copiez un projet existant et adaptez-le. Le champ **`statut`** accepte : `"en préparation"`, `"sous presse"`, `"bientôt disponible"`, `"à paraître"` ou `"à préciser"`.
+3. Le projet apparaît sur la page « À paraître ».
 
 Quand le livre paraît : supprimez-le de `projets.json` et ajoutez-le dans `livres.json`.
 
@@ -131,7 +151,7 @@ Quand le livre paraît : supprimez-le de `projets.json` et ajoutez-le dans `livr
 - **`livres`** / **`projets`** : les `slug` des livres ou projets dont parle l’article. L’article apparaîtra automatiquement dans « L’histoire de ce livre » sur leur fiche.
 - Plusieurs photos ? Ajoutez-les dans `photos` : elles formeront une galerie à feuilleter.
 
-Les articles sont triés par date tout seuls ; les 3 plus récents apparaissent sur l’accueil.
+Les articles sont triés par date tout seuls.
 
 ## Ajouter une librairie
 
@@ -170,11 +190,11 @@ Il ne traite que les nouvelles images. Sans cet outil, le site fonctionne quand 
 
 ## Textes de la maison, équipe, adresse
 
-Tout est dans `data/site.json` : présentation, histoire, textes de la page contact, équipe et complices (avec les livres liés), partenaires, étapes de la frise « Comment naît un livre », adresse, RNA, SIRET, directeur de publication.
+Tout est dans `data/site.json` : présentation, histoire, actualité de l’accueil, textes de la page contact, équipe et complices (avec les livres liés), partenaires, étapes de la frise « Comment naît un livre » (page La maison), adresse, RNA, SIRET, directeur de publication.
 
 ## Formulaires
 
-Les formulaires (contact/commande et « Être prévenu de la sortie ») utilisent **Netlify Forms**. Les messages arrivent dans l’interface Netlify (rubrique *Forms*). Pour les recevoir par e-mail : *Forms → Form notifications → Add notification → Email notification*. Un champ caché anti-spam est déjà en place.
+Le formulaire de contact et de commande utilise **Netlify Forms**. Les messages arrivent dans l’interface Netlify (rubrique *Forms*). Pour les recevoir par e-mail : *Forms → Form notifications → Add notification → Email notification*. Un champ caché anti-spam est déjà en place.
 
 ## Nom de domaine
 

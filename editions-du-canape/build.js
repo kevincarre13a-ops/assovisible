@@ -108,7 +108,6 @@ const NAV = [
   ['/', 'Accueil'],
   ['/catalogue/', 'Catalogue'],
   ['/a-paraitre/', 'À paraître'],
-  ['/livres-en-partage/', 'Livres en partage'],
   ['/carnet/', 'Carnet'],
   ['/la-maison/', 'La maison'],
   ['/contact/', 'Contact']
@@ -183,7 +182,7 @@ ${contenu}
       <h2 class="pied__titre">Le Canapé</h2>
       <ul class="pied__liens">
         <li><a href="/contact/#librairies">Où trouver nos livres</a></li>
-        <li><a href="/livres-en-partage/">Faire un livre avec une classe</a></li>
+        <li><a href="/la-maison/">La maison</a></li>
         <li><a href="/carnet/">Le Carnet</a></li>
         <li><a href="/mentions-legales/">Mentions légales et confidentialité</a></li>
       </ul>
@@ -254,9 +253,8 @@ function livreObjet(l, opts = {}) {
 }
 
 function carteLivre(l) {
-  const cats = (l.categories || []).join(' ');
-  const auteurs = l.credits.map((c) => `<span>${md(c.role)} : ${md(c.noms)}</span>`).slice(0, 2).join('');
-  return `<li class="carte-livre revele" data-categories="${cats}" data-recherche="${esc((l.titre + ' ' + (l.sousTitre || '') + ' ' + l.credits.map((c) => c.noms).join(' ')).toLowerCase())}">
+  const auteurs = [['Texte', l.texte], ['Illustrations', l.illustrations]].filter(([, v]) => v && v !== '—' && v !== AP).map(([k, v]) => `<span>${k} : ${md(v)}</span>`).join('');
+  return `<li class="carte-livre revele" data-recherche="${esc((l.titre + ' ' + (l.sousTitre || '') + ' ' + l.texte + ' ' + l.illustrations).toLowerCase())}">
   <a class="carte-livre__lien" href="/livres/${l.slug}/">
     ${livreObjet(l)}
     <span class="carte-livre__texte">
@@ -269,7 +267,6 @@ function carteLivre(l) {
     <span class="prix${l.prix == null ? ' prix--hc' : ''}">${prixTexte(l)}</span>
     <a class="lien-fleche" href="/livres/${l.slug}/" aria-label="Voir le livre ${esc(l.titre)}">Voir le livre</a>
   </div>
-  <ul class="etiquettes" aria-label="Catégories">${(l.categories || []).map((c) => `<li>${CATEGORIES[c]}</li>`).join('')}</ul>
 </li>`;
 }
 
@@ -362,105 +359,45 @@ const ctaFinal = (titre = 'Un projet de livre ? Écrivez-nous.', texte = site.co
 const pages = [];
 const ajouter = (chemin, html) => pages.push({ chemin, html });
 
-/* Accueil */
+/* Accueil : sobre, le texte de présentation et une actualité */
 (function accueil() {
-  const miette = livres.find((l) => l.nouveaute) || livres[0];
-  const etagere = livres.map((l) => `<li class="etagere__livre"><a href="/livres/${l.slug}/" aria-label="${esc(l.titre)}${l.sousTitre ? ' — ' + esc(l.sousTitre) : ''}">${livreObjet(l, { eager: l.ordre <= 3, sizes: '(max-width: 700px) 46vw, 240px' })}<span class="etagere__titre" aria-hidden="true">${esc(titreCourt(l))}</span></a></li>`).join('');
-  const projetsAccueil = projets.filter((p) => !p.archive).slice(0, 4);
+  const act = site.actualite;
   const contenu = `
-<section class="heros">
+<section class="heros heros--sobre">
   <div class="heros__texte grille">
-    <p class="surtitre">Maison d’édition associative · depuis 2023</p>
+    <p class="surtitre">${esc(site.devise)}</p>
     <h1 class="heros__titre"><span class="heros__les">les éditions du</span> Canapé</h1>
-    <p class="heros__chapo">${md(site.presentation[0]).replace('entre Gascogne et Touraine', '<em>entre Gascogne et Touraine</em>')}</p>
-    <p class="heros__mots"><span>livres illustrés</span><span>micro-édition auto-diffusée</span><span>livres faits à plusieurs</span></p>
-    <div class="heros__actions"><a class="bouton bouton--encre" href="/catalogue/">Feuilleter le catalogue</a><a class="lien-fleche" href="/la-maison/">Qui sommes-nous ?</a></div>
-  </div>
-  <div class="etagere" data-etagere>
-    <h2 class="visuellement-cache">L’étagère du Canapé</h2>
-    <ul class="etagere__rang" tabindex="0" aria-label="Étagère des ${livres.length} livres du catalogue, défilement horizontal">${etagere}</ul>
-    <div class="etagere__planche" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="section grille presentation">
+<section class="section grille presentation presentation--accueil" aria-label="Présentation">
   <div class="presentation__col">
-    <h2 class="titre-section"><span class="petites-caps">Le Canapé</span> Tout le monde s’y assied côte à côte</h2>
+    <p class="tampon tampon--grand" aria-hidden="true">depuis 2023</p>
   </div>
-  <div class="presentation__texte lettrine">${paras(site.presentation.slice(1))}</div>
+  <div class="presentation__texte lettrine">${paras(site.presentation)}</div>
 </section>
 
-<section class="section nouveaute" aria-labelledby="nouveaute-titre">
+${act ? `<section class="section nouveaute" aria-labelledby="actualite-titre">
   <div class="grille nouveaute__grille">
-    <div class="nouveaute__visuel revele">${livreObjet(miette, { grand: true, sizes: '(max-width: 700px) 80vw, 420px' })}
-      <div class="nouveaute__gravures">${(miette.images || []).slice(0, 3).map((im) => img(im, { sizes: '160px', small: true })).join('')}</div>
-    </div>
+    ${act.image ? `<div class="nouveaute__visuel revele"><div class="couverture couverture--grande">${img(act.image, { sizes: '(max-width: 700px) 80vw, 420px' })}</div></div>` : ''}
     <div class="nouveaute__texte">
-      <p class="surtitre"><span class="tampon">Nouveauté</span> ${esc(miette.date)}</p>
-      <h2 id="nouveaute-titre" class="titre-livre">${esc(miette.titre)}</h2>
-      <p class="nouveaute__credits">${miette.credits.slice(0, 2).map((c) => `${md(c.role)} : ${md(c.noms)}`).join(' · ')}</p>
-      <p class="chapo">${md(miette.accroche)}</p>
-      <p>${md(miette.presentation[0])}</p>
-      <p class="nouveaute__prix"><span class="prix prix--grand">${prixTexte(miette)}</span> <span class="nouveaute__fiche">${esc(miette.reliure)} · ${miette.pages} pages · ${esc(miette.format)}</span></p>
-      <div class="actions">${lienCommande(miette)}<a class="lien-fleche" href="/livres/${miette.slug}/">Feuilleter le livre</a></div>
+      <p class="surtitre"><span class="tampon">${esc(act.surtitre)}</span> ${esc(act.date || '')}</p>
+      <h2 id="actualite-titre" class="titre-livre">${esc(act.titre)}</h2>
+      <p class="chapo">${md(act.texte)}</p>
+      ${act.lien ? `<div class="actions"><a class="bouton bouton--encre" href="${act.lien}">${esc(act.libelleLien || 'En savoir plus')}</a></div>` : ''}
     </div>
   </div>
-</section>
-
-<section class="section grille" aria-labelledby="aparaitre-titre">
-  <div class="entete-section">
-    <h2 id="aparaitre-titre" class="titre-section"><span class="petites-caps">Dans les cartons</span> À paraître</h2>
-    <p>${site.accroches.aParaitre.map(esc).join(' ')}</p>
-    <a class="lien-fleche" href="/a-paraitre/">Tous les projets</a>
-  </div>
-  <ul class="grille-projets grille-projets--accueil">${projetsAccueil.map((p) => carteProjet(p)).join('')}</ul>
-</section>
-
-<section class="section partage-accroche" aria-labelledby="partage-titre">
-  <div class="grille partage-accroche__grille">
-    <div class="partage-accroche__images" aria-hidden="true">
-      ${img(livre('bestiaire-monstrueux').images[2], { sizes: '200px', small: true, cls: 'pa-1' })}
-      ${img(livre('chroniques-botaniques').images[0], { sizes: '200px', small: true, cls: 'pa-2' })}
-      ${img(livre('serie-b').images[1], { sizes: '200px', small: true, cls: 'pa-3' })}
-    </div>
-    <div>
-      <p class="surtitre">Livres en partage</p>
-      <h2 id="partage-titre" class="titre-section">Des livres faits avec des classes et des chercheurs</h2>
-      <p class="chapo">« On fera de l’éducation populaire, des projets pédagogiques qui mettront en relation des élèves éloignés du livre et le monde universitaire. »</p>
-      <p>Le <em>Bestiaire Monstrueux</em>, <em>Série B</em> et les <em>Chroniques Botaniques</em> sont nés dans les classes du CFAE de Reignac et de l’école de Pleine-Selve ; <em>Miette la mouette</em>, l’<em>Atelier de lecture de planches</em> ou <em>Monet, peindre le temps</em> avec le laboratoire InTRu de l’université de Tours.</p>
-      <a class="bouton bouton--contour" href="/livres-en-partage/">Découvrir la démarche</a>
-    </div>
-  </div>
-</section>
-
-<section class="section grille" aria-labelledby="carnet-titre">
-  <div class="entete-section">
-    <h2 id="carnet-titre" class="titre-section"><span class="petites-caps">Journal de bord</span> Le Carnet</h2>
-    <p>${esc(site.accroches.carnet)}</p>
-    <a class="lien-fleche" href="/carnet/">Tout le Carnet</a>
-  </div>
-  <ol class="journal journal--court">${carnet.slice(0, 3).map((a) => carteArticle(a, { niveau: 'h3' })).join('')}</ol>
-</section>
-
-<section class="section grille" id="librairies" aria-labelledby="librairies-titre">
-  <div class="entete-section">
-    <h2 id="librairies-titre" class="titre-section"><span class="petites-caps">En librairie</span> Où trouver nos livres</h2>
-    <p>${md(site.contact.ouTrouver)}</p>
-    <a class="lien-fleche" href="/contact/#librairies">La carte des librairies</a>
-  </div>
-  ${listeLibrairies()}
-</section>
-${ctaFinal()}`;
+</section>` : ''}`;
   ajouter('/', page({ chemin: '/', titre: 'les éditions du Canapé', description: site.description, contenu, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'éditions du Canapé', url: site.url, inLanguage: 'fr', publisher: { '@id': `${site.url}/#organisation` } }], classe: 'p-accueil' }));
 })();
 
 /* Catalogue */
 (function catalogue() {
-  const filtres = Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="filtre" data-filtre="${k}" aria-pressed="false">${v} <span class="filtre__nb">${livres.filter((l) => l.categories.includes(k)).length}</span></button>`).join('');
   const contenu = `
 <header class="entete-page grille">
   ${filAriane([['Accueil', '/'], ['Catalogue', '/catalogue/']])}
   <h1 class="titre-page">Catalogue</h1>
+  <p class="surtitre">${esc(site.devise)}</p>
   <p class="chapo">${esc(site.accroches.catalogue)} ${esc(site.accroches.bibliotheque)}</p>
   <img class="entete-page__sticker" src="/images/maison/sticker-catalogue-640.webp" width="300" height="343" alt="" aria-hidden="true" loading="lazy">
 </header>
@@ -470,9 +407,6 @@ ${ctaFinal()}`;
       <label for="recherche-livre">Rechercher un titre ou un auteur</label>
       <input id="recherche-livre" type="search" placeholder="Miette, Gerbier, Reignac…" autocomplete="off" data-recherche>
     </div>
-    <div class="outils__filtres" role="group" aria-label="Filtrer par catégorie">
-      <button type="button" class="filtre" data-filtre="tous" aria-pressed="true">Tous <span class="filtre__nb">${livres.length}</span></button>${filtres}
-    </div>
   </div>
   <p class="outils__resultat" role="status" aria-live="polite" data-resultat>${livres.length} livres</p>
   <ul class="grille-livres" data-liste>${livres.map(carteLivre).join('')}</ul>
@@ -480,26 +414,25 @@ ${ctaFinal()}`;
 </section>
 ${ctaFinal('Où acheter nos livres ?', 'Directement auprès du Canapé grâce au formulaire de commande, ou dans les librairies qu’on aime. Le paiement et l’envoi se règlent ensuite par courriel.', '/contact/?sujet=commande#formulaire', 'Commander un livre')}`;
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Catalogue des éditions du Canapé', itemListElement: livres.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/livres/${l.slug}/`, name: l.titre })) };
-  ajouter('/catalogue/', page({ chemin: '/catalogue/', titre: 'Catalogue', description: `Les ${livres.length} livres des éditions du Canapé : livres illustrés, jeunesse, poésie, photographie, livres bilingues et livres faits avec des classes. Prix, librairies et commande.`, contenu, jsonld: [ld, fil([['Accueil', '/'], ['Catalogue', '/catalogue/']])], classe: 'p-catalogue' }));
+  ajouter('/catalogue/', page({ chemin: '/catalogue/', titre: 'Catalogue', description: `Les ${livres.length} livres des éditions du Canapé, iconotextes et livres iconoclastes : présentation, prix, librairies et commande.`, contenu, jsonld: [ld, fil([['Accueil', '/'], ['Catalogue', '/catalogue/']])], classe: 'p-catalogue' }));
 })();
 
 /* Fiches livres */
 livres.forEach((l, idx) => {
   const chemin = `/livres/${l.slug}/`;
-  const articles = carnet.filter((a) => (a.livres || []).includes(l.slug)).sort((a, b) => a.date.localeCompare(b.date));
-  const proches = livres.filter((o) => o.slug !== l.slug).map((o) => ({ o, s: o.categories.filter((c) => l.categories.includes(c)).length })).sort((a, b) => b.s - a.s || a.o.ordre - b.o.ordre).slice(0, 3).map((x) => x.o);
   const lignes = [
-    ...l.credits.map((c) => [c.role, `${md(c.noms)}${c.lien ? ` (<a href="${c.lien.url}" rel="noopener">${esc(c.lien.texte)}</a>)` : ''}`]),
+    ['Texte', aPreciser(l.texte)],
+    ['Illustrations', aPreciser(l.illustrations)],
+    ['Maquette et conception graphique', aPreciser(l.maquette)],
     ['Format', aPreciser(l.format)],
     ['Pages', aPreciser(l.pages)],
     ['Reliure', aPreciser(l.reliure)],
     ['Prix', l.prix != null ? `<strong>${prixTexte(l)}</strong>` : esc(prixTexte(l))],
     ['ISBN', aPreciser(l.isbn)],
-    [l.dateLibelle || 'Parution', aPreciser(l.date)],
-    ['Impression', aPreciser(l.impression)]
+    ['Parution', aPreciser(l.date)],
+    ['Éditeur', aPreciser(l.editeur || 'éditions du Canapé')]
   ];
-  if (l.techniques) lignes.splice(l.credits.length, 0, ['Technique', esc(l.techniques)]);
-  if (l.langues) lignes.splice(l.credits.length, 0, ['Langues', l.langues.map((x) => ({ fr: 'français', it: 'italien' }[x] || x)).join(' et ')]);
+  const lienPhoto = (l.credits.find((c) => c.lien) || {}).lien;
   const ou = l.disponibilite === 'en vente'
     ? `<p>${md(l.commande)} Le paiement et l’envoi se règlent ensuite par échange de courriels.</p>${lienCommande(l)}${l.librairies.length ? `<h3 class="petit-titre">En librairie</h3>${listeLibrairies(l.librairies, { compact: true })}` : ''}`
     : `<p>${md(l.commande)}</p>${l.disponibilite === 'épuisé' ? '<p class="note">Ce livre est épuisé.</p>' : '<p class="note">Ce livre est hors commerce : il n’est pas vendu en librairie.</p>'}${lienCommande(l)}`;
@@ -509,10 +442,9 @@ livres.forEach((l, idx) => {
     ${filAriane([['Accueil', '/'], ['Catalogue', '/catalogue/'], [l.titre, chemin]])}
     <div class="fiche__couverture">${livreObjet(l, { grand: true, eager: true, sizes: '(max-width: 700px) 80vw, 460px' })}</div>
     <div class="fiche__titres">
-      <ul class="etiquettes">${l.categories.map((c) => `<li><a href="/catalogue/?filtre=${c}">${CATEGORIES[c]}</a></li>`).join('')}</ul>
       <h1 class="titre-livre">${esc(l.titre)}</h1>
       ${l.sousTitre ? `<p class="fiche__sous">${esc(l.sousTitre)}</p>` : ''}
-      <p class="fiche__credits">${l.credits.filter((c) => !/maquette/i.test(c.role)).map((c) => `<span class="petites-caps">${md(c.role)}</span> ${md(c.noms)}`).join('<br>')}</p>
+      <p class="fiche__credits">${[['Texte', l.texte], ['Illustrations', l.illustrations]].filter(([, v]) => v && v !== '—' && v !== AP).map(([k, v]) => `<span class="petites-caps">${k}</span> ${md(v)}`).join('<br>')}${lienPhoto ? `<br><a href="${lienPhoto.url}" rel="noopener">${esc(lienPhoto.texte)}</a>` : ''}</p>
       ${l.public ? `<p class="fiche__public">${md(l.public)}</p>` : ''}
       ${l.avertissement ? `<p class="note">${md(l.avertissement)}</p>` : ''}
       <div class="fiche__achat">
@@ -540,38 +472,29 @@ livres.forEach((l, idx) => {
     <aside class="fiche__technique" aria-labelledby="technique">
       <div class="cartouche">${reperes}
         <h2 id="technique" class="cartouche__titre">Fiche technique</h2>
-        <dl>${lignes.map(([k, v]) => `<div><dt>${md(k)}</dt><dd>${v}</dd></div>`).join('')}<div><dt>Éditeur</dt><dd>éditions du Canapé</dd></div></dl>
+        <dl>${lignes.map(([k, v]) => `<div><dt>${md(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
       </div>
-      <section class="cartouche" id="ou-acheter" aria-labelledby="ou-acheter-titre">
+      <section class="cartouche" id="ou-acheter" aria-labelledby="ou-acheter-titre">${reperes}
         <h2 id="ou-acheter-titre" class="cartouche__titre">Où l’acheter</h2>
         ${ou}
       </section>
     </aside>
   </div>
 
-  ${articles.length ? `<section class="section grille" aria-labelledby="histoire">
-    <h2 id="histoire" class="titre-section"><span class="petites-caps">Au Carnet</span> L’histoire de ce livre</h2>
-    <ol class="journal journal--court journal--chrono">${articles.map((a) => carteArticle(a, { niveau: 'h3' })).join('')}</ol>
-  </section>` : ''}
-
-  <section class="section grille" aria-labelledby="proches">
-    <h2 id="proches" class="titre-section"><span class="petites-caps">Sur le même rayon</span> Livres proches</h2>
-    <ul class="grille-livres grille-livres--3">${proches.map(carteLivre).join('')}</ul>
+  <div class="section grille">
     <nav class="suivant-precedent" aria-label="Livre précédent et suivant">
       ${idx > 0 ? `<a href="/livres/${livres[idx - 1].slug}/" rel="prev"><span class="petites-caps">Livre précédent</span> ${esc(livres[idx - 1].titre)}</a>` : '<span></span>'}
       ${idx < livres.length - 1 ? `<a href="/livres/${livres[idx + 1].slug}/" rel="next"><span class="petites-caps">Livre suivant</span> ${esc(livres[idx + 1].titre)}</a>` : '<span></span>'}
     </nav>
-  </section>
+  </div>
 </article>`;
-  const desc = `${l.titre}${l.sousTitre ? ', ' + l.sousTitre : ''} — ${plain(l.credits.slice(0, 2).map((c) => `${c.role.toLowerCase()} : ${c.noms}`).join(', '))}. ${l.prix != null ? prixTexte(l) + ', ' : ''}${l.pages} pages. ${plain(l.accroche)}`.slice(0, 300);
+  const desc = `${l.titre}${l.sousTitre ? ', ' + l.sousTitre : ''} — ${plain([l.texte, l.illustrations].filter((v) => v && v !== '—' && v !== AP).join(', '))}. ${l.prix != null ? prixTexte(l) + ', ' : ''}${l.pages} pages. ${plain(l.accroche)}`.slice(0, 300);
   ajouter(chemin, page({ chemin, titre: `${l.titre}${l.sousTitre ? ' — ' + l.sousTitre : ''}`, description: desc, contenu, image: l.couverture.src, type: 'book', jsonld: [bookLD(l), fil([['Accueil', '/'], ['Catalogue', '/catalogue/'], [l.titre, chemin]])], classe: 'p-livre' }));
 });
 
 /* À paraître */
 (function aParaitre() {
-  const actifs = projets.filter((p) => !p.archive);
-  const archives = projets.filter((p) => p.archive);
-  const options = actifs.map((p) => `<option value="${esc(p.titre)}">${esc(p.titre)}</option>`).join('');
+  const actifs = projets;
   const contenu = `
 <header class="entete-page grille">
   ${filAriane([['Accueil', '/'], ['À paraître', '/a-paraitre/']])}
@@ -582,25 +505,6 @@ livres.forEach((l, idx) => {
 <section class="section grille" aria-label="Projets en cours">
   <ul class="grille-projets">${actifs.map((p) => carteProjet(p, 'h2')).join('')}</ul>
 </section>
-<section class="section grille" aria-labelledby="alerte-titre">
-  <div class="cartouche cartouche--large">${reperes}
-    <h2 id="alerte-titre" class="cartouche__titre">Être prévenu de la sortie</h2>
-    <p>Laissez-nous votre adresse : nous vous écrirons quand le livre sortira des cartons.</p>
-    <form class="formulaire formulaire--ligne" name="alerte-parution" method="POST" action="/contact/merci/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="alerte-parution">
-      <p class="visuellement-cache"><label>Ne pas remplir ce champ : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <div class="champ"><label for="alerte-projet">Livre attendu</label><select id="alerte-projet" name="projet" required><option value="">Choisir…</option>${options}<option value="Tous les projets">Tous les projets</option></select></div>
-      <div class="champ"><label for="alerte-nom">Votre nom</label><input id="alerte-nom" name="nom" autocomplete="name"></div>
-      <div class="champ"><label for="alerte-email">Votre e-mail <span aria-hidden="true">*</span></label><input id="alerte-email" type="email" name="email" required autocomplete="email"></div>
-      <button class="bouton bouton--vermillon" type="submit">Me prévenir</button>
-    </form>
-  </div>
-</section>
-${archives.length ? `<section class="section grille" aria-labelledby="archives-titre">
-  <h2 id="archives-titre" class="titre-section"><span class="petites-caps">Ancienne page « Bientôt »</span> Encore dans les cartons</h2>
-  <p>Ces projets étaient présentés sur l’ancienne page « Bientôt disponible au Canapé ». Leur calendrier est à préciser.</p>
-  <ul class="grille-projets grille-projets--petit">${archives.map((p) => carteProjet(p, 'h3')).join('')}</ul>
-</section>` : ''}
 ${ctaFinal()}`;
   ajouter('/a-paraitre/', page({ chemin: '/a-paraitre/', titre: 'À paraître', description: 'Les prochains livres des éditions du Canapé : Kavafis, Atelier de lecture de planches, Street Iconotextes, Monet peindre le temps, Reconnaissances de Shanghai, Indignations, Système D.', contenu, jsonld: [fil([['Accueil', '/'], ['À paraître', '/a-paraitre/']])], classe: 'p-projets' }));
 
@@ -619,7 +523,7 @@ ${ctaFinal()}`;
       <p class="fiche__credits">${p.credits.map((c) => `<span class="petites-caps">${md(c.role)}</span> ${md(c.noms)}`).join('<br>')}</p>
       ${p.langues ? `<p class="fiche__public">${esc(p.langues)}</p>` : ''}
       ${p.partenaires.length ? `<p class="fiche__public"><span class="petites-caps">Partenaires</span> ${p.partenaires.map(esc).join(', ')}</p>` : ''}
-      <div class="actions"><a class="bouton bouton--vermillon" href="/a-paraitre/#alerte-titre">Être prévenu de la sortie</a><a class="lien-fleche" href="/contact/?sujet=autre#formulaire">Nous écrire</a></div>
+      <div class="actions"><a class="bouton bouton--contour" href="/contact/?sujet=autre#formulaire">Nous écrire</a></div>
     </div>
   </header>
   <div class="section grille fiche__corps fiche__corps--simple">
@@ -632,66 +536,6 @@ ${ctaFinal()}`;
 </article>`;
     ajouter(chemin, page({ chemin, titre: `${p.titre} — à paraître`, description: `${p.titre}, à paraître aux éditions du Canapé. ${plain(p.auteurs)}. ${plain(p.presentation[0])}`.slice(0, 300), contenu, image: p.vignette.src, jsonld: [{ '@context': 'https://schema.org', '@type': 'Book', name: p.titre, publisher: { '@id': `${site.url}/#organisation`, '@type': 'Organization', name: 'éditions du Canapé' }, image: urlImage(p.vignette.src), description: plain(p.presentation[0]), creativeWorkStatus: p.statut }, fil([['Accueil', '/'], ['À paraître', '/a-paraitre/'], [p.titre, chemin]])], classe: 'p-projet' }));
   });
-})();
-
-/* Livres en partage */
-(function partage() {
-  const classes = livres.filter((l) => l.categories.includes('ateliers'));
-  const recherche = [...livres.filter((l) => l.categories.includes('recherche')), ...projets.filter((p) => p.partage && p.categories.includes('recherche'))];
-  const carteMixte = (x) => (x.couverture ? carteLivre(x) : carteProjet(x));
-  const etapes = site.frise.map((e, i) => `<li class="frise__etape revele">
-    <span class="frise__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-    <div class="frise__contenu">
-      <h3 class="frise__titre">${esc(e.etape)}</h3>
-      <p>${md(e.texte)}</p>
-      <a class="lien-fleche" href="/${e.lien}/">${e.lien === 'la-maison' ? 'Notre histoire' : 'Lire au Carnet'}</a>
-    </div>
-    <div class="frise__image">${img(e.image, { sizes: '(max-width: 700px) 60vw, 240px', small: true })}</div>
-  </li>`).join('');
-  const contenu = `
-<header class="entete-page grille">
-  ${filAriane([['Accueil', '/'], ['Livres en partage', '/livres-en-partage/']])}
-  <h1 class="titre-page">Livres en partage</h1>
-  <p class="chapo">Des livres faits avec des élèves, des enseignants et des chercheurs : c’est l’originalité du Canapé, et une bonne part de son catalogue.</p>
-</header>
-<section class="section grille presentation">
-  <div><h2 class="titre-section"><span class="petites-caps">La démarche</span> Éducation populaire et beaux objets</h2></div>
-  <div class="lettrine">
-    <p>${md(site.histoire.split('. ').slice(3).join('. '))}</p>
-    <p>Le Canapé travaille « avec des élèves en alternance […], avec des chercheurs italiens […], avec des traductrices bénévoles ». Le <em>Bestiaire Monstrueux</em>, qui a permis de lancer les éditions du Canapé, est le fruit d’un projet pédagogique mené par Thomas et Anouck Gerbier avec des élèves de CAP et de maternelle ; les <em>Chroniques Botaniques</em> sont un « projet fou mené par la classe de terminale BAC Pro du CFAE de Reignac », dont les élèves ont ensuite vendu leur livre en librairie et au cinéma.</p>
-    <p>Côté recherche, <em>Miette la mouette</em> est l’un des résultats d’une année de recherche-création au sein du laboratoire InTRu de l’université de Tours, et le Canapé participe au programme franco-italien « Science(fiction) politique ».</p>
-  </div>
-</section>
-
-<section class="section grille" aria-labelledby="classes-titre">
-  <div class="entete-section">
-    <h2 id="classes-titre" class="titre-section"><span class="petites-caps">Avec des classes</span> CFAE de Reignac · école de Pleine-Selve</h2>
-    <p>Des élèves de CAP, de BAC Pro et de maternelle de Gironde, auteurs et illustrateurs de leurs livres.</p>
-  </div>
-  <ul class="grille-livres grille-livres--3">${classes.map(carteLivre).join('')}</ul>
-  <figure class="photo-legende revele">${img(livre('chroniques-botaniques').images[4], { sizes: '(max-width: 700px) 90vw, 50vw' })}<figcaption>Dans l’atelier des <em>Chroniques Botaniques</em>.</figcaption></figure>
-  <aside class="encart">
-    <h3>${md(livre('chroniques-botaniques').actualite.titre)}</h3>
-    ${paras(livre('chroniques-botaniques').actualite.texte)}
-  </aside>
-</section>
-
-<section class="section grille" aria-labelledby="recherche-titre">
-  <div class="entete-section">
-    <h2 id="recherche-titre" class="titre-section"><span class="petites-caps">Avec des chercheurs</span> InTRu · université de Tours · « Science(fiction) politique »</h2>
-    <p>Recherche-création, journées d’études, ateliers de lecture : des livres pour garder la trace de la recherche qui se fait.</p>
-  </div>
-  <ul class="grille-livres grille-livres--mixte">${recherche.map(carteMixte).join('')}</ul>
-</section>
-
-<section class="section frise-section" aria-labelledby="frise-titre">
-  <div class="grille">
-    <h2 id="frise-titre" class="titre-section"><span class="petites-caps">Du carnet à la librairie</span> Comment naît un livre</h2>
-    <ol class="frise" data-frise><svg class="frise__trait" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 10 100"><path d="M5 0 C 9 12, 1 25, 5 37 S 9 62, 5 75 S 1 92, 5 100" pathLength="1"/></svg>${etapes}</ol>
-  </div>
-</section>
-${ctaFinal('Vous aimeriez faire un livre avec votre classe ?', 'Enseignants, médiathèques, structures : le Canapé est friand de nouveaux projets. Décrivez-nous le vôtre, et nous en discuterons ensemble.', '/contact/?sujet=atelier#formulaire', 'Nous écrire')}`;
-  ajouter('/livres-en-partage/', page({ chemin: '/livres-en-partage/', titre: 'Livres en partage — des livres faits avec des classes et des chercheurs', description: 'Le Bestiaire Monstrueux, Série B, les Chroniques Botaniques, Miette la mouette : des livres faits avec les classes du CFAE de Reignac, l’école de Pleine-Selve et le laboratoire InTRu de l’université de Tours.', contenu, jsonld: [fil([['Accueil', '/'], ['Livres en partage', '/livres-en-partage/']])], classe: 'p-partage' }));
 })();
 
 /* Carnet */
@@ -742,18 +586,30 @@ ${ctaFinal('Vous aimeriez faire un livre avec votre classe ?', 'Enseignants, mé
   });
 })();
 
-/* La maison */
+/* La maison (regroupe « qui sommes-nous » et les livres faits en partage) */
 (function maison() {
   const portrait = (nom) => {
     const ini = nom.split(/[\s,]+/).filter((x) => /^[A-ZÀ-Ý]/.test(x)).slice(0, 2).map((x) => x[0]).join('');
     return `<svg class="portrait" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" class="portrait__fond"/><path d="M40 18c-8 0-13 6-13 14 0 9 6 16 13 16s13-7 13-16c0-8-5-14-13-14zM18 70c3-11 12-17 22-17s19 6 22 17" class="portrait__trait"/><path d="M27 30c4-4 10-6 17-4 4 1 7 3 9 6" class="portrait__trait"/><text x="66" y="74" class="portrait__ini">${esc(ini)}</text></svg>`;
   };
-  const personne = (p) => `<li class="personne revele">${portrait(p.nom)}<div><h3 class="personne__nom">${esc(p.nom)}</h3><p class="personne__role">${esc(p.role)}</p><p>${md(p.texte)}</p>${p.liens ? `<p class="personne__liens">${p.liens.map((u) => { const s = u.split('/')[1]; const x = livre(s) || projet(s); return x ? `<a href="/${u}/">${esc(titreCourt(x))}</a>` : ''; }).join(' · ')}</p>` : ''}</div></li>`;
+  const personne = (p) => `<li class="personne revele">${portrait(p.nom)}<div><h3 class="personne__nom">${esc(p.nom)}</h3><p class="personne__role">${esc(p.role)}</p><p>${md(p.texte)}</p>${p.liens ? `<p class="personne__liens">${p.liens.map((u) => { const s = u.split('/')[1]; const x = livre(s) || projet(s); return x ? `<a href="/${u}/">${esc(titreCourt(x))}</a>` : ''; }).filter(Boolean).join(' · ')}</p>` : ''}</div></li>`;
+  const enPartage = livres.filter((l) => l.partage);
+  const etapes = site.frise.map((e, i) => `<li class="frise__etape revele">
+    <span class="frise__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+    <div class="frise__contenu">
+      <h3 class="frise__titre">${esc(e.etape)}</h3>
+      <p>${md(e.texte)}</p>
+      ${e.lien.startsWith('carnet/') ? `<a class="lien-fleche" href="/${e.lien}/">Lire au Carnet</a>` : ''}
+    </div>
+    <div class="frise__image">${img(e.image, { sizes: '(max-width: 700px) 60vw, 240px', small: true })}</div>
+  </li>`).join('');
+  const sommaire = [['qui', 'Qui sommes-nous'], ['partage', 'Des livres en partage'], ['frise-titre', 'Comment naît un livre'], ['equipe', 'L’équipe et les complices'], ['lieux', 'Partenaires'], ['statut', 'L’association']];
   const contenu = `
 <header class="entete-page grille">
   ${filAriane([['Accueil', '/'], ['La maison', '/la-maison/']])}
   <h1 class="titre-page">La maison</h1>
   <p class="chapo">${md(site.presentation[0])}</p>
+  <nav class="sommaire" aria-label="Sur cette page"><ul>${sommaire.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>
 </header>
 <section class="section grille presentation" aria-labelledby="qui">
   <div><h2 id="qui" class="titre-section"><span class="petites-caps">Qui sommes-nous</span> Un canapé où tout le monde s’assied</h2>
@@ -762,40 +618,41 @@ ${ctaFinal('Vous aimeriez faire un livre avec votre classe ?', 'Enseignants, mé
   <h3 class="petit-titre">Une histoire de frangins</h3>
   <p>${md(site.histoire)}</p></div>
 </section>
+<section class="section grille" aria-labelledby="partage">
+  <div class="presentation">
+    <div><h2 id="partage" class="titre-section"><span class="petites-caps">Avec des classes et des chercheurs</span> Des livres en partage</h2></div>
+    <div class="lettrine">
+      <p>Le <em>Bestiaire Monstrueux</em>, qui a permis de lancer les éditions du Canapé, est le fruit d’un projet pédagogique mené par Thomas et Anouck Gerbier avec des élèves de CAP du CFAE de Reignac et de maternelle de l’école de Pleine-Selve. <em>Série B</em> a été écrit par une classe de CAP du même CFAE, et les <em>Chroniques Botaniques</em> sont un « projet fou mené par la classe de terminale BAC Pro du CFAE de Reignac ».</p>
+      <p>Côté recherche, <em>Miette la mouette</em> est l’un des résultats d’une année de recherche-création au sein du laboratoire InTRu de l’université de Tours, et le <em>Journal de Trieste</em> est né au sein du groupe de recherche sur la science-fiction politique. Avec l’InTRu, le Canapé prépare aussi l’<a href="/a-paraitre/atelier-de-lecture-de-planches/"><em>Atelier de lecture de planches</em></a> et <a href="/a-paraitre/monet-peindre-le-temps/"><em>Monet, peindre le temps</em></a>.</p>
+    </div>
+  </div>
+  <ul class="grille-livres grille-livres--5">${enPartage.map(carteLivre).join('')}</ul>
+</section>
+<section class="section frise-section" aria-labelledby="frise-titre">
+  <div class="grille">
+    <h2 id="frise-titre" class="titre-section"><span class="petites-caps">De l’idée à la librairie</span> Comment naît un livre</h2>
+    <ol class="frise" data-frise><svg class="frise__trait" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 10 100"><path d="M5 0 C 9 12, 1 25, 5 37 S 9 62, 5 75 S 1 92, 5 100" pathLength="1"/></svg>${etapes}</ol>
+  </div>
+</section>
 <section class="section grille" aria-labelledby="equipe">
   <h2 id="equipe" class="titre-section"><span class="petites-caps">L’équipe</span> Ceux qui tiennent le Canapé</h2>
   <ul class="personnes personnes--equipe">${site.equipe.map(personne).join('')}</ul>
-  <h2 class="titre-section titre-section--second"><span class="petites-caps">Les complices</span> Auteurs, autrices, illustrateurs et illustratrices</h2>
-  <ul class="personnes">${site.complices.map(personne).join('')}</ul>
-  <h2 class="titre-section titre-section--second"><span class="petites-caps">Les chercheurs</span> Avec l’université</h2>
-  <ul class="personnes">${site.chercheurs.map(personne).join('')}</ul>
-</section>
-<section class="section grille" aria-labelledby="fabrication">
-  <div class="presentation">
-    <div><h2 id="fabrication" class="titre-section"><span class="petites-caps">L’atelier</span> La fabrication</h2></div>
-    <div class="lettrine">
-      <p>On sera petit, mais on fera des beaux livres, des objets. Les gravures de <a href="/livres/miette-la-mouette/"><em>Miette la mouette</em></a> sont tirées sur Tétrapak® par Axelle Tamby-Bernage, puis numérisées au scanner avant d’imaginer la maquette ; les livres partent ensuite chez « notre imprimeur italien ».</p>
-      <p>Pour le port-folio <a href="/a-paraitre/kavafis/">Kavafis</a>, le texte composé au plomb est tiré sur « la Gavotte », la vénérable presse Stanhope de 1828 de L’Enseigne absente, à Bréhémont. Et quand le stock s’épuise, comme pour les <a href="/livres/chroniques-botaniques/"><em>Chroniques Botaniques</em></a>, on repart chez l’imprimeur pour 100 nouveaux exemplaires.</p>
-      <p><a class="lien-fleche" href="/livres-en-partage/#frise-titre">Comment naît un livre, étape par étape</a></p>
-    </div>
-  </div>
-  <ul class="bandeau-images">${[carnet.find((a) => a.slug.includes('gravures')), carnet.find((a) => a.slug.includes('kavafis')), carnet.find((a) => a.slug.includes('miette-est-arrivee'))].filter(Boolean).map((a) => `<li><a href="/carnet/${a.slug}/">${img(a.photos[0], { sizes: '(max-width: 700px) 90vw, 30vw', small: true })}<span>${esc(a.titre)}</span></a></li>`).join('')}</ul>
+  <h3 class="titre-section titre-section--second"><span class="petites-caps">Les complices</span> Auteurs, autrices, illustrateurs, chercheurs</h3>
+  <ul class="personnes">${[...site.complices, ...site.chercheurs].map(personne).join('')}</ul>
 </section>
 <section class="section grille" aria-labelledby="lieux">
   <h2 id="lieux" class="titre-section"><span class="petites-caps">Les lieux</span> Partenaires et compagnons de route</h2>
   <ul class="partenaires">${site.partenaires.map((p) => `<li class="revele"><h3>${p.url ? `<a href="${p.url}" rel="noopener">${esc(p.nom)}</a>` : esc(p.nom)}</h3><p>${md(p.texte)}</p></li>`).join('')}</ul>
-  <h3 class="petit-titre">Les librairies</h3>
-  ${listeLibrairies()}
 </section>
 <section class="section grille" aria-labelledby="statut">
   <div class="cartouche cartouche--large">${reperes}
-    <h2 id="statut" class="cartouche__titre">Statut associatif</h2>
+    <h2 id="statut" class="cartouche__titre">L’association</h2>
     <p>Les éditions du Canapé sont une association loi 1901, sans but lucratif.</p>
     <dl class="dl-ligne"><div><dt>Siège</dt><dd>${esc(site.adresse.rue)}, ${esc(site.adresse.codePostal)} ${esc(site.adresse.ville)}</dd></div><div><dt>RNA</dt><dd>${esc(site.rna)}</dd></div><div><dt>SIRET</dt><dd>${esc(site.siret)}</dd></div><div><dt>Contact</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div></dl>
   </div>
 </section>
 ${ctaFinal()}`;
-  ajouter('/la-maison/', page({ chemin: '/la-maison/', titre: 'La maison — qui sommes-nous', description: 'Les éditions du Canapé : une maison d’édition associative fondée en 2023 par Thomas et Laurent Gerbier, ses auteurs, illustrateurs, chercheurs, librairies et lieux partenaires.', contenu, jsonld: [ORG, fil([['Accueil', '/'], ['La maison', '/la-maison/']])], classe: 'p-maison' }));
+  ajouter('/la-maison/', page({ chemin: '/la-maison/', titre: 'La maison — qui sommes-nous', description: 'Les éditions du Canapé : une maison d’édition associative fondée en 2023, ses livres faits avec des classes et des chercheurs, son équipe, ses auteurs et ses partenaires.', contenu, jsonld: [ORG, fil([['Accueil', '/'], ['La maison', '/la-maison/']])], classe: 'p-maison' }));
 })();
 
 /* Contact */
@@ -928,7 +785,7 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.chemin.includes('/merci/')).map((p) => `  <url><loc>${site.url}${p.chemin}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /contact/merci/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 // Redirections depuis les adresses de l'ancien site Wix
-const anciennes = { '/catalogue': '/catalogue/', '/bibliotheque': '/catalogue/', '/projets': '/a-paraitre/', '/bientot': '/a-paraitre/', '/copie-de-bient%C3%B4t': '/a-paraitre/', '/carnet': '/carnet/', '/actualites': '/carnet/', '/contact': '/contact/', '/mlkjhg': '/contact/', '/about-4': '/la-maison/', '/shanghai': '/a-paraitre/reconnaissances-de-shanghai/', '/system-d': '/a-paraitre/systeme-d/', '/street-iconotextes': '/a-paraitre/street-iconotextes/' };
+const anciennes = { '/livres-en-partage/': '/la-maison/#partage', '/catalogue': '/catalogue/', '/bibliotheque': '/catalogue/', '/projets': '/a-paraitre/', '/bientot': '/a-paraitre/', '/copie-de-bient%C3%B4t': '/a-paraitre/', '/carnet': '/carnet/', '/actualites': '/carnet/', '/contact': '/contact/', '/mlkjhg': '/contact/', '/about-4': '/la-maison/', '/shanghai': '/a-paraitre/reconnaissances-de-shanghai/', '/system-d': '/a-paraitre/systeme-d/', '/street-iconotextes': '/a-paraitre/street-iconotextes/' };
 livres.forEach((l) => (anciennes['/' + l.slug] = `/livres/${l.slug}/`));
 projets.forEach((p) => { if (!anciennes['/' + p.slug] && p.slug !== 'reconnaissances-de-shanghai' && p.slug !== 'systeme-d') anciennes['/' + p.slug] = `/a-paraitre/${p.slug}/`; });
 fs.writeFileSync(path.join(DIST, '_redirects'), Object.entries(anciennes).map(([a, b]) => `${a}  ${b}  301`).join('\n') + '\n');
