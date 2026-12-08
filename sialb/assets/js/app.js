@@ -21,6 +21,8 @@ function getJSON(url) {
   }
   return cache.get(url);
 }
+/* Une liste se lit soit comme un tableau, soit comme { "items": [...] } (format du back-office) */
+const getList = (url) => getJSON(url).then((d) => (Array.isArray(d) ? d : d.items || []));
 
 /* ---------- Petits utilitaires DOM ---------- */
 function h(tag, props, ...kids) {
@@ -244,10 +246,11 @@ async function buildPageHead() {
 }
 
 /* ---------- Têtes de listes ---------- */
-function headBlock(info, id) {
+function headBlock(info, id, niveau = "2") {
   if (!info) return null;
-  return h("header", { class: "sec-head", "data-reveal": "" },
-    h("h2", { id: id ? `${id}-titre` : null, text: info.titre }),
+  return h("header", { class: `sec-head${niveau === "3" ? " sec-head--sous" : ""}`, "data-reveal": "" },
+    info.kicker ? h("p", { class: "kicker", text: info.kicker }) : null,
+    h(`h${niveau}`, { id: id ? `${id}-titre` : null, text: info.titre }),
     info.lead ? h("p", { class: "lead", text: info.lead }) : null,
     h("div", { class: "rule", "aria-hidden": "true" }));
 }
@@ -481,14 +484,19 @@ LAYOUTS.mentions = (el, items) => {
 async function hydrateLists() {
   const pages = await getJSON("data/pages.json");
   const page = pages[document.body.dataset.page] || {};
+  $$("[data-section-head]").forEach((el) => {
+    const hb = headBlock((page.sections || {})[el.dataset.sectionHead], el.dataset.sectionHead);
+    hb ? el.replaceChildren(hb) : el.remove();
+  });
   await Promise.all($$("[data-liste]").map(async (sec) => {
     const slot = $("[data-head-slot]", sec);
     const body = $("[data-body]", sec) || sec;
     try {
-      const data = await getJSON(sec.dataset.liste);
+      let data = await getList(sec.dataset.liste);
+      if (sec.dataset.ids) { const ids = sec.dataset.ids.split(","); data = data.filter((it) => ids.includes(it.id)); }
       const group = sec.dataset.head;
       const info = group && page[group] ? page[group][sec.dataset.key || sec.id] : null;
-      if (slot) { const hb = headBlock(info, sec.id); hb ? slot.replaceChildren(hb) : slot.remove(); }
+      if (slot) { const hb = headBlock(info, sec.id, sec.dataset.headLevel || "2"); hb ? slot.replaceChildren(hb) : slot.remove(); }
       body.replaceChildren();
       await LAYOUTS[sec.dataset.layout](body, data, sec);
     } catch (err) {
@@ -501,11 +509,11 @@ async function hydrateLists() {
   initClamps();
 }
 
-/* Sous-menu collant (Études & outils, Carnets) */
+/* Sous-menu collant : une entrée par section portant data-label */
 function buildSubnav() {
   const nav = $("[data-subnav]");
   if (!nav) return;
-  const secs = $$("[data-liste]");
+  const secs = $$("main section[data-label]");
   const ul = h("ul", null, secs.map((s) => {
     const t = $("h2", s);
     return h("li", null, h("a", { href: `#${s.id}`, text: s.dataset.label || (t ? t.textContent : s.id) }));
@@ -525,7 +533,7 @@ function buildSubnav() {
 const WIDGETS = {};
 
 WIDGETS["derniere-rencontre"] = async (el) => {
-  const list = trieRencontres(await getJSON("data/rencontres.json"));
+  const list = trieRencontres(await getList("data/rencontres.json"));
   const r = list[0];
   if (!r) return;
   const futur = (r.dateDebut || "") > todayISO();
@@ -549,39 +557,8 @@ WIDGETS.apercu = async (el) => {
     stagger(h("a", { class: "card", href: c.href }, h("h3", { text: c.titre }), h("p", { text: c.texte }), h("span", { class: "go", text: "Découvrir →" })), i))));
 };
 
-WIDGETS.chiffres = async (el) => {
-  const [r, m, p] = await Promise.all([getJSON("data/rencontres.json"), getJSON("data/etudes/manuscrits.json"), getJSON("data/etudes/publications.json")]);
-  const premiere = r.map((x) => (x.dateDebut || "").slice(0, 4)).filter(Boolean).sort()[0];
-  const items = [
-    [r.length, `Rencontres internationales depuis ${premiere || "2004"}`],
-    [m.filter((x) => x.categorie === "Manuscrit").length, "manuscrits du Discours recensés"],
-    [p.length, "volumes publiés chez Classiques Garnier"],
-  ];
-  const wrap = h("div", { class: "chiffres" }, items.map(([n, l], i) =>
-    stagger(h("div", { class: "chiffre" }, h("strong", { "data-count": n, text: n }), h("span", { text: l })), i)));
-  el.append(wrap);
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      $$("[data-count]", wrap).forEach((s) => {
-        const cible = Number(s.dataset.count), t0 = performance.now();
-        s.textContent = 0;
-        const step = (t) => {
-          const k = Math.min(1, (t - t0) / 1300);
-          s.textContent = Math.round(cible * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    });
-  }, { threshold: 0.4 });
-  io.observe(wrap);
-};
-
 WIDGETS["partenaires-accueil"] = async (el) => {
-  const list = await getJSON("data/partenaires.json");
+  const list = await getList("data/partenaires.json");
   const g = el.dataset.groupe;
   el.append(h("div", { class: "partenaires-accueil" }, list.filter((p) => !g || p.groupe === g).map((p) =>
     h("a", { href: p.url || "la-sialb.html#partenaires", target: p.url ? "_blank" : null, rel: p.url ? "noopener noreferrer" : null, "aria-label": p.nom },
@@ -590,7 +567,7 @@ WIDGETS["partenaires-accueil"] = async (el) => {
 
 /* Frise chronologique 1530 → aujourd'hui */
 WIDGETS.frise = async (el) => {
-  const items = await getJSON("data/frise.json");
+  const items = await getList("data/frise.json");
   const track = h("div", { class: "frise__track" });
   let chapVie = false, chapSuite = false;
   items.forEach((it, i) => {
@@ -612,10 +589,11 @@ WIDGETS.frise = async (el) => {
   const prev = h("button", { class: "frise__btn", type: "button", "aria-label": "Repères précédents" }, icon("prev"));
   const next = h("button", { class: "frise__btn", type: "button", "aria-label": "Repères suivants" }, icon("go"));
   const bar = h("i");
+  const cats = new Set(items.map((it) => it.categorie));
   const legende = h("ul", { class: "legende" },
-    h("li", null, h("i", { class: "l-vie" }), "La vie de La Boétie"),
-    h("li", null, h("i"), "L'œuvre, ses manuscrits et ses éditions"),
-    h("li", null, h("i", { class: "l-sialb" }), "La SIALB"));
+    cats.has("vie") ? h("li", null, h("i", { class: "l-vie" }), "La vie de La Boétie") : null,
+    [...cats].some((c) => c !== "vie" && c !== "sialb") ? h("li", null, h("i"), "L'œuvre, ses éditions et ses manuscrits") : null,
+    cats.has("sialb") ? h("li", null, h("i", { class: "l-sialb" }), "La SIALB") : null);
   el.append(h("div", { class: "frise" }, legende, scroller,
     h("div", { class: "frise__bar" }, prev, h("div", { class: "frise__progress" }, bar), next)));
   const root = $(".frise", el);

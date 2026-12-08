@@ -1,0 +1,330 @@
+# Back-office du site de la SIALB (Decap CMS)
+# Chaque écran modifie un fichier du dossier sialb/data/. Mise en service : voir sialb/LISEZMOI.md.
+
+backend:
+  name: github
+  repo: kevincarre13a-ops/assovisible
+  branch: main
+  base_url: https://api.netlify.com
+  site_domain: sialb-maquette.netlify.app
+  commit_messages:
+    update: "Back-office : mise à jour de {{slug}}"
+
+# Pour essayer le back-office sur un poste, sans connexion : `npx decap-server` à la racine du dépôt
+local_backend: true
+
+locale: fr
+site_url: https://sialb-maquette.netlify.app
+display_url: https://sialb-maquette.netlify.app
+media_folder: sialb/assets/img/uploads
+public_folder: assets/img/uploads
+
+collections:
+  - name: accueil
+    label: Accueil
+    files:
+      - name: frise
+        label: Frise chronologique (accueil et Études > Biographie)
+        file: sialb/data/frise.json
+        fields:
+          - label: Repères
+            name: items
+            widget: list
+            summary: "{{fields.annee}} — {{fields.titre}}"
+            hint: Les repères s'affichent dans l'ordre de cette liste ; glisser-déposer pour réordonner.
+            fields:
+              - { label: Année, name: annee, widget: string }
+              - label: Catégorie
+                name: categorie
+                widget: select
+                options:
+                  - { label: Vie de La Boétie, value: vie }
+                  - { label: Œuvre et éditions, value: oeuvre }
+                  - { label: Réception et manuscrits retrouvés, value: reception }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Texte, name: texte, widget: text }
+
+  - name: sialb
+    label: La SIALB
+    files:
+      - name: blocs
+        label: Présentation, adhésion et activités
+        file: sialb/data/sialb-blocs.json
+        fields:
+          - label: Blocs
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: "Identifiant (presentation, adherer ou lycee : ne pas modifier)", name: id, widget: string }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Texte, name: texte, widget: text }
+              - { label: Image, name: image, widget: image, required: false }
+              - &lien
+                label: Lien (bouton)
+                name: lien
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { label: Texte du bouton, name: label, widget: string, required: false }
+                  - { label: Adresse (https://… ou nom-de-page.html), name: url, widget: string, required: false }
+      - name: bureau
+        label: Bureau
+        file: sialb/data/bureau.json
+        fields:
+          - label: Membres
+            name: items
+            widget: list
+            summary: "{{fields.nom}} — {{fields.role}}"
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: Fonction, name: role, widget: string }
+              - { label: "Groupe (Bureau, Membre d'honneur, Présidents d'honneur…)", name: groupe, widget: string, default: Bureau }
+              - { label: Portrait, name: photo, widget: image, required: false }
+              - { label: Présentation, name: texte, widget: text }
+              - *lien
+      - name: histoire
+        label: Histoire de la SIALB
+        file: sialb/data/histoire.json
+        fields:
+          - label: Années
+            name: items
+            widget: list
+            summary: "{{fields.annee}}"
+            hint: De la plus récente à la plus ancienne.
+            fields:
+              - { label: Année, name: annee, widget: string }
+              - { label: Texte, name: texte, widget: text }
+      - name: partenaires
+        label: Partenaires
+        file: sialb/data/partenaires.json
+        fields:
+          - label: Partenaires
+            name: items
+            widget: list
+            summary: "{{fields.nom}} ({{fields.groupe}})"
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: "Groupe (À Sarlat, Organismes universitaires…)", name: groupe, widget: string }
+              - { label: Logo, name: logo, widget: image }
+              - { label: Site internet, name: url, widget: string, required: false }
+
+  - name: rencontres
+    label: Les rencontres
+    files:
+      - name: rencontres
+        label: Rencontres La Boétie
+        file: sialb/data/rencontres.json
+        fields:
+          - label: Rencontres
+            name: items
+            widget: list
+            summary: "{{fields.dateDebut}} — {{fields.titre}}"
+            hint: La rencontre la plus récente (date de début) est mise en avant automatiquement sur l'accueil.
+            fields:
+              - { label: "Numéro (ex. 12)", name: id, widget: string }
+              - { label: "Intitulé (ex. Douzièmes Rencontres La Boétie)", name: numero, widget: string }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Sous-titre, name: sousTitre, widget: string, required: false }
+              - { label: Date de début, name: dateDebut, widget: datetime, time_format: false, date_format: DD/MM/YYYY, format: YYYY-MM-DD }
+              - { label: Date de fin, name: dateFin, widget: datetime, time_format: false, date_format: DD/MM/YYYY, format: YYYY-MM-DD, required: false }
+              - { label: "Date affichée (ex. 6 et 7 novembre 2025)", name: dateLibelle, widget: string }
+              - { label: Lieu, name: lieu, widget: string, required: false }
+              - { label: Organisation, name: organisateurs, widget: text, required: false }
+              - { label: Texte, name: texte, widget: text, required: false }
+              - { label: Affiche, name: affiche, widget: image, required: false }
+              - &fichier
+                label: Fichier à télécharger (PDF)
+                name: fichier
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { label: Texte du bouton, name: label, widget: string, required: false }
+                  - { label: Fichier, name: url, widget: file, required: false, media_folder: /sialb/files, public_folder: files }
+              - label: Autres liens
+                name: liens
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Texte du bouton, name: label, widget: string }
+                  - { label: Adresse, name: url, widget: string }
+
+  - name: etudes
+    label: Études & outils
+    files:
+      - name: biographie
+        label: Biographie
+        file: sialb/data/etudes/biographie.json
+        fields: &etudes_fields
+          - label: Textes
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Auteur, name: auteur, widget: string, required: false }
+              - { label: Rubrique, name: categorie, widget: string, required: false }
+              - { label: Texte, name: texte, widget: text }
+              - { label: Image, name: image, widget: image, required: false }
+              - *lien
+      - name: manuscrits
+        label: Manuscrits du Discours
+        file: sialb/data/etudes/manuscrits.json
+        fields: &manuscrits_fields
+          - label: Entrées
+            name: items
+            widget: list
+            summary: "{{fields.numero}} — {{fields.titre}}"
+            fields:
+              - { label: Numéro, name: numero, widget: string, required: false }
+              - { label: "Catégorie (Manuscrit, Édition imprimée du XVIe siècle…)", name: categorie, widget: string }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Cote ou référence, name: cote, widget: string, required: false }
+              - { label: Texte, name: texte, widget: text }
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: "Mention si pas de lien (ex. Non consultable en ligne)", name: mention, widget: string, required: false }
+              - *lien
+      - name: imprimes
+        label: Éditions imprimées du XVIe siècle
+        file: sialb/data/etudes/imprimes.json
+        fields: *manuscrits_fields
+      - name: montaigne
+        label: Montaigne éditeur de La Boétie
+        file: sialb/data/etudes/montaigne-editeur.json
+        fields: *etudes_fields
+      - name: publications
+        label: Publications de la SIALB
+        file: sialb/data/etudes/publications.json
+        fields:
+          - label: Volumes
+            name: items
+            widget: list
+            summary: "{{fields.numero}} — {{fields.titre}}"
+            fields:
+              - { label: Collection, name: collection, widget: string }
+              - { label: "Numéro (ex. n° 7)", name: numero, widget: string, required: false }
+              - { label: Année, name: date, widget: string, required: false }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Auteur ou direction, name: auteur, widget: string, required: false }
+              - { label: Référence complète, name: texte, widget: text, required: false }
+              - *lien
+      - name: bibliographie
+        label: Bibliographie
+        file: sialb/data/etudes/bibliographie.json
+        fields:
+          - label: Références
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Auteur, name: auteur, widget: string, required: false }
+              - { label: Référence complète, name: texte, widget: text, required: false }
+              - *lien
+      - name: sitographie
+        label: Sitographie
+        file: sialb/data/etudes/sitographie.json
+        fields:
+          - label: Sites
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Catégorie, name: categorie, widget: string, required: false }
+              - { label: Texte, name: texte, widget: text, required: false }
+              - *lien
+
+  - name: carnets
+    label: Carnets
+    files:
+      - name: carnets
+        label: Textes des Carnets
+        file: sialb/data/carnets.json
+        fields:
+          - label: Textes
+            name: items
+            widget: list
+            summary: "{{fields.dateLibelle}} — {{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Auteur, name: auteur, widget: string, required: false }
+              - { label: "Date affichée (ex. Novembre 2025)", name: dateLibelle, widget: string, required: false }
+              - { label: Présentation, name: texte, widget: text }
+              - *fichier
+              - *lien
+
+  - name: agenda
+    label: Agenda
+    files:
+      - name: agenda
+        label: Rendez-vous
+        file: sialb/data/agenda.json
+        fields:
+          - label: Rendez-vous
+            name: items
+            widget: list
+            summary: "{{fields.date}} — {{fields.titre}}"
+            hint: Les rendez-vous à venir et passés sont triés automatiquement d'après leur date.
+            fields:
+              - { label: "Identifiant (court, sans espace)", name: id, widget: string }
+              - { label: Date, name: date, widget: datetime, time_format: false, date_format: DD/MM/YYYY, format: YYYY-MM-DD, required: false }
+              - { label: Date de fin, name: dateFin, widget: datetime, time_format: false, date_format: DD/MM/YYYY, format: YYYY-MM-DD, required: false }
+              - { label: "Date affichée (ex. 6 et 7 novembre 2025)", name: dateLibelle, widget: string, required: false }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Lieu, name: lieu, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - *lien
+
+  - name: general
+    label: Coordonnées et mentions
+    files:
+      - name: site
+        label: Coordonnées du site
+        file: sialb/data/site.json
+        fields:
+          - { label: Nom, name: nom, widget: string }
+          - { label: Sigle, name: sigle, widget: string }
+          - { label: Ville (sous le logo), name: baseline, widget: string }
+          - { label: Description du site, name: description, widget: text }
+          - { label: Adresse (une ligne par élément), name: adresse, widget: list, field: { label: Ligne, name: ligne, widget: string } }
+          - { label: Courriel, name: email, widget: string }
+          - { label: Téléphone, name: telephone, widget: string, required: false }
+          - label: Adhésion
+            name: adhesion
+            widget: object
+            fields:
+              - { label: Texte du bouton, name: label, widget: string }
+              - { label: Adresse HelloAsso, name: url, widget: string }
+          - label: Menu principal
+            name: nav
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Identifiant de page (ne pas modifier), name: id, widget: string }
+              - { label: Libellé, name: label, widget: string }
+              - { label: Page, name: href, widget: string }
+          - label: Liens du pied de page
+            name: pied
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Identifiant, name: id, widget: string }
+              - { label: Libellé, name: label, widget: string }
+              - { label: Page, name: href, widget: string }
+          - { label: Texte du pied de page, name: piedTexte, widget: text }
+          - { label: Mention de copyright, name: copyright, widget: string }
+      - name: mentions
+        label: Mentions légales
+        file: sialb/data/mentions.json
+        fields:
+          - label: Sections
+            name: items
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Texte, name: texte, widget: text }

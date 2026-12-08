@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "titre": "Gallica — Bibliothèque nationale de France",
+      "categorie": "Bibliothèque numérique",
+      "texte": "Manuscrits de Mesmes et Séguier, recueil Sainte-Marthe, et éditions imprimées du XVIe siècle (Dialogi, Reveille-matin, Mémoires de l'Estat de France).",
+      "lien": {
+        "label": "Consulter Gallica",
+        "url": "https://gallica.bnf.fr/"
+      }
+    },
+    {
+      "titre": "Bibliothèques Virtuelles Humanistes (CESR, Université de Tours)",
+      "categorie": "Édition numérique",
+      "texte": "Transcription du manuscrit Mériadeck (Bordeaux, Bx 2199) par Alain Legros, mise en ligne en 2013.",
+      "lien": {
+        "label": "Voir le manuscrit Mériadeck",
+        "url": "https://montaigne.univ-tours.fr/un-manuscrit-inedit-du-discours-de-la-servitude-volontaire-de-la-boetie/"
+      }
+    },
+    {
+      "titre": "British Library — Digitised Manuscripts",
+      "categorie": "Bibliothèque numérique",
+      "texte": "Manuscrit Beale (Add. MS. 48043) ; le texte de La Boétie commence au f° 175r°.",
+      "lien": {
+        "label": "Voir le manuscrit Beale",
+        "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_48043"
+      }
+    },
+    {
+      "titre": "Biblioteca Ambrosiana (Milan)",
+      "categorie": "Catalogue",
+      "texte": "Notice du recueil contenant le manuscrit Pinelli (A 70 Inf.).",
+      "lien": {
+        "label": "Voir la notice",
+        "url": "https://ambrosiana.comperio.it/opac/detail/view/ambro:catalog:25260"
+      }
+    },
+    {
+      "titre": "Canal-U — captation des quatrièmes Rencontres",
+      "categorie": "Vidéo",
+      "texte": "« La coutume : formes, représentations et enjeux », Sarlat, novembre 2008.",
+      "lien": {
+        "label": "Voir sur Canal-U",
+        "url": "https://www.canal-u.tv/chaines/ut2j/la-coutume-formes-representation-et-enjeux"
+      }
+    }
+  ]
+}

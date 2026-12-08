@@ -35,35 +35,56 @@
   </div>
   <div class="page-head__frise" aria-hidden="true"></div>
 </section>
-<nav class="subnav" data-subnav aria-label="Listes de la page"></nav>
-<section class="sec" id="etudes" data-liste="data/etudes/etudes.json" data-layout="etudes" data-head="listes">
+<nav class="subnav" data-subnav aria-label="Sections de la page"></nav>
+<section class="sec" id="biographie" data-label="Biographie">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="biographie"></div>
+    <div class="bloc-liste" id="bio" data-liste="data/etudes/biographie.json" data-layout="etudes">
+      <div data-body></div>
+    </div>
+    <div class="frise-bande" id="frise-biographie">
+      <p class="kicker">Repères</p>
+      <h3 class="frise-bande__titre">La vie de La Boétie et l'histoire de son œuvre</h3>
+      <div data-widget="frise"></div>
+    </div>
   </div>
 </section>
-<section class="sec sec--alt" id="manuscrits" data-liste="data/etudes/manuscrits.json" data-layout="manuscrits" data-head="listes">
+<section class="sec sec--alt" id="oeuvre" data-label="L'œuvre en son siècle">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="oeuvre"></div>
+    <div class="bloc-liste" id="manuscrits" data-liste="data/etudes/manuscrits.json" data-layout="manuscrits" data-head="listes" data-head-level="3">
+      <div data-head-slot></div>
+      <div data-body></div>
+    </div>
+    <div class="bloc-liste bloc-liste--espace" id="imprimes" data-liste="data/etudes/imprimes.json" data-layout="cartes" data-head="listes" data-head-level="3">
+      <div data-head-slot></div>
+      <div data-body></div>
+    </div>
+    <div class="bloc-liste bloc-liste--espace" id="montaigne" data-liste="data/etudes/montaigne-editeur.json" data-layout="etudes" data-head="listes" data-head-level="3">
+      <div data-head-slot></div>
+      <div data-body></div>
+    </div>
   </div>
 </section>
-<section class="sec" id="publications" data-liste="data/etudes/publications.json" data-layout="publications" data-head="listes">
+<section class="sec" id="publications" data-label="Publications">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="publications"></div>
+    <div class="bloc-liste" id="liste-publications" data-liste="data/etudes/publications.json" data-layout="publications">
+      <div data-body></div>
+    </div>
   </div>
 </section>
-<section class="sec sec--alt" id="articles" data-liste="data/etudes/articles.json" data-layout="articles" data-head="listes">
+<section class="sec sec--alt" id="ressources" data-label="Bibliographie">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
-  </div>
-</section>
-<section class="sec" id="outils" data-liste="data/etudes/outils.json" data-layout="cartes" data-head="listes">
-  <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="ressources"></div>
+    <div class="bloc-liste" id="bibliographie" data-liste="data/etudes/bibliographie.json" data-layout="articles" data-head="listes" data-head-level="3">
+      <div data-head-slot></div>
+      <div data-body></div>
+    </div>
+    <div class="bloc-liste bloc-liste--espace" id="sitographie" data-liste="data/etudes/sitographie.json" data-layout="cartes" data-head="listes" data-head-level="3">
+      <div data-head-slot></div>
+      <div data-body></div>
+    </div>
   </div>
 </section>
 </main>

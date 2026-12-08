@@ -233,6 +233,7 @@ p { margin: 0 0 1em; }
 /* ---------- Frise chronologique ---------- */
 .frise { position: relative; }
 .frise__scroller { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0.5rem var(--gutter) 2.2rem; margin-inline: calc(-1 * var(--gutter)); scrollbar-width: thin; scrollbar-color: var(--or) transparent; cursor: grab; }
+.frise__scroller { scroll-padding-inline: var(--gutter); }
 .frise__scroller.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .frise__scroller::-webkit-scrollbar { height: 6px; }
 .frise__scroller::-webkit-scrollbar-thumb { background: var(--or); }
@@ -439,3 +440,15 @@ p { margin: 0 0 1em; }
 .vide { padding: 2rem; border: 1px dashed var(--trait); color: var(--encre-douce); font-style: italic; }
 noscript .vide { margin: 2rem auto; max-width: 600px; }
 .merci { text-align: center; max-width: 620px; margin-inline: auto; }
+
+/* ---------- Sections regroupant plusieurs listes (structure du site historique) ---------- */
+.bloc-liste + .bloc-liste, .bloc-liste + .btns { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.sec-head--sous { margin-bottom: 1.6rem; }
+.sec-head--sous h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.3em; }
+.sec-head--sous .rule { margin-top: 0.8rem; }
+
+/* Frise rappelée dans « Études & outils > Biographie » */
+.frise-bande { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--nuit); color: var(--papier); padding: clamp(1.8rem, 4vw, 3rem) clamp(1.2rem, 3vw, 2.5rem) 2rem; position: relative; overflow: hidden; }
+.frise-bande .kicker { color: var(--or-clair); }
+.frise-bande__titre { color: var(--papier); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.4rem; }
+.frise-bande .frise__scroller { margin-inline: calc(-1 * clamp(1.2rem, 3vw, 2.5rem)); padding-inline: clamp(1.2rem, 3vw, 2.5rem); scroll-padding-inline: clamp(1.2rem, 3vw, 2.5rem); }

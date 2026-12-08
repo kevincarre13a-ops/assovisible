@@ -1,6 +1,8 @@
 # Site de la SIALB — mode d'emploi pour alimenter le site
 
-Société Internationale des Amis de La Boétie · maquette multi-pages, sans aucune page « figée » : toutes les rubriques sont des **listes de blocs** lues dans des fichiers de données (`data/`). Pour ajouter, modifier ou supprimer un bloc, on modifie **uniquement le fichier de données** de la liste concernée. On ne touche jamais à la mise en page (HTML / CSS / JS).
+Société Internationale des Amis de La Boétie · maquette multi-pages, sans aucune page « figée » : toutes les rubriques sont des **listes de blocs** lues dans des fichiers de données (`data/`). Pour ajouter, modifier ou supprimer un bloc, on modifie **uniquement le fichier de données** de la liste concernée, de préférence depuis le **back-office** (`/admin/`, voir plus bas). On ne touche jamais à la mise en page (HTML / CSS / JS).
+
+L'architecture suit celle du site historique (décision de l'assemblée générale de novembre 2026) : mêmes rubriques dans le menu, mêmes sections dans chaque page (La SIALB : L'association, Historique, Activités, Partenaires ; Les rencontres : Présentation, Affiches, programmes et contenu ; Études & outils : Biographie, L'œuvre en son siècle, Publications, Bibliographie).
 
 - **Contact technique** : Thomas — thomas@jungleprod.com
 - **Hébergement** : Netlify (site statique, aucune étape de build)
@@ -8,7 +10,7 @@ Société Internationale des Amis de La Boétie · maquette multi-pages, sans au
 
 ## Règles communes à tous les fichiers `.json`
 
-1. Un fichier = une liste. Chaque bloc est un objet `{ ... }` ; les blocs sont séparés par une virgule ; la liste est entourée de `[` et `]`.
+1. Un fichier = une liste, rangée sous la clé `items` : `{ "items": [ { ... }, { ... } ] }`. Chaque bloc est un objet `{ ... }` ; les blocs sont séparés par une virgule. (Ce format est celui qu'utilise le back-office.)
 2. Les textes sont entre guillemets `"..."`. Une apostrophe `'` est autorisée ; pour un guillemet droit dans un texte, écrire `\"`. Pour séparer deux paragraphes dans un champ `texte`, écrire `\n\n`.
 3. Les dates techniques s'écrivent `AAAA-MM-JJ` (ex. `2026-11-12`). Le champ `dateLibelle` est le texte affiché (ex. « 12 et 13 novembre 2026 »).
 4. Un lien s'écrit `{ "label": "Texte du bouton", "url": "https://..." }`. Un fichier à télécharger s'écrit pareil, avec une url relative : `{ "label": "Télécharger le programme", "url": "files/programmes/mon-fichier.pdf" }`.
@@ -57,25 +59,27 @@ Bloc « Histoire de la SIALB » (texte simple, du plus récent au plus ancien). 
 ### Partenaires — `data/partenaires.json`
 Grille « Les partenaires de la SIALB » (page SIALB ; les universités sont aussi reprises sur l'Accueil). Champs : `nom`, `groupe` (« À Sarlat », « Organismes universitaires »… un nouveau nom crée un nouveau groupe), `logo` (déposer le fichier dans `assets/img/partenaires/`), `url`.
 
-### Présentation de la page SIALB — `data/sialb-blocs.json`
-Blocs « Présentation », « Avec le Lycée Pré de Cordy », « Adhérer ». Champs : `id`, `titre`, `texte`, `image` (facultatif), `lien`.
+### La SIALB — `data/sialb-blocs.json`
+Blocs « Présentation de la SIALB » (section L'association), « Adhérer à la SIALB » (section L'association) et « Avec le Lycée Pré de Cordy » (section Activités). Champs : `id` (`presentation`, `adherer`, `lycee` : c'est lui qui place le bloc dans la bonne section, ne pas le modifier), `titre`, `texte`, `image` (facultatif), `lien`.
 
-### Frise chronologique (Accueil) — `data/frise.json`
-Champs : `annee`, `categorie` (`"vie"` = vie de La Boétie 1530-1563 ; `"oeuvre"` ou `"reception"` = œuvre et réception ; `"sialb"` = histoire de l'association), `titre`, `texte`. Les repères s'affichent dans l'ordre du fichier.
+### Frise chronologique — `data/frise.json`
+Affichée sur l'**Accueil** et rappelée dans **Études & outils > Biographie**. Elle ne contient que la vie de La Boétie, l'histoire de l'œuvre et les découvertes de manuscrits. Champs : `annee`, `categorie` (`"vie"` = vie de La Boétie 1530-1563 ; `"oeuvre"` = œuvre et éditions ; `"reception"` = réception et manuscrits retrouvés), `titre`, `texte`. Les repères s'affichent dans l'ordre du fichier : pour signaler une nouvelle découverte, ajouter un repère à la bonne place.
 
 ### Études & outils — `data/etudes/`
-Chaque liste est un fichier distinct, géré séparément (page **Études & outils**).
+Chaque liste est un fichier distinct, géré séparément.
 
-| Fichier | Contenu | Champs principaux |
+| Section de la page | Fichier | Champs principaux |
 |---|---|---|
-| `etudes.json` | Études (biographie, textes de référence) | `titre`, `auteur`, `categorie`, `texte`, `image`, `lien` |
-| `manuscrits.json` | Manuscrits et éditions imprimées anciennes | `numero`, `categorie` (« Manuscrit » ou « Édition imprimée du XVIe siècle » : crée les filtres), `titre`, `cote`, `texte`, `image`, `lien`, `mention` (ex. « Non consultable en ligne ») |
-| `publications.json` | Publications de la SIALB | `collection` (regroupe les volumes), `numero`, `date`, `titre`, `auteur`, `texte`, `lien` |
-| `articles.json` | Articles, thèses et mémoires | `titre`, `auteur`, `date`, `dateLibelle`, `texte`, `lien`, `fichier` |
-| `outils.json` | Outils (bibliographie, ressources en ligne) | `titre`, `categorie`, `texte`, `lien` |
+| Biographie | `biographie.json` (suivie de la frise) | `titre`, `auteur`, `categorie`, `texte`, `image`, `lien` |
+| L'œuvre en son siècle | `manuscrits.json` (manuscrits du Discours) | `numero`, `categorie`, `titre`, `cote`, `texte`, `image`, `lien`, `mention` (ex. « Non consultable en ligne ») |
+| L'œuvre en son siècle | `imprimes.json` (éditions imprimées du XVIe siècle) | mêmes champs que `manuscrits.json` |
+| L'œuvre en son siècle | `montaigne-editeur.json` | mêmes champs que `biographie.json` |
+| Publications | `publications.json` | `collection` (regroupe les volumes), `numero`, `date`, `titre`, `auteur`, `texte`, `lien` |
+| Bibliographie | `bibliographie.json` | `titre`, `auteur`, `texte`, `lien` |
+| Bibliographie | `sitographie.json` | `titre`, `categorie`, `texte`, `lien` |
 
-### Carnets — `data/carnets/`
-Mêmes cinq listes que Études & outils, avec leur propre contenu : `etudes.json`, `manuscrits.json`, `publications.json`, `articles.json`, `outils.json` (mêmes champs que ci-dessus). Pour ajouter un texte des Carnets, ajouter un bloc dans `articles.json` avec `fichier` : `{ "label": "Télécharger l'article (PDF)", "url": "files/carnets/mon-article.pdf" }`, après avoir déposé le PDF dans `files/carnets/`.
+### Carnets — `data/carnets.json`
+Une seule liste, comme sur le site historique. Champs : `titre`, `auteur`, `dateLibelle`, `texte`, `fichier`, `lien`. Pour ajouter un texte : déposer le PDF dans `files/carnets/` (ou le téléverser depuis le back-office), puis ajouter un bloc avec `fichier` : `{ "label": "Télécharger l'article (PDF)", "url": "files/carnets/mon-article.pdf" }`.
 
 ### Mentions légales — `data/mentions.json`
 Champs : `titre`, `texte`. Chaque bloc est une section de la page.
@@ -87,7 +91,20 @@ Champs : `titre`, `texte`. Chaque bloc est une section de la page.
 ## Formulaire de contact (Netlify Forms)
 Le formulaire `contact` est détecté automatiquement par Netlify au déploiement (anti-spam « honeypot » intégré). À faire dans l'interface Netlify : *Project configuration → Forms → Form notifications → Add notification → Email* et renseigner l'adresse qui doit recevoir les messages (ex. contact@sialb.fr). Les messages sont aussi consultables dans l'onglet *Forms*.
 
-## Mettre à jour le site
+## Back-office (`/admin/`)
+
+Le back-office (Decap CMS) donne un formulaire en français pour chaque liste : frise, bureau, histoire, partenaires, rencontres, listes d'Études & outils, Carnets, agenda, coordonnées et mentions légales. Il enregistre directement dans les fichiers `data/` du dépôt GitHub, et Netlify republie le site automatiquement. Images et PDF se téléversent depuis le formulaire. Configuration : `admin/config.yml`.
+
+**Mise en service (à faire une fois, par l'agence)**
+1. **Branche** : fusionner le travail dans la branche `main`. C'est la branche où le back-office enregistre (`branch` dans `admin/config.yml`).
+2. **Déploiement continu** : dans Netlify, relier le projet `sialb-maquette` au dépôt GitHub (*Project configuration → Build & deploy → Link repository*), avec le dossier de base `sialb` et la branche `main`. Chaque enregistrement depuis le back-office republiera alors le site.
+3. **Connexion GitHub** : créer une application OAuth GitHub (*GitHub → Settings → Developer settings → OAuth Apps*) avec l'URL de rappel `https://api.netlify.com/auth/done`, puis l'enregistrer dans Netlify (*Project configuration → Access & security → OAuth → Install provider → GitHub*, identifiant et secret de l'application).
+4. **Accès des éditeurs** : chaque personne de la SIALB qui modifie le site a besoin d'un compte GitHub avec un accès en écriture au dépôt. Pour la mise en production, prévoir un dépôt dédié au site de la SIALB plutôt que le dépôt de l'agence.
+5. **Domaine** : une fois sialb.fr branché, remplacer `sialb-maquette.netlify.app` par `www.sialb.fr` dans `site_domain`, `site_url` et `display_url` de `admin/config.yml`.
+
+Pour essayer le back-office sur un poste sans connexion GitHub : lancer `npx decap-server` à la racine du dépôt, servir le dossier `sialb/` en local et ouvrir `http://localhost:…/admin/`.
+
+## Mettre à jour le site sans back-office
 Tout dossier `sialb/` modifié se redéploie tel quel sur Netlify (glisser-déposer du dossier ou déploiement en ligne de commande). Aucune compilation n'est nécessaire.
 
 ## Reprise du contenu du site actuel (sialb.fr) : choix et points à valider
@@ -109,5 +126,5 @@ Contenus repris du site Wix actuel : bureau, histoire, partenaires, Rencontres (
 - *Portraits du bureau* : les dessins d'origine sont attribués comme sur le site Wix (vérifié sur les captures de l'archive du 18 novembre 2026).
 - *Affiche des 9es Rencontres* : aucun visuel exploitable ; une carte typographique la remplace.
 - Quelques coquilles du site actuel ont été corrigées (ex. « éditins », « manucrit », « Sécrétaire », « Vejdova » → Vejvoda, « Nicolà » → Nicola Panichi).
-- Les listes « Articles, thèses et mémoires », « Sitographie » et les listes des Carnets (hors la recension de Sylvia Giocanti) étaient vides sur le site actuel : elles contiennent des textes d'attente.
+- *Sitographie* : vide sur le site historique ; elle reprend les ressources en ligne citées ailleurs sur ce site (Gallica, Bibliothèques Virtuelles Humanistes, British Library, Biblioteca Ambrosiana, Canal-U). La *Bibliographie* reprend les cinq références du site historique.
 - Le menu comporte 7 entrées ; **Mentions légales** est accessible depuis le pied de page de toutes les pages.

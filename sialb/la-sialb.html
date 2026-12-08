@@ -36,27 +36,44 @@
   <div class="page-head__frise" aria-hidden="true"></div>
 </section>
 <nav class="subnav" data-subnav aria-label="Sections de la page"></nav>
-<section class="sec" id="presentation" data-liste="data/sialb-blocs.json" data-layout="blocs" data-label="Présentation">
+<section class="sec" id="association" data-label="L'association">
   <div class="container">
-    <div data-body></div>
+    <div data-section-head="association"></div>
+    <div class="bloc-liste" id="presentation" data-liste="data/sialb-blocs.json" data-layout="blocs" data-ids="presentation">
+      <div data-body></div>
+    </div>
+    <div class="bloc-liste" id="bureau" data-liste="data/bureau.json" data-layout="bureau" data-head="blocs" data-head-level="3">
+      <div data-head-slot></div>
+      <div data-body></div>
+    </div>
+    <div class="bloc-liste" id="adherer" data-liste="data/sialb-blocs.json" data-layout="blocs" data-ids="adherer">
+      <div data-body></div>
+    </div>
   </div>
 </section>
-<section class="sec sec--alt" id="bureau" data-liste="data/bureau.json" data-layout="bureau" data-head="blocs">
+<section class="sec sec--alt" id="historique" data-label="Historique">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="historique"></div>
+    <div class="bloc-liste" id="histoire" data-liste="data/histoire.json" data-layout="histoire">
+      <div data-body></div>
+    </div>
+    <div class="btns"><a class="btn btn--ghost btn--small" href="les-rencontres.html">Les Rencontres La Boétie</a><a class="btn btn--ghost btn--small" href="etudes-outils.html#publications">Les publications de la SIALB</a></div>
   </div>
 </section>
-<section class="sec" id="histoire" data-liste="data/histoire.json" data-layout="histoire" data-head="blocs">
+<section class="sec" id="activites" data-label="Activités">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="activites"></div>
+    <div class="bloc-liste" id="lycee" data-liste="data/sialb-blocs.json" data-layout="blocs" data-ids="lycee">
+      <div data-body></div>
+    </div>
   </div>
 </section>
-<section class="sec sec--alt" id="partenaires" data-liste="data/partenaires.json" data-layout="partenaires" data-head="blocs">
+<section class="sec sec--alt" id="partenaires" data-label="Partenaires">
   <div class="container">
-    <div data-head-slot></div>
-    <div data-body></div>
+    <div data-section-head="partenaires"></div>
+    <div class="bloc-liste" id="liste-partenaires" data-liste="data/partenaires.json" data-layout="partenaires">
+      <div data-body></div>
+    </div>
   </div>
 </section>
 </main>

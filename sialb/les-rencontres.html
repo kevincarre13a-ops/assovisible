@@ -35,15 +35,20 @@
   </div>
   <div class="page-head__frise" aria-hidden="true"></div>
 </section>
-<section class="sec" style="padding-bottom:0">
+<nav class="subnav" data-subnav aria-label="Sections de la page"></nav>
+<section class="sec" id="presentation" data-label="Présentation">
   <div class="container">
+    <div data-section-head="presentation"></div>
     <p class="lettrine-p" data-intro></p>
     <div class="btns" data-intro-lien></div>
   </div>
 </section>
-<section class="sec" id="rencontres" data-liste="data/rencontres.json" data-layout="rencontres">
+<section class="sec sec--alt" id="programmes" data-label="Affiches, programmes et contenu">
   <div class="container">
-    <div data-body></div>
+    <div data-section-head="programmes"></div>
+    <div class="bloc-liste" id="liste-rencontres" data-liste="data/rencontres.json" data-layout="rencontres">
+      <div data-body></div>
+    </div>
   </div>
 </section>
 </main>

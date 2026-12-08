@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "numero": "",
+      "categorie": "Édition imprimée du XVIe siècle",
+      "titre": "Dialogi ab Eusebio Philadelpho Cosmopolita (1574)",
+      "cote": "Edinburgi, ex typographia Jacobi Jamæi [Lausanne, Jean et François Le Preux], 1574",
+      "texte": "[Anonyme], Dialogi ab Eusebio Philadelpho Cosmopolita in Gallorum & cæterarum nationum gratiam compositi.",
+      "lien": {
+        "label": "Consulter en ligne l'édition",
+        "url": "https://gallica.bnf.fr/ark:/12148/bpt6k109366x.texteImage"
+      }
+    },
+    {
+      "numero": "",
+      "categorie": "Édition imprimée du XVIe siècle",
+      "titre": "Le Reveille-matin des François et de leurs voisins (1574)",
+      "cote": "Traduction française du précédent ; éd. Jean-Raymond Fanlo, Marino Lambiase et Paul-Alexis Mellet, Paris, Classiques Garnier, 2017",
+      "texte": "[Anonyme, trad. fr. du précédent], Le Reveille-matin des François et de leurs voisins (1574).",
+      "lien": {
+        "label": "Consulter en ligne l'édition",
+        "url": "https://gallica.bnf.fr/ark:/12148/btv1b8626324d"
+      }
+    },
+    {
+      "numero": "",
+      "categorie": "Édition imprimée du XVIe siècle",
+      "titre": "Vive Description de la tyrannie, & des Tyrans (1577)",
+      "cote": "Reims, Jean Mouchar, 1577",
+      "texte": "Impression du Discours sous le titre Vive Description de la tyrannie, & des Tyrans.",
+      "lien": null,
+      "mention": "Non consultable en ligne"
+    },
+    {
+      "numero": "",
+      "categorie": "Édition imprimée du XVIe siècle",
+      "titre": "Mesmoires de l'Estat de France, sous Charles Neufiesme (1577)",
+      "cote": "[Simon Goulart], Meidelbourg, Heinrich Wolff, vol. III, 1577, p. 160-191",
+      "texte": "Mesmoires de l'Estat de France, sous Charles Neufiesme, contenans les choses les plus notables faites et publiées tant par les catholiques que par ceux de la Religion.",
+      "lien": {
+        "label": "Consulter en ligne l'édition",
+        "url": "https://gallica.bnf.fr/ark:/12148/btv1b86263230/"
+      }
+    }
+  ]
+}
