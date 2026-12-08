@@ -24,9 +24,9 @@
   ],
   "photos": [
     {
-      "src": "illustrations/marqueterie",
-      "alt": "Coffret en marqueterie de bois",
-      "illustration": true
+      "src": "activites/marqueterie-coq",
+      "alt": "Une adhérente prépare le dessin d'un coq pour une marqueterie, entre plans annotés et gabarits",
+      "illustration": false
     }
   ],
   "liens": [],
