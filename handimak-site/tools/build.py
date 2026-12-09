@@ -331,8 +331,11 @@ don = pagehead("Un don, un équipement, un sourire","Votre soutien finance direc
 <p class="wait-txt" data-don-note></p>{CAG}</div>
 <div class="reveal"><p class="eyebrow">Mention fiscale</p><h2>Reçu fiscal et déduction</h2>
 <p class="wait-txt">Texte à valider par l'association une fois son statut confirmé (éligibilité au reçu fiscal). Aucun avantage fiscal n'est annoncé en l'état.</p>
-<p class="eyebrow" style="margin-top:2rem">Par chèque ou en espèces</p>
-<p class="wait-txt">Modalités (ordre du chèque, adresse d'envoi) à renseigner.</p></div></div></section>
+<p class="eyebrow" style="margin-top:2rem">Par chèque, espèces ou virement</p>
+<p>Téléchargez le bulletin de don, complétez-le et remettez-le à l'association avec votre don, ou envoyez-le à l'adresse postale : CAM, 120 boulevard des Jeunes, 13340 Rognac.</p>
+<p><a class="btn alt" href="assets/bulletin-don.pdf" download>Télécharger le bulletin de don (PDF)</a></p>
+<p class="meta">Ce bulletin constitue un justificatif de don, mais ne vaut pas reçu fiscal.</p>
+<p class="wait-txt">Ordre du chèque : à renseigner.</p></div></div></section>
 <section class="sky"><div class="wrap"><p class="eyebrow">Autres façons d'aider</p><h2>Il n'y a pas que l'argent</h2>
 <div class="grid">
 <article class="card reveal">{icon("ble","c1")}<h3>Dons en nature</h3><p>Matériel recyclé, tissus pour nos pochettes, lots pour les tombolas. Contactez-nous avant d'apporter.</p></article>
