@@ -122,3 +122,18 @@ document.querySelectorAll('.teaser button[data-yt]').forEach(function (b) {
     b.parentNode.replaceChild(f, b);
   });
 });
+
+/* Fiche spectacle : clic sur la photo = lecture du teaser sur place */
+document.querySelectorAll('.photo-teaser[data-yt]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.createElement('div');
+    box.className = 'teaser-video';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label') || 'Teaser';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    b.parentNode.replaceChild(box, b);
+  });
+});
