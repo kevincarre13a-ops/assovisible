@@ -123,5 +123,125 @@
     "src": "activites/informatique",
     "activite": "informatique",
     "alt": "Illustration « CLI Informatique » de la présentation des ateliers"
+  },
+  {
+    "src": "galerie/dessin-peinture-01",
+    "activite": "dessin-peinture",
+    "alt": "Portrait de femme à la manière de Modigliani (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-02",
+    "activite": "dessin-peinture",
+    "alt": "Village coloré au bord de l'eau, avec phare et carrelets (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-03",
+    "activite": "dessin-peinture",
+    "alt": "Bouquet de fleurs des champs aux tons violets (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-04",
+    "activite": "dessin-peinture",
+    "alt": "Peinture abstraite aux éclats bleus et blancs (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-05",
+    "activite": "dessin-peinture",
+    "alt": "Fleur bleue en relief sur fond sombre (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-06",
+    "activite": "dessin-peinture",
+    "alt": "Aquarelle d'un vieux puits fleuri dans un village (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-07",
+    "activite": "dessin-peinture",
+    "alt": "Chats noirs devant une palissade fleurie (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-08",
+    "activite": "dessin-peinture",
+    "alt": "Ruelle et maison rose à l'aquarelle (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-09",
+    "activite": "dessin-peinture",
+    "alt": "Grandes fleurs jaunes au pastel (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-10",
+    "activite": "dessin-peinture",
+    "alt": "Jeune femme en robe rouge assise sur une chaise (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-11",
+    "activite": "dessin-peinture",
+    "alt": "Rayonnement doré sur fond blanc (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-12",
+    "activite": "dessin-peinture",
+    "alt": "Sous-bois enneigé (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-13",
+    "activite": "dessin-peinture",
+    "alt": "Allée forestière aux couleurs d'automne (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-14",
+    "activite": "dessin-peinture",
+    "alt": "Héron cendré au bord de l'eau (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-16",
+    "activite": "dessin-peinture",
+    "alt": "Bouquet de roses à l'aquarelle (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-17",
+    "activite": "dessin-peinture",
+    "alt": "Composition abstraite en gris et rose (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-18",
+    "activite": "dessin-peinture",
+    "alt": "Phare battu par les vagues (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-19",
+    "activite": "dessin-peinture",
+    "alt": "Fort au bord d'une plage aux eaux turquoise (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/dessin-peinture-20",
+    "activite": "dessin-peinture",
+    "alt": "Cheval cabré sur fond de coucher de soleil (atelier dessin-peinture)"
+  },
+  {
+    "src": "galerie/peinture-sur-soie-01",
+    "activite": "peinture-sur-soie",
+    "alt": "Coussin en soie peint de pivoines roses (atelier peinture sur soie)"
+  },
+  {
+    "src": "galerie/peinture-sur-soie-02",
+    "activite": "peinture-sur-soie",
+    "alt": "Oiseaux colorés parmi les fleurs, soie tendue sur son cadre (atelier peinture sur soie)"
+  },
+  {
+    "src": "galerie/peinture-sur-soie-03",
+    "activite": "peinture-sur-soie",
+    "alt": "Fleurs d'hibiscus rouges et orangées sur fond bleu, soie sur cadre (atelier peinture sur soie)"
+  },
+  {
+    "src": "galerie/peinture-sur-soie-04",
+    "activite": "peinture-sur-soie",
+    "alt": "Carré de soie aux motifs géométriques bleus (atelier peinture sur soie)"
+  },
+  {
+    "src": "galerie/peinture-sur-soie-05",
+    "activite": "peinture-sur-soie",
+    "alt": "Orchidées roses sur fond jaune et bleu, soie tendue sur son cadre (atelier peinture sur soie)"
   }
 ]
