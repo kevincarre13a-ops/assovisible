@@ -31,3 +31,9 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/documents/*.gpx"
+  [headers.values]
+    Content-Type = "application/gpx+xml"
+    Content-Disposition = "attachment"

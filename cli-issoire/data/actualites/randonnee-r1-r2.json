@@ -1,27 +1,5 @@
 [
   {
-    "id": "rando-vercors-2026",
-    "date": "2026-06-21",
-    "dateLabel": "21 au 27 juin 2026",
-    "titre": "Voyage dans le Vercors : Vassieux-en-Vercors",
-    "texte": "Voyage annuel proposé aux randonneurs R1 et R2 : une semaine dans le Vercors (Drôme), au village de vacances Le Piroulet (CAP France), à Vassieux-en-Vercors.",
-    "lien": {
-      "texte": "Présentation du voyage (PDF)",
-      "url": "https://web.archive.org/web/2025/https://www.cli63.com/documents/presentation-vassieux-en-vercors-2026.pdf"
-    }
-  },
-  {
-    "id": "rando-programmes-2026",
-    "date": "2026-03-01",
-    "dateLabel": "Mars-avril 2026",
-    "titre": "Programmes des randonnées R1 et R2",
-    "texte": "Deux balades chaque mercredi, et une randonnée rapide par mois. Le programme est sous réserve de modification en cas d'imprévu météo.",
-    "lien": {
-      "texte": "Programme mars-avril 2026 (PDF)",
-      "url": "https://web.archive.org/web/2026/https://www.cli63.com/documents/programme-randos-84-mars-avril-2026.pdf"
-    }
-  },
-  {
     "id": "rando-voyage-2025",
     "date": "2025-06-15",
     "dateLabel": "Voyage 2025",

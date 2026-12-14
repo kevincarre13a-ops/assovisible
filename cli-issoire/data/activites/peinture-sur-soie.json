@@ -1,24 +1,26 @@
 {
-  "ordre": 10,
+  "ordre": 11,
   "slug": "peinture-sur-soie",
   "theme": "ateliers",
   "titre": "Peinture sur soie",
   "icone": "brush",
-  "resume": "Gutta, anti-fusant et couleurs : un atelier d'entraide où chacune avance à son rythme.",
+  "resume": "Gutta, antifusant et sel : un atelier accessible à tous, le mardi et le jeudi après-midi.",
   "description": [
-    "L'activité fonctionne sous forme d'atelier : les personnes les plus expérimentées donnent des explications et aident celles qui ont des difficultés.",
-    "Deux techniques de peinture sont pratiquées. Avec la gutta, on cerne le dessin par des lignes fermées qui bloquent la peinture. Avec l'anti-fusant (mélange de gutta et d'essence F) appliqué sur la soie, les couleurs ne fusent plus et on peut peindre normalement."
+    "L'activité met à la disposition des adhérents tout le matériel nécessaire à la réalisation des créations, sauf la soie et le polyphane, vendus à prix coûtant par l'atelier.",
+    "Les principales techniques utilisées sont la gutta, l'antifusant et le sel.",
+    "L'activité est accessible à tous. Elle favorise la créativité, l'expression, la convivialité, le relationnel."
   ],
   "seances": [
     {
       "intitule": "Atelier peinture sur soie",
       "description": null,
       "jours": "Mardi et jeudi",
-      "horaires": "14h00–17h00 (après-midi)",
+      "horaires": "13h30–17h00",
       "lieu": "Salle Tournesol, 1er étage de la Maison des associations",
-      "animateur": "Maryse Dautricourt",
-      "tarif": "Couleurs, gutta et 50/50 fournis gratuitement par le CLI",
-      "note": "Matériel à apporter : ses pinceaux et une boîte de rangement pour les petits pots de couleur."
+      "animateur": "Mardi : Sylvie Lecherbonnier (référente) · Jeudi : Maryse Dautricourt (responsable)",
+      "tarif": "Activité incluse dans l'adhésion au club",
+      "note": null,
+      "animateurLabel": "Animatrices"
     }
   ],
   "photos": [
@@ -29,5 +31,5 @@
     }
   ],
   "liens": [],
-  "source": "Ancien site cli63.com (archives web), page « Peinture sur soie »."
+  "source": "Fiche d'information fournie par le club (décembre 2026)."
 }

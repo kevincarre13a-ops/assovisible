@@ -1,101 +1,101 @@
 {
-  "note": "Chaque choix du formulaire envoie le message dans un formulaire Netlify distinct (contact-<cle>). Dans Netlify > Forms, régler la notification e-mail de chaque formulaire vers l'adresse du responsable. Les adresses seront créées chez o2switch.",
+  "note": "Pour l'instant, tous les choix du formulaire arrivent sur contact@cli63.org (une adresse par activité prévue en janvier 2027). Chaque choix reste un formulaire Netlify distinct (contact-<cle>) pour faciliter ce changement.",
   "choix": [
     {
       "cle": "secretariat",
       "libelle": "Une question générale",
       "destinataire": "Secrétariat",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "gymnastique",
       "libelle": "Gymnastique",
       "destinataire": "Martine Mestre",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "pilates",
       "libelle": "Pilates",
       "destinataire": null,
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "danse",
       "libelle": "Danse (Dansons ensemble)",
       "destinataire": "Christian Fuster",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "jeux-de-societe",
       "libelle": "Jeux de société",
       "destinataire": "Annie Dufour",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "voix-d-yss",
       "libelle": "Les Voix d'Yss",
       "destinataire": "Catherine Bourdain et Philippe Coudé du Foresto",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "randonnee-r1-r2",
       "libelle": "Randonnée pédestre R1-R2",
       "destinataire": "Patrick Borel",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "randonnee-r3-r4",
       "libelle": "Randonnée pédestre R3-R4",
       "destinataire": "Gérard Schena",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "randonnee-cycliste",
       "libelle": "Randonnée cycliste",
       "destinataire": "Philippe Combe",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "vannerie",
       "libelle": "Vannerie",
       "destinataire": "Bernard Estève",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "poterie-modelage",
       "libelle": "Modelage céramique",
       "destinataire": "Christian Fuster",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "peinture-sur-soie",
       "libelle": "Peinture sur soie",
       "destinataire": "Maryse Dautricourt",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "remue-meninges",
       "libelle": "Remue-méninges",
       "destinataire": "Martine Mestre",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "dessin-peinture",
       "libelle": "Dessin et peinture",
       "destinataire": "Sylvie Lecherbonnier",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "marqueterie",
       "libelle": "Marqueterie",
       "destinataire": "Bernard Estève",
-      "email": null
+      "email": "contact@cli63.org"
     },
     {
       "cle": "informatique",
       "libelle": "Informatique",
       "destinataire": "Pierre Rossi",
-      "email": null
+      "email": "contact@cli63.org"
     }
   ]
 }

@@ -1,0 +1,65 @@
+{
+  "ordre": 7,
+  "slug": "randonnee-r3-r4",
+  "titre": "Randonnée pédestre R3 & R4",
+  "theme": "sorties",
+  "icone": "mountain",
+  "description": [
+    "Deux balades sont proposées chaque mercredi, essentiellement l'après-midi, mais aussi en journée. Une troisième balade a lieu une fois par mois : une randonnée rapide sans pause « pomme ».",
+    "Les circuits sont repérés à l'avance par les animateurs. Ils viennent soit de guides, soit de circuits réalisés par le CLI. En cas de changement (météo, imprévu), les participants sont prévenus sur place avant le départ, ou la veille.",
+    "Pour permettre à tous de participer, le trajet se fait en covoiturage, dans un esprit de convivialité et de respect de l'environnement. Une participation est demandée pour dédommager les conducteurs ; son montant figure dans la dernière colonne du programme."
+  ],
+  "points": [
+    "Autres formats : RC (randonnée commune), R0 (longueur et dénivelé variables, marche rapide) et RJ (randonnée à la journée).",
+    "Les consignes de sécurité à respecter lorsqu'on marche en groupe sont détaillées dans un document dédié (voir liens)."
+  ],
+  "resume": "Deux groupes plus accessibles : balades chaque mercredi, à son rythme.",
+  "niveauxTitre": "Deux groupes de niveau",
+  "niveauxIntro": "Le niveau dépend de la longueur du parcours, de l'allure de marche et du dénivelé.",
+  "niveaux": [
+    {
+      "nom": "R3",
+      "titre": "Niveau intermédiaire",
+      "details": [
+        "Jusqu'à 9 km, 300 m de dénivelé maximum",
+        "Départ : parking « des Frères Lumière », Issoire"
+      ],
+      "rang": 2
+    },
+    {
+      "nom": "R4",
+      "titre": "Le plus accessible",
+      "details": [
+        "Jusqu'à 6 km, 200 m de dénivelé maximum",
+        "Départ : parking « des Frères Lumière », Issoire"
+      ],
+      "rang": 1
+    }
+  ],
+  "seances": [
+    {
+      "intitule": "Randonnées R3 et R4",
+      "description": "Deux balades chaque mercredi.",
+      "jours": "Mercredi",
+      "horaires": "Horaire de départ indiqué sur le programme",
+      "lieu": "Rendez-vous : parking « des Frères Lumière », Issoire",
+      "animateur": "Voir le programme",
+      "tarif": "Voir le programme",
+      "note": null
+    }
+  ],
+  "photos": [
+    {
+      "src": "club/rando-r3-r4",
+      "alt": "Photo de groupe des randonneurs R3 et R4 du CLI",
+      "illustration": false
+    }
+  ],
+  "liens": [
+    {
+      "texte": "Consignes de sécurité du randonneur (PDF, archive)",
+      "url": "https://web.archive.org/web/2025/https://www.cli63.com/documents/rando-les-pietons-que-nous-sommes-ont-des-droits-et-des-devoirs.pdf"
+    }
+  ],
+  "source": "Informations fournies par le club (décembre 2026)."
+}

@@ -47,8 +47,9 @@ const onColor = (t) => (['ateliers', 'club'].includes(t.slug) ? '#1F2430' : '#FF
 const cvars = (t) => `--c:${t.couleur};--cd:${t.fonce};--t:${t.teinte};--on:${onColor(t)}`;
 const NEWTAB = ' target="_blank" rel="noopener"';
 const opensNewTab = (u) => isExternal(u) || /\.pdf$/i.test(u);
+const isDownload = (l) => l.telecharger || /\.gpx$/i.test(l.url);
 const link = (l, cls = '') =>
-  `<a href="${esc(l.url)}"${opensNewTab(l.url) ? NEWTAB : ''}${cls ? ` class="${cls}"` : ''}>${esc(l.texte)}${opensNewTab(l.url) ? '<span class="sr-only"> (nouvel onglet)</span>' : ''}</a>`;
+  `<a href="${esc(l.url)}"${isDownload(l) ? ' download' : opensNewTab(l.url) ? NEWTAB : ''}${cls ? ` class="${cls}"` : ''}>${esc(l.texte)}${opensNewTab(l.url) ? '<span class="sr-only"> (nouvel onglet)</span>' : ''}</a>`;
 
 const ICONS = {
   smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2.5 4 2.5S16 14 16 14"/><path d="M9 9.5h.01M15 9.5h.01"/>',
@@ -447,7 +448,7 @@ const pages = {};
   <div class="container">
     <div class="acts-panel">
       <div class="acts-head">
-        <div><h2 id="titre-activites">Nos ${site.chiffres.activites} activités</h2><p>Cliquez sur une activité pour voir les jours, les horaires et le lieu.</p></div>
+        <div><h2 id="titre-activites">Nos activités</h2><p>Cliquez sur une activité pour voir les jours, les horaires et le lieu.</p></div>
       </div>
       <div class="acts-filter" data-filter-root data-target=".acts > li" data-status="acts-status">
         <ul class="chips" aria-label="Filtrer par thème">${themeChips}</ul>
@@ -520,10 +521,10 @@ function themePage(t) {
     extra = `<section class="section section--tint" id="calendrier" style="position:relative;${cvars(t)}">
   <div class="container">
     <div class="${reveal(0)}" style="max-width:760px;margin-bottom:30px"><span class="eyebrow">Calendrier</span><h2>Le calendrier des sorties</h2>
-    <p class="lead">Les programmes détaillés sont publiés par les animateurs. Les dates ci-dessous sont modifiables dans <code>data/calendrier.json</code>.</p></div>
-    <ul class="cal">
+</div>
+    ${calendrier.rythme.length ? `<ul class="cal">
       ${calendrier.rythme.map((r) => `<li class="cal__item cal__item--rhythm" style="${cvars(themeOf(r.activite))}"><div class="cal__rhythm-ico">${icon('calendar')}</div><div><h3>${esc(r.quand)} · ${esc(labelFor(r.activite).titre)}</h3><p>${esc(r.quoi)}</p></div></li>`).join('')}
-    </ul>
+    </ul>` : ''}
     <h3>À venir</h3>
     ${up.length ? `<ul class="cal">${up.map(item).join('')}</ul>` : `<p class="empty">${icon('calendar')}<br><strong>Aucune sortie exceptionnelle n'est annoncée pour le moment.</strong><br>Le prochain programme sera publié ici par les animateurs. ${todo('Calendrier à compléter')}</p>`}
     <h3 style="margin-top:32px">Déjà passées</h3>
@@ -671,9 +672,8 @@ ${tryBand()}`;
     <p id="gal-status" class="sr-only" aria-live="polite"></p>
     <div class="masonry">${galerie.map((g) => {
       const act = labelFor(g.activite);
-      return `<figure class="masonry__item" data-activite="${g.activite}" style="${cvars(themeOf(g.activite))}"><button type="button" class="photo-btn" data-full="${esc(pic(g.src, 'l'))}" data-alt="${esc(g.alt)}" aria-label="Agrandir : ${esc(g.alt)}">${img(g.src, g.alt, { sizes: '(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw' })}<span class="tag">${esc(act.titre)}</span></button></figure>`;
+      return `<figure class="masonry__item" data-activite="${g.activite}" style="${cvars(themeOf(g.activite))}"><button type="button" class="photo-btn" data-full="${esc(pic(g.src, 'l'))}" data-alt="${esc(g.alt)}" aria-label="Agrandir : ${esc(g.alt)}">${img(g.src, g.alt, { sizes: '(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw' })}<span class="tag">${esc(g.libelle || act.titre)}</span></button></figure>`;
     }).join('')}</div>
-    <p class="lead" style="margin-top:20px">${icon('camera')} Les photos viennent des albums du club. Les responsables peuvent en ajouter dans <code>data/galerie.json</code>.</p>
   </div>
 </section>
 <section class="section section--tint">

@@ -1,7 +1,12 @@
 [
   {
+    "src": "club/rando-r3-r4",
+    "activite": "randonnee-r3-r4",
+    "alt": "Photo de groupe des randonneurs R3 et R4"
+  },
+  {
     "src": "club/der24-25",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Photo de groupe devant les montagnes, voyage 2024 dans les Alpes du Sud"
   },
   {
@@ -11,12 +16,12 @@
   },
   {
     "src": "club/dole-29",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Le groupe en montée vers la Dôle, voyage 2025"
   },
   {
     "src": "club/der24-06",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Le groupe au complet face aux montagnes, voyage 2024"
   },
   {
@@ -26,7 +31,7 @@
   },
   {
     "src": "club/dole-10",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Randonneurs sur les alpages du Jura, 2025"
   },
   {
@@ -36,12 +41,12 @@
   },
   {
     "src": "club/der24-12",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Photo de groupe face aux montagnes, voyage 2024"
   },
   {
     "src": "club/dole-06",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Pause pique-nique dans l'herbe, voyage 2025"
   },
   {
@@ -51,12 +56,12 @@
   },
   {
     "src": "club/dole-13",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Sur les chemins du Jura, 2025"
   },
   {
     "src": "club/yvo-04",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Le Léman pendant l’escapade à Yvoire, 2025"
   },
   {
@@ -66,7 +71,7 @@
   },
   {
     "src": "club/dole-25",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Le groupe au départ d'une randonnée, 2025"
   },
   {
@@ -76,7 +81,7 @@
   },
   {
     "src": "club/dole-27",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Randonnée dans les alpages, 2025"
   },
   {
@@ -86,17 +91,17 @@
   },
   {
     "src": "club/der24-22",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Photo de groupe sous le ciel des Alpes, 2024"
   },
   {
     "src": "club/dole-20",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Montée à travers les sapins, 2025"
   },
   {
     "src": "club/yvo-08",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Bateau à vapeur sur le Léman, 2025"
   },
   {
@@ -106,7 +111,7 @@
   },
   {
     "src": "club/dole-30",
-    "activite": "randonnee-pedestre",
+    "activite": "randonnee-r1-r2",
     "alt": "Randonnée en lisière de forêt, 2025"
   },
   {

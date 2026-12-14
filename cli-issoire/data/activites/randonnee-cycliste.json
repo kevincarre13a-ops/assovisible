@@ -1,5 +1,5 @@
 {
-  "ordre": 7,
+  "ordre": 8,
   "slug": "randonnee-cycliste",
   "theme": "sorties",
   "titre": "Randonnée cycliste",
@@ -18,7 +18,7 @@
       "horaires": "13h30",
       "lieu": "Parking du Coq Hardi à Issoire",
       "animateur": "Philippe Combe",
-      "tarif": false,
+      "tarif": "Activité incluse dans l'adhésion au club (en dehors du séjour annuel)",
       "note": null
     }
   ],
