@@ -117,7 +117,7 @@ def footer():
   <div>
    <h4>Ils nous soutiennent</h4>
    {LOGOS}
-   <p style="margin-top:8px"><span class="attente-tag">À compléter</span>Liens Facebook et Instagram</p>
+   <p style="margin-top:8px"><a href="https://www.facebook.com/erquy.enscene" target="_blank" rel="noopener">Suivez-nous sur Facebook</a> · <span class="attente-tag">À compléter</span>Instagram</p>
   </div>
  </div>
  <div class="pied-bas"><span>© 2026 Erquy en Scène — association loi 1901</span><span>Maquette de refonte</span></div>
@@ -167,9 +167,9 @@ def write(fn, content):
     with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f: f.write(content)
 
 # ================= ACCUEIL =================
-def accueil():
+def accueil(clair=False, fichier="index.html"):
     p = PROCHAIN
-    o = head("Théâtre à Erquy — Saison 2026-2027", f"Erquy en Scène programme le théâtre de l'Ancre des Mots à Erquy. Prochain spectacle : « {p['titre']} », {p['date'].lower()}.", "img/" + p["img"])
+    o = head("Théâtre à Erquy — Saison 2026-2027", f"Erquy en Scène programme le théâtre de l'Ancre des Mots à Erquy. Prochain spectacle : « {p['titre']} », {p['date'].lower()}.", "img/" + p["img"], clair)
     o += header("index.html")
     o += f"""<section class="hero">
   <div class="fond" style="background-image:url('img/{p["img"]}')"></div>
@@ -180,10 +180,10 @@ def accueil():
       <span class="kicker">Prochain spectacle</span>
       <h1>{esc(p["titre"])}</h1>
       <p class="sous">{esc(p["genre"])} — {esc(p["chapo"])}</p>
-      <ul class="ligne-infos"><li><strong>{esc(p["date"])}</strong> à {esc(p["heure"])}</li><li>{esc(p["lieu"])}</li><li>Plein {p["prix"][0]} · Réduit {p["prix"][1]}</li></ul>
-      <a class="btn btn-ligne" href="{p["page"]}">Tout sur le spectacle</a>
+      <ul class="ligne-infos"><li><strong>{esc(p["date"])}</strong> à {esc(p["heure"])}</li><li>{esc(p["lieu"])}</li><li>Plein {p["prix"][0]} · Réduit {p["prix"][1]}</li><li>Durée {esc(p.get("duree", "à confirmer"))}</li></ul>
+      <p class="resa-ligne"><span><strong>Réservations :</strong> Office de tourisme d'Erquy, <a href="{TELHREF}">{TEL}</a> · 3, rue du 19 mars 1962, BP 81, 22430 Erquy · <a href="mailto:info@cela.bzh">info@cela.bzh</a></span></p>
+      <div class="btn-groupe" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-or" href="{HELLO}" target="_blank" rel="noopener">Réserver sur HelloAsso</a><a class="btn btn-ligne" href="{p["page"]}">Tout sur le spectacle</a></div>
     </div>
-    <div class="encart">{RESA}</div>
   </div>
 </section>
 
@@ -196,7 +196,7 @@ def accueil():
 </section>
 {LIGHTBOX}
 """
-    o += footer(); write("index.html", o)
+    o += footer(); write(fichier, o)
 
 # ================= FICHE SPECTACLE =================
 def fiche(s, i, clair=False, fichier=None):
@@ -215,7 +215,7 @@ def fiche(s, i, clair=False, fichier=None):
 <p class="legende-teaser">▶ Cliquez sur la photo pour voir le teaser</p>"""
     else:
         teaser = f"""<img class="photo" style="margin-top:12px;aspect-ratio:16/10" src="img/{s["photo"]}" alt="{esc(s["titre"])}" loading="lazy">
-<p class="legende-teaser"><span class="attente-tag">À compléter</span>Teaser de la compagnie à ajouter</p>"""
+<p class="legende-teaser">Teaser de la compagnie à venir</p>"""
     nav_p = f'<a href="{prec["page"]}">← {esc(prec["titre"])}</a>' if prec else '<a href="saison-2026-2027.html">← Toute la saison</a>'
     nav_s = f'<a href="{suiv["page"]}">{esc(suiv["titre"])} →</a>' if suiv else '<a href="saison-2026-2027.html">Toute la saison →</a>'
     o += f"""<section>
@@ -230,10 +230,11 @@ def fiche(s, i, clair=False, fichier=None):
     {dist}
     <ul class="presse">{presse}</ul>
    </div>
-   <div>
-    <div class="encart">{infos_dl(s)}{resa}</div>
-    {teaser}
-   </div>
+  </div>
+  <div class="paves">
+   <div class="pave"><h2>Horaires et tarifs</h2>{infos_dl(s)}</div>
+   <div class="pave"><h2>Réservation</h2>{resa}</div>
+   <div class="pave pave-teaser">{teaser}</div>
   </div>
   <nav class="nav-fiches" aria-label="Autres spectacles">{nav_p}<a href="saison-2026-2027.html">Toute la saison</a>{nav_s}</nav>
  </div>
@@ -309,8 +310,8 @@ def qui():
    <p>Au cœur de la commune, attenante à la mairie, l'Ancre des Mots est un point central de la vie culturelle locale. Équipée d'un matériel de qualité en son, lumière, audio et vidéo, elle est un lieu privilégié pour les spectacles, séminaires et conférences. La salle peut accueillir aujourd'hui plus de 300 spectateurs, dont quatre emplacements pour fauteuils roulants en parterre.</p>
   </div>
   <div style="display:grid;gap:12px">
-   <img class="photo" src="img/ancre-salle.jpg" alt="La salle de l'Ancre des Mots, ses fauteuils bleus et son balcon" width="732" height="489" loading="lazy">
    <img class="photo" src="img/ancre-facade.jpg" alt="Façade de l'Ancre des Mots" width="1600" height="1200" loading="lazy" style="aspect-ratio:3/2">
+   <img class="photo" src="img/ancre-salle.jpg" alt="La salle de l'Ancre des Mots, ses fauteuils bleus et son balcon" width="696" height="467" loading="lazy">
   </div>
  </div>
 </section>
@@ -444,7 +445,7 @@ for old in ("prochain-spectacle.html", "festival-theatre-amateur-2027.html", "mu
 with open(os.path.join(OUT, "_redirects"), "w") as f:
     f.write(f"/prochain-spectacle.html  /{PROCHAIN['page']}  301\n/festival-theatre-amateur-2027.html  /saison-2026-2027.html  301\n/murder-party-2027.html  /saison-2026-2027.html  301\n/galerie-videos.html  /saison-2026-2027.html  301\n")
 
-accueil(); saison(); qui(); pratique(); contact(); merci(); mentions()
+accueil(); accueil(clair=True, fichier="accueil-fond-clair.html"); saison(); qui(); pratique(); contact(); merci(); mentions()
 for i, s in enumerate(SPEC): fiche(s, i)
 exemple_clair()
 print("ok — prochain :", PROCHAIN["titre"])
