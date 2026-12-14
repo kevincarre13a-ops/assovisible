@@ -581,3 +581,5 @@ body.inner::before { content: ""; position: fixed; right: 0; top: 0; z-index: -1
   .page-hero__photos--6 figure:nth-child(3n+2) { transform: rotate(2deg) translateY(14px); }
   .page-hero__photos--6 figure:nth-child(3n+1), .page-hero__photos--6 figure:nth-child(3n) { transform: rotate(-2deg); }
 }
+.people:not(.people--comite) .person { grid-template-columns: 72px 1fr; }
+.people:not(.people--comite) .person__avatar { width: 72px; height: 72px; }

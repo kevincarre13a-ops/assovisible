@@ -112,5 +112,13 @@
       "nom": "Catherine Bourdain et Philippe Coudé du Foresto"
     }
   ],
-  "note": "Photos des membres : à ajouter uniquement avec leur accord. Sans accord, une silhouette est affichée."
+  "note": "Photos des membres : à ajouter uniquement avec leur accord. Sans accord, une silhouette est affichée.",
+  "photos": {
+    "Jean-Pierre Vacher": "equipe/jean-pierre-vacher",
+    "Christian Fuster": "equipe/christian-fuster",
+    "Patrick Chesne": "equipe/patrick-chesne",
+    "Brigitte Coquelin": "equipe/brigitte-coquelin",
+    "Nicole Barrault": "equipe/nicole-barrault",
+    "Pierre Rossi": "equipe/pierre-rossi"
+  }
 }

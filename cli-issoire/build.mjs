@@ -556,7 +556,8 @@ themes.forEach(themePage);
     photos: [{ src: 'club/der24-06' }, { src: 'club/der24-14' }, { src: 'club/dole-29' }, { src: 'club/yvo-22' }]
   });
   // Pas de photo sans accord écrit : silhouette par défaut (champ "photo" facultatif)
-  const person = (nom, role, t, i) => `<div class="person ${reveal(i % 4)}" style="${cvars(t)}"><span class="person__avatar" aria-hidden="true">${icon('user')}</span><div><b>${esc(nom)}</b>${role ? `<span>${esc(role)}</span>` : ''}</div></div>`;
+  const photoOf = (nom) => (equipe.photos || {})[nom];
+  const person = (nom, role, t, i) => `<div class="person ${reveal(i % 4)}" style="${cvars(t)}"><span class="person__avatar" aria-hidden="true">${photoOf(nom) ? `<img src="/img/${photoOf(nom)}.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">` : icon('user')}</span><div><b>${esc(nom)}</b>${role ? `<span>${esc(role)}</span>` : ''}</div></div>`;
   const valeurs = [
     ['smile', 'Convivialité', "Le club est animé dans un esprit convivial : on vient pour s'amuser, apprendre et rencontrer du monde.", 'convivialite'],
     ['heart', 'Solidarité', "Un esprit solidaire, jusque dans l'activité Les Voix d'Yss qui prête sa voix aux personnes empêchées de lire.", 'solidarite'],
