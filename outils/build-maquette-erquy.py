@@ -311,7 +311,7 @@ def qui():
   </div>
   <div style="display:grid;gap:12px">
    <img class="photo" src="img/ancre-facade.jpg" alt="Façade de l'Ancre des Mots" width="1600" height="1200" loading="lazy" style="aspect-ratio:3/2">
-   <img class="photo" src="img/ancre-salle.jpg" alt="La salle de l'Ancre des Mots, ses fauteuils bleus et son balcon" width="696" height="467" loading="lazy">
+   <img class="photo" src="img/ancre-salle.jpg" alt="La salle de l'Ancre des Mots, ses fauteuils bleus et son balcon" width="711" height="476" loading="lazy">
   </div>
  </div>
 </section>
