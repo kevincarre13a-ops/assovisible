@@ -23,7 +23,7 @@
       "lieu": "Salle de l'Amicale Laïque",
       "animateur": "Christian Fuster",
       "animateurLabel": "Responsable de l'activité",
-      "tarif": null,
+      "tarif": "Cette année, 2 chèques à remettre uniquement lors de la première séance : 20 € d'adhésion à l'Amicale Laïque et 15 € de participation aux frais.",
       "note": "Venez essayer… avec l'équipe de Dansons Ensemble !"
     }
   ],
@@ -50,5 +50,5 @@
     }
   ],
   "liens": [],
-  "source": "Texte et informations fournis par le club (décembre 2026). Tarif à confirmer."
+  "source": "Texte et informations fournis par le club (décembre 2026)."
 }
