@@ -13,11 +13,12 @@
   },
   "repetition": {
     "jour": "Mercredi",
-    "horaire": "19h30 – 21h30",
+    "horaire": "dès 19h30",
     "periode": "de septembre à juin",
     "lieu": "Mairie annexe",
     "adresse": "70 avenue des Azalées, 85270 Saint-Hilaire-de-Riez",
-    "essaisGratuits": 2
+    "essaisGratuits": 2,
+    "duree": "2 h à 2 h 30 selon la proximité d’un concert"
   },
   "chefDeChoeur": "Sophie Sebbah",
   "siret": "794 389 262 00013",

@@ -1,5 +1,5 @@
 {
-  "_aide": "PROCHAIN CONCERT : renseignez 'date' au format AAAA-MM-JJTHH:MM (ex. 2026-12-20T16:00) et les autres champs. Le compte à rebours et le bandeau de l'accueil se mettent à jour tout seuls. Laissez 'date' à null tant que rien n'est confirmé. ARCHIVES / À VENIR : ajoutez un bloc dans 'concerts' ; il passe tout seul de 'à venir' à 'archives' une fois la date passée.",
+  "_aide": "PROCHAIN CONCERT : il est pris automatiquement dans la liste 'concerts' (le plus proche à venir). Pour en forcer un autre, renseignez 'date' au format AAAA-MM-JJTHH:MM (ex. 2026-12-20T16:00) et les autres champs. Le compte à rebours et le bandeau de l'accueil se mettent à jour tout seuls. Laissez 'date' à null tant que rien n'est confirmé. ARCHIVES / À VENIR : ajoutez un bloc dans 'concerts' ; il passe tout seul de 'à venir' à 'archives' une fois la date passée.",
   "prochain": {
     "date": null,
     "titre": "Prochain concert : date à confirmer",
@@ -9,6 +9,33 @@
     "affiche": ""
   },
   "concerts": [
+    {
+      "date": "2026-12-19T00:00",
+      "heure": false,
+      "titre": "Concert à l'église de Saint-Jean-de-Monts",
+      "lieu": "Église de Saint-Jean-de-Monts",
+      "ville": "",
+      "avec": "",
+      "details": "Horaire et programme à confirmer."
+    },
+    {
+      "date": "2027-05-23T00:00",
+      "heure": false,
+      "titre": "Concert à Saint-Hilaire-de-Riez",
+      "lieu": "Lieu à confirmer",
+      "ville": "Saint-Hilaire-de-Riez",
+      "avec": "",
+      "details": "Lieu, horaire et programme à confirmer."
+    },
+    {
+      "date": "2027-06-20T00:00",
+      "heure": false,
+      "titre": "Concert de fin de saison",
+      "lieu": "Lieu à définir",
+      "ville": "",
+      "avec": "",
+      "details": "Lieu et horaire à définir."
+    },
     {
       "date": "2026-05-31T16:00",
       "titre": "Concert de printemps — une première à Notre-Dame-de-Monts",
@@ -107,9 +134,21 @@
     }
   ],
   "infosPratiques": [
-    { "titre": "Entrée", "texte": "Les concerts sont habituellement gratuits, avec une participation libre au profit d'une association caritative." },
-    { "titre": "Horaire habituel", "texte": "Souvent 16 h, un dimanche. Vérifiez la date et l'heure sur l'affiche de chaque concert." },
-    { "titre": "Lieux", "texte": "Églises de Saint-Jean-de-Monts, de Saint-Hilaire-de-Riez et des communes voisines, parfois sur invitation d'une autre chorale." },
-    { "titre": "Accessibilité", "texte": "Informations d'accessibilité à confirmer pour chaque lieu : contactez-nous avant de venir si besoin." }
+    {
+      "titre": "Entrée",
+      "texte": "Les concerts sont habituellement gratuits, avec une participation libre au profit d'une association caritative."
+    },
+    {
+      "titre": "Horaire habituel",
+      "texte": "Souvent 16 h, un dimanche. Vérifiez la date et l'heure sur l'affiche de chaque concert."
+    },
+    {
+      "titre": "Lieux",
+      "texte": "Églises de Saint-Jean-de-Monts, de Saint-Hilaire-de-Riez et des communes voisines, parfois sur invitation d'une autre chorale."
+    },
+    {
+      "titre": "Accessibilité",
+      "texte": "Informations d'accessibilité à confirmer pour chaque lieu : contactez-nous avant de venir si besoin."
+    }
   ]
 }

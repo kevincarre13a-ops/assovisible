@@ -235,12 +235,13 @@ PAGES["concerts.html"] = page("concerts.html", "Concerts et agenda — À Chœur
 ''', hero=phero("Concerts &amp; agenda", "Venez nous écouter", "Prochains rendez-vous, archives et infos pratiques. Entrée souvent libre.", "assets/img/parvis-1.jpg"))
 
 # ---------------- Répétitions ----------------
-PAGES["repetitions.html"] = page("repetitions.html", "Répétitions — À Chœur Ouvert", f"Répétitions de la chorale À Chœur Ouvert : le {R['jour'].lower()} de 19h30 à 21h30, à Saint-Hilaire-de-Riez. Deux séances d’essai gratuites.",
+PAGES["repetitions.html"] = page("repetitions.html", "Répétitions — À Chœur Ouvert", f"Répétitions de la chorale À Chœur Ouvert : le {R['jour'].lower()} dès 19h30, pendant 2 h à 2 h 30, à Saint-Hilaire-de-Riez. Deux séances d’essai gratuites.",
  f'''
 <section><div class="wrap split">
 <div class="rv"><span class="eyebrow">Quand &amp; où</span><h2>Rendez-vous le {R["jour"].lower()} soir</h2>
 <ul class="info-list">
 <li><span class="ico">🗓</span><span><strong>{R["jour"]}, {R["horaire"]}</strong><br>{R["periode"].capitalize()}</span></li>
+<li><span class="ico">⏱</span><span><strong>Durée</strong><br>{e(R["duree"])}</span></li>
 <li><span class="ico">📍</span><span><strong>{R["lieu"]}</strong><br>{e(R["adresse"])}</span></li>
 <li><span class="ico">🎼</span><span><strong>Cheffe de chœur</strong><br>{S["chefDeChoeur"]}</span></li>
 <li><span class="ico">🎟</span><span><strong>{R["essaisGratuits"]} séances d’essai gratuites</strong><br>Le solfège n’est pas indispensable.</span></li></ul>
@@ -266,7 +267,7 @@ PAGES["repetitions.html"] = page("repetitions.html", "Répétitions — À Chœu
 <div class="btns"><a class="btn btn-sea" href="https://www.google.com/maps/search/?api=1&amp;query=70+avenue+des+Azalées+85270+Saint-Hilaire-de-Riez" target="_blank" rel="noopener">Google Maps</a><a class="btn btn-line" href="https://www.openstreetmap.org/search?query=70%20avenue%20des%20Azal%C3%A9es%2085270%20Saint-Hilaire-de-Riez" target="_blank" rel="noopener">OpenStreetMap</a></div>
 <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 90 Q25 70 50 90 T100 90 T150 90 T200 90 V120 H0Z" fill="#1f5f7a" opacity=".35"/><path d="M0 100 Q25 80 50 100 T100 100 T150 100 T200 100 V120 H0Z" fill="#1f5f7a" opacity=".5"/></svg></div>
 </div></section>
-''', hero=phero("Répétitions", "Un mercredi soir pour chanter", f"{R['jour']} de 19h30 à 21h30, de septembre à juin. Deux séances d’essai offertes.", "assets/img/cheffe.jpg"))
+''', hero=phero("Répétitions", "Un mercredi soir pour chanter", f"{R['jour']} dès 19h30, de septembre à juin. Deux séances d’essai offertes.", "assets/img/cheffe.jpg"))
 
 # ---------------- Galerie ----------------
 PAGES["galerie.html"] = page("galerie.html", "Galerie photos — À Chœur Ouvert", "Photos et affiches des concerts de la chorale À Chœur Ouvert, classées par saison.",
@@ -284,7 +285,7 @@ PAGES["rejoindre.html"] = page("rejoindre.html", "Nous rejoindre et contact — 
 <section><div class="wrap split" style="align-items:start">
 <div class="rv"><span class="eyebrow">Rejoindre le chœur</span><h2>Trois pas pour chanter avec nous</h2>
 <ol class="steps">
-<li><div><h3>Venez un mercredi</h3><p>{R["horaire"]}, à la mairie annexe de Saint-Hilaire-de-Riez.</p></div></li>
+<li><div><h3>Venez un mercredi</h3><p>{R["horaire"].capitalize()}, à la mairie annexe de Saint-Hilaire-de-Riez.</p></div></li>
 <li><div><h3>Essayez deux fois, gratuitement</h3><p>Deux séances d’essai sans engagement pour vous faire votre idée.</p></div></li>
 <li><div><h3>Inscrivez-vous</h3><p><span class="placeholder">Modalités d’inscription et montant de la cotisation : à confirmer par la chorale.</span></p></div></li></ol>
 <div class="card" style="margin-top:24px"><h3>Quel niveau faut-il ?</h3><p style="margin:0">Aucune connaissance du solfège n’est requise. <span class="placeholder">Niveau vocal attendu, âge minimum et pièces à fournir : à préciser par la chorale.</span></p></div></div>

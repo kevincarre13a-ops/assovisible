@@ -57,7 +57,8 @@
   const upcomingAndPast = d => {
     const now = new Date();
     const all = d.concerts.map(c => ({ ...c, _d: parse(c.date) })).sort((a, b) => a._d - b._d);
-    return { up: all.filter(c => c._d >= now), past: all.filter(c => c._d < now).reverse() };
+    const end = c => c.heure === false ? new Date(c._d.getTime() + 864e5) : c._d; // sans heure : le concert reste « à venir » toute la journée
+    return { up: all.filter(c => end(c) >= now), past: all.filter(c => end(c) < now).reverse() };
   };
 
   /* Prochain concert + compte à rebours */
@@ -68,9 +69,10 @@
     const nxt = planned && planned >= new Date() ? { ...p, _d: planned } : up[0];
     if (nxt) {
       $('[data-next-title]', nextBox).textContent = nxt.titre;
-      $('[data-next-meta]', nextBox).innerHTML = `<span>🗓 ${esc(longDate(nxt._d))}${nxt.heure === false ? '' : ' à ' + String(nxt._d.getHours()).padStart(2, '0') + 'h' + String(nxt._d.getMinutes()).padStart(2, '0')}</span><span>📍 ${esc(nxt.lieu)}${nxt.ville ? ', ' + esc(nxt.ville) : ''}</span>`;
+      $('[data-next-meta]', nextBox).innerHTML = `<span>🗓 ${esc(longDate(nxt._d))}${nxt.heure === false ? ' (heure à confirmer)' : ' à ' + String(nxt._d.getHours()).padStart(2, '0') + 'h' + String(nxt._d.getMinutes()).padStart(2, '0')}</span><span>📍 ${esc(nxt.lieu)}${nxt.ville ? ', ' + esc(nxt.ville) : ''}</span>`;
       $('[data-next-text]', nextBox).textContent = nxt.avec || nxt.details || '';
-      const cd = $('[data-countdown]', nextBox); cd.hidden = false; $('[data-pending]', nextBox).hidden = true;
+      const cd = $('[data-countdown]', nextBox); cd.hidden = false;
+      if (nxt.heure === false) $('.count-label', cd).textContent = 'Jour J dans'; $('[data-pending]', nextBox).hidden = true;
       const tick = () => {
         let s = Math.max(0, Math.floor((nxt._d - new Date()) / 1000));
         const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
