@@ -240,7 +240,7 @@ asso = '''
       <p>Et, en 2023, L’Albarelle a dignement fêté ses trente ans, avec la ferme intention de continuer à protéger l’Hôtel-Dieu.</p>
     </div>
     <div class="duo-photos">
-      <figure class="figure-legende reveal" data-d="1"><img src="assets/img/photo-g-herbier.jpg" width="1800" height="1287" alt="Herbier ancien ouvert : gentiane, mauve, liseron et laurier séchés, annotés à la plume" loading="lazy"><figcaption>Un herbier conservé à l’Hôtel-Dieu, témoin des recherches menées dans les archives.</figcaption></figure>
+      <figure class="figure-legende reveal" data-d="1"><img src="assets/img/photo-g-herbier.jpg" width="1800" height="1287" alt="Herbier ancien ouvert : gentiane, mauve, liseron et laurier séchés, annotés à la plume" loading="lazy"><figcaption>Un herbier ancien, aux plantes annotées à la plume.</figcaption></figure>
       <figure class="figure-legende reveal" data-d="2"><img src="assets/img/photo-h-gateau-30-ans.jpg" width="1400" height="1536" alt="Gâteau d’anniversaire « 30 ans » avec trois bougies étincelles" loading="lazy" style="max-height:520px"><figcaption>2023 : L’Albarelle fête ses trente ans.</figcaption></figure>
     </div>
   </div>
