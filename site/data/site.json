@@ -112,7 +112,6 @@
       "Exposition temporaire : accès libre et gratuit sans médiation, réservation d'un créneau obligatoire"
     ]
   },
-  "bureau_date": "Composition communiquée par la presse locale en octobre 2023 : à confirmer par l'association.",
   "bureau": [
     {
       "nom": "Janine Hugand",
@@ -124,7 +123,7 @@
     },
     {
       "nom": "Christine Dutreve",
-      "role": "Vice-secrétaire"
+      "role": "Secrétaire adjointe"
     },
     {
       "nom": "Mireille Broyer",
@@ -132,7 +131,7 @@
     },
     {
       "nom": "Aline Mallet",
-      "role": "Vice-trésorière"
+      "role": "Trésorière adjointe"
     }
   ],
   "partenaires": [
@@ -146,5 +145,125 @@
     "adhesion_montant": "[À COMPLÉTER : montant de la cotisation annuelle]",
     "don_lien": "",
     "benevolat_contact": "lalbarelle@wanadoo.fr"
-  }
+  },
+  "commissions": [
+    {
+      "nom": "Rédaction",
+      "icone": "plume",
+      "membres": [
+        "Yves Bernard",
+        "Isabelle Chartron",
+        "Christine Dutreve",
+        "Marc Gallavardin",
+        "Philippe Gourdin",
+        "Janine Hugand"
+      ]
+    },
+    {
+      "nom": "Apothicairerie",
+      "icone": "pot",
+      "membres": [
+        "Patricia Arnaud",
+        "Yves Bernard",
+        "Catherine Corgier",
+        "Catherine Forey",
+        "Viviane Menichon"
+      ]
+    },
+    {
+      "nom": "Communication",
+      "icone": "voix",
+      "membres": [
+        "Patricia Arnaud",
+        "Yves Bernard",
+        "Mireille Broyer",
+        "Simone Desnoyer",
+        "Christine Dutreve",
+        "Janine Hugand",
+        "Jacqueline Mandy",
+        "Christiane Montherat",
+        "Jean-Pierre Orrière"
+      ]
+    },
+    {
+      "nom": "Conférences",
+      "icone": "voix",
+      "membres": [
+        "Yves Bernard",
+        "Marc Gallavardin",
+        "Jean-Pierre Orrière",
+        "Chantal Orrière"
+      ]
+    },
+    {
+      "nom": "Expositions",
+      "icone": "cadre",
+      "membres": [
+        "Yves Bernard",
+        "Isabelle Chartron",
+        "Janine Hugand",
+        "Jean-Christophe Neidhardt"
+      ]
+    },
+    {
+      "nom": "Inventaires",
+      "icone": "liste",
+      "membres": [
+        "Yves Bernard",
+        "Isabelle Chartron",
+        "Christine Dutreve",
+        "Marc Gallavardin",
+        "Philippe Gourdin",
+        "Christiane Montherat"
+      ]
+    },
+    {
+      "nom": "Jardin",
+      "icone": "feuille",
+      "membres": [
+        "Simone Desnoyer",
+        "Christine Dutreve",
+        "Jean-Paul Leos",
+        "Christiane Montherat",
+        "Jean-Pierre Nesme",
+        "Jean-Pierre Orrière"
+      ]
+    },
+    {
+      "nom": "Visites de l’Hôtel-Dieu",
+      "icone": "porte",
+      "membres": [
+        "Patricia Arnaud",
+        "Yves Bernard",
+        "Isabelle Chartron",
+        "Christine Dutreve",
+        "Marc Gallavardin",
+        "Philippe Gourdin",
+        "Janine Hugand"
+      ]
+    },
+    {
+      "nom": "Vitrines de l’Hôpital",
+      "icone": "cadre",
+      "membres": [
+        "Jacqueline Mandy",
+        "Christiane Montherat",
+        "Jacqueline Walkiewicz"
+      ]
+    },
+    {
+      "nom": "Vie associative",
+      "icone": "liens",
+      "membres": [
+        "Yves Bernard",
+        "Mireille Broyer",
+        "Simone Desnoyer",
+        "Janine Hugand",
+        "Christiane Montherat",
+        "Jacqueline Mandy",
+        "Jacqueline Walkiewicz"
+      ]
+    }
+  ],
+  "_aide_commissions": "Bureau et commissions affichés sur la page L'association. Pour une commission : « nom », « icone » (plume, pot, voix, cadre, liste, feuille, porte, liens) et la liste des « membres »."
 }

@@ -37,8 +37,8 @@
   "photos": [
     {
       "theme": "batiment",
-      "src": "assets/img/photo-1-facade.jpg",
-      "alt": "Façade de l’Hôtel-Dieu et son clocher, rue de la République",
+      "src": "assets/img/photo-d-facade.jpg",
+      "alt": "Façade de l’Hôtel-Dieu éclairée à la tombée de la nuit",
       "legende": "La façade de l’Hôtel-Dieu"
     },
     {
@@ -52,6 +52,18 @@
       "src": "assets/img/photo-b-salle-soeurs.jpg",
       "alt": "Sœurs hospitalières devant les lits à ruelle",
       "legende": "Les sœurs au chevet des malades"
+    },
+    {
+      "theme": "apothicairerie",
+      "src": "assets/img/photo-e-banque-apothicairerie.jpg",
+      "alt": "La banque de l’apothicairerie : balance, poids, flacons et bocaux",
+      "legende": "La banque de l’apothicairerie"
+    },
+    {
+      "theme": "apothicairerie",
+      "src": "assets/img/photo-f-albarelle-flor-cicor.jpg",
+      "alt": "Albarelle en faïence blanche à inscription bleue",
+      "legende": "Une albarelle de l’apothicairerie"
     },
     {
       "theme": "apothicairerie",
@@ -202,6 +214,18 @@
       "src": "assets/img/affiche-conference-albarelle.jpg",
       "alt": "Affiche de la conférence de l'Albarelle sur les Sœurs hospitalières",
       "legende": "Conférence de l'Albarelle"
+    },
+    {
+      "theme": "activites",
+      "src": "assets/img/photo-g-herbier.jpg",
+      "alt": "Herbier ancien ouvert, plantes séchées annotées à la plume",
+      "legende": "Un herbier conservé à l’Hôtel-Dieu"
+    },
+    {
+      "theme": "activites",
+      "src": "assets/img/photo-h-gateau-30-ans.jpg",
+      "alt": "Gâteau d’anniversaire « 30 ans » avec bougies étincelles",
+      "legende": "Les 30 ans de l’Albarelle (2023)"
     }
   ]
 }

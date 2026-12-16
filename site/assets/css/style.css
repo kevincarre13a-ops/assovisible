@@ -90,14 +90,14 @@ ul{padding-left:1.2em}
 .ouvert .burger span{background:transparent}
 .ouvert .burger span::before{transform:translateY(8px) rotate(45deg)}
 .ouvert .burger span::after{transform:translateY(-8px) rotate(-45deg)}
-@media (max-width:1179px){
+@media (max-width:1079px){
   .menu{position:fixed;inset:var(--entete) 0 0 0;display:flex;flex-direction:column;padding:1.2rem 1.4rem 3rem;background:var(--creme);overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
   .ouvert .menu{transform:none;visibility:visible}
   .menu a{color:var(--faience-fonce);font-family:var(--titre);font-size:1.7rem;font-weight:700;padding:.5em .2em;border-bottom:1px solid var(--pierre-claire)}
   .menu a::after{display:none}
   .menu a[aria-current="page"]{color:var(--vin);padding-left:.7rem;border-left:4px solid var(--vin)}
 }
-@media (min-width:1180px){.menu{display:flex;gap:.2rem}.burger{display:none}}
+@media (min-width:1080px){.menu{display:flex;gap:0}.menu a{font-size:.93rem;padding:.55em .5em}.burger{display:none}}
 @media (max-width:420px){.marque-nom small{display:none}.marque img{width:44px}}
 
 /* héros */
@@ -326,3 +326,44 @@ a.carte{text-decoration:none;color:inherit}
 .sommaire a:hover{background:var(--faience);color:#fff}
 .publi .couv{aspect-ratio:3/4;background:var(--creme-2);display:grid;place-items:center}
 section[id],article[id],div[id]{scroll-margin-top:calc(var(--entete) + 12px)}
+
+/* ---- retours du 16/12 : bandeau toujours visible, photos plus claires, commissions ---- */
+.site-header{top:0;left:0;right:0;background:rgba(251,246,234,.97);box-shadow:0 2px 18px -8px rgba(42,36,29,.45)}
+.site-header .marque{color:var(--faience-fonce)}
+.site-header .menu a{color:var(--faience-fonce)}
+.site-header .menu a[aria-current="page"]{color:var(--vin)}
+.site-header .menu a::after{background:var(--vin)}
+.site-header .burger{background:var(--faience-fonce);color:#fff}
+.marque img{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.hero::after{background:linear-gradient(180deg,rgba(10,26,52,.2) 0%,rgba(10,26,52,.05) 35%,rgba(20,14,8,.55) 100%)}
+.hero h1,.hero .accroche,.hero .sous-accroche{text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+.page-hero::after{background:linear-gradient(180deg,rgba(10,26,52,.15),rgba(10,26,52,.05) 40%,rgba(20,14,8,.65))}
+.commissions{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:2.4rem}
+.commission{background:#fff;border-radius:var(--rayon);padding:1.4rem 1.5rem 1.5rem;box-shadow:0 8px 28px -16px rgba(42,36,29,.45);border-top:4px solid var(--pierre);transition:transform .3s,box-shadow .3s}
+.commission:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+.commission:nth-child(3n){border-top-color:var(--faience)}
+.commission:nth-child(3n+1){border-top-color:var(--vin)}
+.commission .tete{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem}
+.commission h3{margin:0;font-size:1.45rem;flex:1}
+.ico-com{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--faience-pale);color:var(--faience);flex-shrink:0}
+.ico-com svg{width:22px;height:22px}
+.commission .nb{font-size:.85rem;font-weight:700;color:var(--pierre-fonce);background:var(--creme-2);border-radius:999px;padding:.15em .65em}
+.commission .membres{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.commission .membres li{background:var(--creme);border:1px solid var(--pierre-claire);border-radius:999px;padding:.2em .75em;font-size:.95rem}
+.commission.bureau{background:var(--faience-fonce);color:#e8eefb;border-top-color:var(--pierre)}
+.commission.bureau h3{color:#fff}
+.commission.bureau .ico-com{background:rgba(255,255,255,.12);color:var(--pierre-claire)}
+.commission .roles{list-style:none;padding:0;margin:0}
+.commission .roles li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.commission .roles li:last-child{border-bottom:0}
+.commission .roles span{color:var(--pierre-claire);font-size:.95rem}
+.commission .roles strong{color:#fff;font-weight:600;text-align:right}
+@media (min-width:900px){.commission.bureau{grid-row:span 2}}
+.figure-legende{margin:0}
+.figure-legende figcaption{font-size:.95rem;color:var(--gris);margin-top:.6rem;font-style:italic}
+.duo-photos{display:grid;gap:1.4rem}
+.duo-photos img{width:100%;border-radius:var(--rayon);box-shadow:var(--ombre);object-fit:cover}
+.nom-visuels{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:center}
+.nom-visuels img{border-radius:var(--rayon)}
+.nom-visuels .logo-grand{background:#fff;padding:14px}
+.page-hero .eyebrow,.page-hero h1,.page-hero p{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6)}

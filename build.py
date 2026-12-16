@@ -40,7 +40,7 @@ def header(current):
 <header class="site-header">
   <div class="nav-wrap">
     <a class="marque" href="index.html" aria-label="L’Albarelle, retour à l’accueil">
-      <img src="assets/img/logo-albarelle.png" width="52" height="45" alt="">
+      <img src="assets/img/logo-albarelle.png" width="52" height="45" alt="Logo de l’Albarelle">
       <span class="marque-nom">L’Albarelle<small>Hôtel-Dieu de Belleville</small></span>
     </a>
     <nav aria-label="Navigation principale">
@@ -146,7 +146,7 @@ FRISE = '<div class="frise douce" role="presentation"></div>'
 home_hero = '''<section class="hero" aria-label="Présentation">
   <div class="hero-fond" aria-hidden="true">
     <img class="actif" src="assets/img/photo-a-salle-grille.jpg" alt="" fetchpriority="high">
-    <img src="assets/img/photo-b-salle-soeurs.jpg" alt="" loading="lazy">
+    <img src="assets/img/photo-d-facade.jpg" alt="" loading="lazy">
     <img src="assets/img/photo-c-albarelles.jpg" alt="" loading="lazy">
   </div>
   <div class="wrap hero-contenu">
@@ -175,7 +175,7 @@ home = '''
       <p class="lead">Depuis plus de trente ans, un groupe de passionnés du patrimoine s’implique activement dans la protection, l’embellissement et l’animation de ce site incomparable.</p>
       <div class="btns"><a class="btn btn-contour" href="association.html">Découvrir l’association</a></div>
     </div>
-    <div class="cadre reveal" data-d="1"><img src="assets/img/photo-1-facade.jpg" width="1600" height="1323" alt="Façade de l’Hôtel-Dieu de Belleville-en-Beaujolais et son clocher" loading="lazy"></div>
+    <div class="cadre reveal" data-d="1"><img src="assets/img/photo-b-salle-soeurs.jpg" width="1800" height="1445" alt="Deux sœurs hospitalières dans une salle de malades aux lits à ruelle" loading="lazy"></div>
   </div>
 </section>
 ''' + FRISE + '''
@@ -188,7 +188,7 @@ home = '''
       <a class="carte reveal" data-d="1" href="activites.html"><div class="vignette"><img src="assets/img/expo-visiteurs.jpg" alt="" loading="lazy"></div><div class="corps"><h3>Nos activités</h3><p>Événements, inventaires, visites : ce que nous faisons tout au long de l’année.</p><span class="plus">Voir nos activités</span></div></a>
       <a class="carte reveal" data-d="2" href="publications.html"><div class="vignette"><img src="assets/img/photo-c-albarelles.jpg" alt="" loading="lazy"></div><div class="corps"><h3>Publications</h3><p>Livres, extraits et miscellanées sur l’histoire de l’Hôtel-Dieu.</p><span class="plus">Lire nos publications</span></div></a>
       <a class="carte reveal" href="hotel-dieu.html"><div class="vignette"><img src="assets/img/salle-malades-poele.jpg" alt="" loading="lazy"></div><div class="corps"><h3>L’Hôtel-Dieu</h3><p>Un site historique : salles, chapelles, apothicairerie et nos créations.</p><span class="plus">Parcourir le site</span></div></a>
-      <a class="carte reveal" data-d="1" href="galerie.html"><div class="vignette"><img src="assets/img/photo-b-salle-soeurs.jpg" alt="" loading="lazy"></div><div class="corps"><h3>Galerie</h3><p>Le bâtiment, les salles, l’apothicairerie, le jardin et nos activités en images.</p><span class="plus">Voir les photos</span></div></a>
+      <a class="carte reveal" data-d="1" href="galerie.html"><div class="vignette"><img src="assets/img/photo-e-banque-apothicairerie.jpg" alt="" loading="lazy"></div><div class="corps"><h3>Galerie</h3><p>Le bâtiment, les salles, l’apothicairerie, le jardin et nos activités en images.</p><span class="plus">Voir les photos</span></div></a>
       <a class="carte reveal" data-d="2" href="contact.html"><div class="vignette"><img src="assets/img/jardin-bugle.jpg" alt="" loading="lazy"></div><div class="corps"><h3>Contacts &amp; adhésions</h3><p>Nous écrire, adhérer, devenir bénévole ou nous soutenir.</p><span class="plus">Nous rejoindre</span></div></a>
     </div>
   </div>
@@ -200,9 +200,9 @@ home = '''
     <div class="compteurs" style="margin-top:2.6rem">
       <div class="compteur reveal"><strong data-depuis="1733">293</strong><span>années d’histoire depuis l’ouverture en 1733</span></div>
       <div class="compteur reveal" data-d="1"><strong data-depuis="1993">33</strong><span>ans d’engagement de l’Albarelle depuis 1993</span></div>
-      <div class="compteur reveal" data-d="2"><strong data-cible="20">20</strong><span>bénévoles actifs<small>presse locale, 2023</small></span></div>
+      <div class="compteur reveal" data-d="2"><strong data-cible="70">70</strong><span>adhérents environ</span></div>
+      <div class="compteur reveal" data-d="3"><strong data-cible="20">20</strong><span>bénévoles actifs</span></div>
       <div class="compteur reveal" data-d="3"><strong data-cible="10">10</strong><span>massifs de plantes médicinales dans le jardin de l’Albarelle</span></div>
-      <div class="compteur reveal" data-d="3"><strong data-cible="3">3</strong><span>salles de malades et leurs lits à ruelle</span></div>
     </div>
   </div>
   <div class="frise douce" role="presentation" style="margin-top:3rem"></div>
@@ -220,51 +220,29 @@ asso = '''
       <span class="eyebrow">Présentation</span>
       <h2>Sauver, étudier, faire connaître</h2>
       <p class="lead">L’Albarelle est une association loi 1901 fondée en 1993, peu après la fermeture de l’hospice, pour protéger le patrimoine architectural, mobilier et documentaire de l’Hôtel-Dieu de Belleville-en-Beaujolais.</p>
-      <p>Elle conserve et étudie les archives encore présentes sur le site, mène des recherches sur le passé pharmaceutique, médical, chirurgical et religieux de l’établissement, et participe à l’animation du lieu : expositions, conférences, entretien du jardin de plantes médicinales.</p>
     </div>
-    <div class="cadre reveal" data-d="1"><img src="assets/img/salle-du-conseil.jpg" width="900" height="1350" alt="La salle du conseil de l’Hôtel-Dieu, avec ses boiseries et son lustre" loading="lazy" style="max-height:560px"></div>
+    <div class="cadre reveal" data-d="1"><img src="assets/img/photo-e-banque-apothicairerie.jpg" width="1800" height="1200" alt="La banque de l’apothicairerie : balance en laiton, poids, flacons et bocaux" loading="lazy"></div>
   </div>
 </section>
 ''' + FRISE + '''
 <section class="section alt" aria-labelledby="t-hist">
-  <div class="wrap narrow">
-    <span class="eyebrow">Notre histoire</span>
-    <h2 id="t-hist">Trente ans d’engagement</h2>
+  <div class="wrap deux-col" style="align-items:start">
     <div class="reveal">
-      <p>L’hospice de Belleville ferme ses portes en 1991. Quelques années plus tard, en 1993, des habitants créent l’Albarelle pour que ce témoin de la vie hospitalière ne disparaisse pas.</p>
-      <p>En collaboration étroite avec la communauté de communes Saône-Beaujolais (CCSB), l’association a participé à la conception du musée de l’Hôtel-Dieu et à la mise au point du discours des visites, élaboré à partir des archives retrouvées. Elle est aussi à l’initiative de nombreuses expositions et de l’entretien du jardin de simples.</p>
-      <p>Le 13 octobre 2023, elle a fêté ses trente ans, en présence du maire de Belleville et de délégués de la Fondation du patrimoine. Ses bénévoles préparaient alors un article sur l’histoire de l’Hôtel-Dieu pour la revue en ligne de la Société française d’histoire de la médecine.</p>
-      <p class="note">Sources : presse locale (Le Patriote Beaujolais, octobre 2023) et site du musée. Texte à compléter par l’association avec ses propres souvenirs et dates clés.</p>
+      <span class="eyebrow">Notre histoire</span>
+      <h2 id="t-hist">Trente ans d’engagement</h2>
+      <p class="lead">Fondée en 1993, L’Albarelle a pour objectif de protéger le patrimoine architectural, mobilier et documentaire de l’Hôtel-Dieu de Belleville-en-Beaujolais.</p>
+      <p>Lorsqu’en 1991, l’Hospice de vieillards qu’était devenu l’Hôtel-Dieu ferma ses portes, le site fut menacé par des projets néfastes. Mais un groupe de passionnés s’empressa de le faire classer aux Monuments Historiques : il était sauvé.</p>
+      <p>Peu après, ce groupe se constitua en association : L’Albarelle était née. Précisons que le nom de l’association est celui du plus vieux pot de pharmacie connu, dont des spécimens datant du début du XVIIe siècle sont exposés dans l’apothicairerie.</p>
+      <p>Dans un premier temps, L’Albarelle aménagea le musée, utilisa les recherches historiques déjà effectuées pour formuler un discours de visites, et, aidée par un « emploi-jeune », guida les visites.</p>
+      <p>En même temps que se poursuivaient les recherches historiques dans les archives, commença la réalisation d’expositions, manifestations diverses destinées à animer le lieu, à le protéger et à le mettre en valeur.</p>
+      <p>Aujourd’hui, L’Albarelle a laissé la majorité des visites dissipant trop de temps à la mairie propriétaire et gérante du lieu, mais tout le discours a été conçu par l’association.</p>
+      <p>L’association compte environ 70 adhérents, dont une vingtaine d’actifs.</p>
+      <p>Et, en 2023, L’Albarelle a dignement fêté ses trente ans, avec la ferme intention de continuer à protéger l’Hôtel-Dieu.</p>
     </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="t-miss">
-  <div class="wrap">
-    <div class="center narrow reveal"><span class="eyebrow">Notre mission</span><h2 id="t-miss">Quatre manières d’agir</h2></div>
-    <div class="grille g2" style="margin-top:2.4rem">
-      <div class="bloc reveal"><span class="puce-pot">''' + ICO_POT + '''</span><h3>Protéger</h3><p>Veiller sur le bâtiment, le mobilier et les collections de l’Hôtel-Dieu, classé Monument historique.</p></div>
-      <div class="bloc bleu-bord reveal" data-d="1"><span class="puce-pot">''' + ICO_POT + '''</span><h3>Étudier</h3><p>Conserver les archives et mener des recherches sur le passé pharmaceutique, médical, chirurgical et religieux du lieu.</p></div>
-      <div class="bloc vin-bord reveal"><span class="puce-pot">''' + ICO_POT + '''</span><h3>Animer</h3><p>Organiser des expositions et des conférences gratuites, entretenir le jardin de plantes médicinales créé par l’association.</p></div>
-      <div class="bloc reveal" data-d="1"><span class="puce-pot">''' + ICO_POT + '''</span><h3>Transmettre</h3><p>Contribuer au contenu des visites et faire connaître l’histoire hospitalière à tous les publics.</p></div>
+    <div class="duo-photos">
+      <figure class="figure-legende reveal" data-d="1"><img src="assets/img/photo-g-herbier.jpg" width="1800" height="1287" alt="Herbier ancien ouvert : gentiane, mauve, liseron et laurier séchés, annotés à la plume" loading="lazy"><figcaption>Un herbier conservé à l’Hôtel-Dieu, témoin des recherches menées dans les archives.</figcaption></figure>
+      <figure class="figure-legende reveal" data-d="2"><img src="assets/img/photo-h-gateau-30-ans.jpg" width="1400" height="1536" alt="Gâteau d’anniversaire « 30 ans » avec trois bougies étincelles" loading="lazy" style="max-height:520px"><figcaption>2023 : L’Albarelle fête ses trente ans.</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="section alt" aria-labelledby="t-val">
-  <div class="wrap deux-col">
-    <div class="reveal">
-      <span class="eyebrow">Nos valeurs</span>
-      <h2 id="t-val">Ce qui nous guide</h2>
-      <ul class="liste-coches">
-        <li><strong>La mémoire :</strong> rendre hommage à celles et ceux qui ont soigné et été soignés ici.</li>
-        <li><strong>Le partage :</strong> des événements ouverts et souvent gratuits, pour tous les âges.</li>
-        <li><strong>L’engagement bénévole :</strong> une équipe d’une vingtaine de bénévoles actifs.</li>
-        <li><strong>La rigueur :</strong> un travail fondé sur les archives.</li>
-      </ul>
-      <p class="note">Formulation proposée à partir des missions de l’association : à valider ou reformuler par ses membres.</p>
-    </div>
-    <div class="cadre reveal" data-d="1"><img src="assets/img/salle-malades-lit.jpg" width="1600" height="747" alt="Un lit à rideaux et un mortier dans une salle de malades" loading="lazy"></div>
   </div>
 </section>
 
@@ -276,17 +254,18 @@ asso = '''
       <p class="lead">L’albarelle est un pot de pharmacie cylindrique, resserré en son milieu pour être saisi d’une main, qui servait à conserver onguents et drogues.</p>
       <p>Probablement originaire de Perse, il apparaît en France au XIVe siècle. Son nom rappelle l’apothicairerie de l’Hôtel-Dieu, qui conserve une riche collection de pots en faïence, en verre et en porcelaine. Le logo de l’association l’associe à l’image du bâtiment.</p>
     </div>
-    <div class="reveal center" data-d="1"><img src="assets/img/logo-albarelle.png" width="150" height="130" alt="Logo de l’Albarelle : un pot d’apothicaire devant l’Hôtel-Dieu" style="margin-inline:auto;background:var(--creme);border-radius:18px;padding:14px;width:min(240px,60%);height:auto"></div>
+    <div class="nom-visuels reveal" data-d="1">
+      <img src="assets/img/photo-f-albarelle-flor-cicor.jpg" width="900" height="1675" alt="Albarelle en faïence blanche à inscription bleue « …ul. flor. cicor » de l’apothicairerie" loading="lazy">
+      <img class="logo-grand" src="assets/img/logo-albarelle-grand.png" width="800" height="697" alt="Logo de l’Albarelle : une albarelle devant une salle de malades aux lits à rideaux" loading="lazy">
+    </div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="t-bur">
   <div class="wrap">
-    <div class="center narrow reveal"><span class="eyebrow">Bureau &amp; équipe</span><h2 id="t-bur">Celles et ceux qui font l’Albarelle</h2>
-      <p class="lead">Une vingtaine de bénévoles actifs, dont un bureau de cinq membres.</p></div>
-    <div class="grille g3" style="margin-top:2.2rem" data-bureau></div>
-    <p class="note center narrow" style="margin-top:1.6rem" data-bureau-note></p>
-    <div class="attente center narrow" style="margin-top:1.6rem"><strong>À compléter :</strong> photo de l’équipe, noms des autres bénévoles, présentation du contact de l’association (prénom).</div>
+    <div class="center narrow reveal"><span class="eyebrow">Celles et ceux qui font l’Albarelle</span><h2 id="t-bur">Une vingtaine de bénévoles actifs</h2>
+      <p class="lead">Environ 70 adhérents, dont une vingtaine de bénévoles actifs répartis en commissions.</p></div>
+    <div class="commissions" data-bureau></div>
   </div>
 </section>
 
@@ -295,7 +274,7 @@ asso = '''
     <span class="eyebrow">Ils nous accompagnent</span>
     <h2 id="t-part">Nos partenaires</h2>
     <ul class="liste-coches" style="display:inline-block;text-align:left">
-      <li>Commune de Belleville-en-Beaujolais, qui gère le musée</li>
+      <li>Commune de Belleville-en-Beaujolais, propriétaire et gestionnaire du lieu</li>
       <li>Communauté de communes Saône-Beaujolais (CCSB)</li>
       <li>Fondation du patrimoine (délégations Val de Saône et Rhône-Alpes)</li>
       <li>Ligue pour la protection des oiseaux (ateliers au jardin de simples)</li>
@@ -305,7 +284,7 @@ asso = '''
 </section>
 '''
 page("association.html", "L’association",
-     "L’Albarelle, association fondée en 1993 pour protéger et faire connaître l’Hôtel-Dieu de Belleville-en-Beaujolais : histoire, missions, signification du nom, bureau.",
+     "L’Albarelle, association fondée en 1993 pour protéger le patrimoine de l’Hôtel-Dieu de Belleville-en-Beaujolais : présentation, histoire, signification du nom, bureau et commissions.",
      asso, hero=page_hero("L’association", "L’Albarelle", "Des bénévoles passionnés au service d’un patrimoine hospitalier unique.", "assets/img/salle-malades-lit.jpg"))
 
 
@@ -398,7 +377,7 @@ hd = '''
       <p class="lead">Construit au début du XVIIIe siècle pour accueillir les pauvres de Belleville et des paroisses environnantes, l’Hôtel-Dieu a fermé en 1991. Successivement lieu d’accueil, centre de soins puis hospice, il témoigne de la vie hospitalière du XVIIIe siècle à nos jours.</p>
       <p>Les premiers locaux sont inaugurés en 1733. L’établissement s’agrandit au XIXe siècle : seconde salle de malades et chapelle des malades en 1826, troisième salle en 1850, chapelle des Sœurs en 1851. Il est classé Monument historique.</p>
     </div>
-    <div class="cadre reveal" data-d="1"><img src="assets/img/photo-1-facade.jpg" width="1600" height="1323" alt="Façade de l’Hôtel-Dieu sur la rue de la République" loading="lazy"></div>
+    <div class="cadre reveal" data-d="1"><img src="assets/img/photo-d-facade.jpg" width="1412" height="1114" alt="Façade de l’Hôtel-Dieu éclairée à la tombée de la nuit, rue de la République" loading="lazy"></div>
   </div>
   <div class="wrap">
     <ol class="chrono" data-chrono></ol>

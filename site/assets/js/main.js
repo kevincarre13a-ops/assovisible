@@ -69,7 +69,7 @@
     doc.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && entete.classList.contains("ouvert")) { basculerMenu(false); burger.focus(); }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth >= 1180) basculerMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1080) basculerMenu(false); });
   }
 
   /* ---------- apparition douce ---------- */
@@ -393,12 +393,25 @@
         if (sc) sc.innerHTML = t.scolaires.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
       }
       if (elB) {
-        elB.innerHTML = s.bureau.map(function (m, k) {
-          return '<div class="bloc reveal" data-d="' + (k % 3) + '"><h3>' + esc(m.nom) + "</h3><p><span class=\"etiquette\">" + esc(m.role) + "</span></p></div>";
+        var ICO = {
+          plume: '<path d="M20 4C12 4 6 10 5 19l3-3c1-5 5-9 12-12z"/><path d="M5 19h7"/>',
+          pot: '<rect x="8" y="2" width="8" height="2.4" rx="1"/><path d="M8.5 4.4h7c-.8 4-1 6-1 8s.2 4 1.2 7.6H8.3c1-3.6 1.2-5.6 1.2-7.6s-.2-4-1-8z"/>',
+          voix: '<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>',
+          cadre: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+          liste: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+          feuille: '<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+          porte: '<path d="M5 21V4h11v17"/><path d="M3 21h18M13 12h.01"/>',
+          liens: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/>'
+        };
+        var svg = function (k) { return '<span class="ico-com" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICO[k] || ICO.liens) + "</svg></span>"; };
+        var html = '<article class="commission bureau reveal"><div class="tete">' + svg("liens") + '<h3>Le bureau</h3></div><ul class="roles">' +
+          s.bureau.map(function (m) { return "<li><span>" + esc(m.role) + "</span><strong>" + esc(m.nom) + "</strong></li>"; }).join("") + "</ul></article>";
+        html += (s.commissions || []).map(function (c, k) {
+          return '<article class="commission reveal" data-d="' + (k % 3) + '"><div class="tete">' + svg(c.icone) + "<h3>" + esc(c.nom) + '</h3><span class="nb">' + c.membres.length + "</span></div>" +
+            '<ul class="membres">' + c.membres.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></article>";
         }).join("");
+        elB.innerHTML = html;
         observer(elB);
-        var bn = doc.querySelector("[data-bureau-note]");
-        if (bn) bn.textContent = s.bureau_date;
       }
       if (elP) {
         elP.innerHTML = "<li><strong>Visites guidées</strong> (hors vacances) : " + esc(s.horaires.visite_guidee_hors_vacances) + "</li>" +
