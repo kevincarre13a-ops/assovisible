@@ -21,3 +21,19 @@ Run: `node e2e/nitnoy.e2e.js [path/to/index.html] [screenshot dir]` (needs `play
 | F05-H2 | reset | happy | Me, Reset, confirm | everything zero, name kept | manual | to check by Kevin |
 | F06-H1 | dark theme | happy | OS dark | tokens swap, all text readable | screenshot | pass |
 | F06-H2 | desktop | happy | 1440px | column centred, nothing stretched | screenshot | pass |
+
+## Version 2 run (2026-12-16)
+
+`node e2e/nitnoy.e2e.cjs`: 76 checks, 76 pass, 0 console errors. `python3 tools/check_content.py`: 0 errors, 0 warnings.
+
+| # | flow | covered |
+| --- | --- | --- |
+| 1 | first lesson with one mistake, requeue, result, Today updates | yes |
+| 2 | speaking: wrong speech, silence, blocked recogniser, record and compare, self mode, skip | yes |
+| 3 | phone without microphone or recogniser | yes |
+| 4 | device without a Thai voice, browser without speech | yes |
+| 5 | review boxes, quick fire, number game (4 question kinds, 10/10), flashcards, hands-free listening, conversation | yes |
+| 6 | learn tab (all open), phrase search in English, French, romanisation; saved; topic filter; woman mode; backup, erase, restore, reload | yes |
+| 7 | v1 save migration, old backup codes, number generator, speech matching | yes |
+| 8 | 320x568, dark mode, 1440 px: no horizontal scroll, main button on screen | yes |
+| 9 | plain browser with nothing mocked | yes |

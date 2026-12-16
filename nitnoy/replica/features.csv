@@ -34,3 +34,19 @@ Friends and streak society,social,could,yes,skip,social layer
 Open-ended AI tutor chat,speaking,should,yes,skip,backend service; replaced by scripted roleplay
 Accounts and cross-device sync,platform,should,yes,skip,no backend by design
 40 languages,content,must,yes,skip,Thai only by design
+All topics open from day one,path,must,no,yes,v2: deliberate difference, Kevin asked for easy
+One "today's lesson" card with a single Start button,home,must,yes,yes,v2
+Spaced review of learned words,memory,must,yes,yes,v2: boxes 1 to 32 days
+Word-by-word breakdown of phrases,lesson,should,partly,yes,v2
+Slow audio button,lesson,should,yes,yes,v2
+Speaking fallback: record and compare,speaking,must,no,yes,v2
+Speaking fallback: listen and repeat,speaking,must,no,yes,v2
+Voice picker and voice test,settings,should,no,yes,v2
+Timed game,play,nice,yes,yes,v2: quick fire
+Number listening game with keypad,play,should,no,yes,v2
+Flashcards,play,nice,no,yes,v2
+Hands-free audio mode,play,nice,yes,yes,v2
+Badges,motivation,nice,yes,yes,v2: 12 badges
+Saved phrases,phrasebook,nice,yes,yes,v2
+French gloss for the learner's first language,content,should,no,yes,v2
+Studio-quality recorded audio,audio,nice,yes,no,v2: needs a paid text-to-speech run, not done

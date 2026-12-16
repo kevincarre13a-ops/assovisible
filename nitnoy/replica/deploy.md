@@ -4,7 +4,7 @@
 
 | check | result |
 | --- | --- |
-| e2e click-through (`node e2e/nitnoy.e2e.js`) | pass, 0 console errors |
+| e2e click-through (`node e2e/nitnoy.e2e.cjs`) | pass, 0 console errors |
 | parity (`parity.py replica/features.csv`) | 100 on counted rows, 14/14 must-haves |
 | rebrand sweep (`sweep.py nitnoy --config replica/brand.json`) | clean |
 | store listing | not applicable, no store release |
