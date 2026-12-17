@@ -109,3 +109,10 @@ Origine de l'association : 1968 (annuaires) ou 2006 (immatriculation) — **à c
 - Formulaires (contact, inscription, adhésion) : Netlify Forms, détectés au déploiement. Activer *Forms → Enable form detection* sur Netlify si besoin.
 - L'espace administrateur est une **maquette** (données fictives, aucune authentification).
 - Images venant du blog officiel de l'UEV (stand aux Imaginales, affiches) : à valider par l'association ; chaque image est créditée.
+
+## Version 2 (décembre 2026) : ce qui a changé
+
+- **Logo** : `img/logo-uev.svg` est redessiné d'après la banderole de l'UEV. Remplacez ce fichier par le logo d'origine dès que vous l'avez (même nom, même emplacement).
+- **Album photo de l'accueil** : `data/album.json`. Une photo = un bloc avec `image`, `alt` (description), `legende`, `format` (`grand`, `moyen`, `large` ou vide), `largeur` et `hauteur` en pixels. Déposez l'image dans `img/`.
+- **Prochain rendez-vous** : le compte à rebours de l'accueil prend le premier événement daté à venir dans `data/evenements.json` (champs `date` au format `2026-12-18` et `heure` au format `20h00`).
+- **Paysage de l'accueil** : dessin généré par `uev-src/tools/gen_paysage.py` (agence uniquement).

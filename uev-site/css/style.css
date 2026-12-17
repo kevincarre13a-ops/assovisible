@@ -412,3 +412,120 @@ dialog::backdrop { background: rgba(14,26,51,.72); backdrop-filter: blur(4px); }
 @media (min-width: 1000px) { .access-card:last-child { grid-column: span 2; } }
 
 .site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(247, 241, 227, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+
+/* ==========================================================
+   Version 2 — identité du logo UEV, accueil « ligne bleue des Vosges »
+   ========================================================== */
+:root { --bleu: #47509e; --bleu-fonce: #343c82; --nuit: #161c4a; --encre: #171c40; --encre-2: #2f3560; --main: "Square Peg", "Segoe Script", cursive; }
+.brand-logo { width: 54px; height: 48px; flex: none; }
+.brand-name { font: 700 1.02rem/1.12 var(--texte); letter-spacing: .01em; }
+.brand-name b { color: var(--bleu); font-weight: 700; }
+.site-footer .brand-logo { background: #fff; border-radius: 8px; padding: 3px 0 3px 3px; }
+.site-footer .brand-name b { color: #aab4ee; }
+.site-footer { background: var(--nuit); }
+.section.nuit { background: var(--nuit); }
+
+/* ----- Héros ----- */
+.hero.aube { background: var(--nuit); padding: calc(var(--entete) + clamp(28px, 7vh, 80px)) 0 clamp(250px, 44vh, 420px); align-items: start; min-height: max(100svh, 720px); }
+.hero.aube::before { display: none; }
+.paysage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.paysage .pl { transform: translate3d(calc(var(--mx, 0) * var(--p) * -46px), calc(var(--sy, 0) * var(--p) * 150px + var(--my, 0) * var(--p) * -14px), 0); will-change: transform; }
+.paysage .lev { animation: lever 1.6s cubic-bezier(.16,.8,.24,1) both; animation-delay: calc(var(--i) * .13s); }
+@keyframes lever { from { transform: translateY(calc(40px + var(--i) * 26px)); opacity: 0; } }
+.paysage .aube { animation: aube 3.2s ease-out both; transform-origin: 930px 540px; }
+@keyframes aube { from { opacity: 0; transform: scale(.6); } }
+.paysage .etoiles { animation: palir 5s ease-out 1.2s both; }
+@keyframes palir { from { opacity: 1; } to { opacity: .55; } }
+.paysage .brume { animation: brume 38s ease-in-out infinite alternate; }
+.paysage .brume.b3 { animation-duration: 52s; animation-direction: alternate-reverse; }
+.paysage .brume.b4 { animation-duration: 64s; }
+@keyframes brume { from { transform: translateX(-180px); } to { transform: translateX(240px); } }
+.paysage .lac { animation: lac 2.4s ease-out 1.3s both; }
+@keyframes lac { from { opacity: 0; } }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 60px); align-items: start; }
+.hero.aube h1 { max-width: none; font-size: clamp(2.7rem, 7.4vw, 5.6rem); line-height: .98; letter-spacing: -.025em; font-weight: 700; margin-bottom: .38em; text-shadow: 0 2px 30px rgba(15,20,60,.5); }
+.hero.aube h1 span { display: block; animation: entree 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero.aube h1 .l1 { animation-delay: .35s; }
+.hero.aube h1 .l2 { animation-delay: .55s; font-style: italic; font-weight: 500; }
+.hero.aube .lead { max-width: 46ch; color: #e8ebfa; margin: 0 0 26px; animation: entree 1s cubic-bezier(.2,.7,.2,1) .75s both; text-shadow: 0 1px 16px rgba(15,20,60,.7); }
+.hero.aube .hero-actions { animation: entree 1s cubic-bezier(.2,.7,.2,1) .9s both; }
+.manuscrit { margin: clamp(8px, 5vh, 54px) 0 0; justify-self: end; transform: rotate(-5deg); color: #fff3dc; max-width: 100%; }
+.manuscrit blockquote { margin: 0; }
+.manuscrit p { margin: 0; font: 400 clamp(2.9rem, 5.4vw, 4.9rem)/.82 var(--main); text-shadow: 0 2px 18px rgba(15,20,60,.55); }
+.manuscrit p span { display: block; white-space: nowrap; padding: .08em .12em .12em 0; clip-path: inset(-20% 100% -20% 0); animation: ecrire 1.5s cubic-bezier(.5,.1,.4,1) 1.5s forwards; }
+.manuscrit p span + span { animation-delay: 2.9s; animation-duration: 1s; padding-left: .5em; }
+@keyframes ecrire { to { clip-path: inset(-20% -5% -20% 0); } }
+.manuscrit svg { display: block; width: min(300px, 80%); margin: 2px 0 0 12%; overflow: visible; }
+.manuscrit path { fill: none; stroke: #ffc58b; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 310; stroke-dashoffset: 310; animation: trait .9s ease-out 3.9s forwards; }
+@keyframes trait { to { stroke-dashoffset: 0; } }
+.manuscrit figcaption { font-size: .82rem; color: #dfe4f8; margin: 10px 0 0 12%; opacity: 0; animation: lac 1s ease 4.5s forwards; text-shadow: 0 1px 10px rgba(15,20,60,.8); }
+.hero.aube .hero-scroll { letter-spacing: .04em; text-transform: none; font-size: .92rem; font-weight: 600; text-shadow: 0 1px 8px #10153b; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .manuscrit { justify-self: start; margin-top: 6px; transform: rotate(-3deg); }
+  .manuscrit p span + span { padding-left: .3em; }
+  .hero.aube { padding-bottom: clamp(240px, 40vh, 340px); }
+}
+
+/* ----- Prochain rendez-vous, posé sur la crête ----- */
+.section.rdv { padding-top: 0; margin-top: -86px; z-index: 3; padding-bottom: clamp(40px, 6vw, 70px); }
+.rdv .next { background: var(--blanc); color: var(--encre); border: 1px solid var(--trait); box-shadow: 0 30px 70px -30px rgba(16,21,59,.65); grid-template-columns: 1.15fr 1fr; }
+.rdv .next h2 { color: var(--encre); font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+.rdv .next-meta { color: var(--encre-2); }
+.rdv .next p { color: var(--encre-2) !important; }
+.next-label { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; color: var(--bleu-fonce); margin: 0 0 12px; }
+.next-label i { width: 10px; height: 10px; border-radius: 50%; background: var(--ambre); box-shadow: 0 0 0 0 rgba(200,116,43,.6); animation: battre 2s infinite; }
+@keyframes battre { to { box-shadow: 0 0 0 12px rgba(200,116,43,0); } }
+.rdv .countdown div { background: var(--nuit); border: 0; }
+.rdv .countdown b { color: #fff3dc; }
+.rdv .countdown small { color: #c9d0f2; text-transform: none; letter-spacing: 0; font-size: .8rem; }
+.rdv .next-visual::after { background: linear-gradient(90deg, var(--blanc), transparent 30%); }
+.rdv .btn.fantome { --fg: var(--encre); }
+.suite { list-style: none; margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid var(--trait); display: grid; gap: 8px; font-size: .98rem; }
+.suite b { color: var(--bleu-fonce); }
+@media (max-width: 860px) { .rdv .next { grid-template-columns: 1fr; } .rdv .next-visual::after { background: linear-gradient(0deg, var(--blanc), transparent 40%); } }
+
+/* ----- Credo ----- */
+.credo-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.credo h2 { font-size: clamp(1.6rem, 3.3vw, 2.5rem); font-weight: 500; font-style: italic; line-height: 1.22; text-wrap: pretty; }
+.credo-source { color: var(--bleu-fonce); font-weight: 600; margin-top: -4px; }
+.rythme { list-style: none; margin: 0; padding: 0; display: grid; }
+.rythme li { display: grid; gap: 2px; padding: 18px 0; border-top: 1px solid var(--trait); }
+.rythme li:last-child { border-bottom: 1px solid var(--trait); }
+.rythme b { font: 400 2.1rem/1 var(--main); color: var(--bleu); }
+.rythme span { color: var(--encre-2); }
+@media (max-width: 860px) { .credo-grid { grid-template-columns: 1fr; } }
+
+/* ----- Album : tirages posés sur la table ----- */
+.album { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(14px, 2.4vw, 30px); align-items: start; margin-bottom: 26px; }
+.tirage { margin: 0; background: #fff; padding: 10px 10px 6px; box-shadow: 0 2px 3px rgba(16,21,59,.18), 0 22px 40px -22px rgba(16,21,59,.55); transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; position: relative; grid-column: span 4; }
+.tirage:hover { transform: rotate(0) scale(1.03); z-index: 2; box-shadow: 0 2px 3px rgba(16,21,59,.18), 0 34px 60px -24px rgba(16,21,59,.7); }
+.tirage img { width: 100%; aspect-ratio: var(--ar, 4 / 3); object-fit: cover; display: block; background: var(--brume); }
+.tirage figcaption { font: 400 1.65rem/1 var(--main); color: var(--encre); padding: 10px 4px 6px; }
+.tirage.grand { grid-column: span 7; --ar: 16 / 10; }
+.tirage.moyen { grid-column: span 5; }
+.tirage.large { grid-column: span 6; --ar: 16 / 9; }
+.tirage::before { content: ""; position: absolute; left: 50%; top: -13px; width: 92px; height: 26px; transform: translateX(-50%) rotate(var(--s, -2deg)); background: rgba(255,236,196,.78); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+@media (max-width: 760px) { .album { grid-template-columns: 1fr 1fr; } .tirage, .tirage.grand, .tirage.moyen, .tirage.large { grid-column: span 1; --ar: 4 / 3; } .tirage.grand { grid-column: span 2; } .tirage figcaption { font-size: 1.35rem; } }
+@media (max-width: 420px) { .album { grid-template-columns: 1fr; } .tirage.grand { grid-column: span 1; } }
+
+/* ----- Détails repris sur tout le site ----- */
+.eyebrow { text-transform: none; letter-spacing: .02em; font-size: .95rem; }
+.page-hero { background: linear-gradient(180deg, var(--nuit) 0%, #2c3682 62%, #7d86c4 100%); }
+.access-card::before { display: none; }
+.stat b { color: #fff3dc; }
+.join { background: linear-gradient(120deg, var(--bleu-fonce), var(--nuit)); }
+.join .btn.fantome:hover { color: var(--nuit); }
+@media (prefers-reduced-motion: reduce) {
+  .paysage .lev, .paysage .aube, .paysage .brume, .paysage .lac, .paysage .etoiles, .hero.aube h1 span, .hero.aube .lead, .hero.aube .hero-actions, .next-label i { animation: none; }
+  .manuscrit p span { animation: none; clip-path: none; }
+  .manuscrit path { animation: none; stroke-dashoffset: 0; }
+  .manuscrit figcaption { animation: none; opacity: 1; }
+  .paysage .pl { transform: none; }
+  .tirage { transition: none; }
+}
+@keyframes paraitre { to { opacity: 1; } }
+.manuscrit figcaption { animation-name: paraitre; }
+main { overflow-x: clip; }
+.rdv .next-visual .credit { background: rgba(16,21,59,.6); padding: 3px 8px; border-radius: 6px; text-shadow: none; }
+.tirage img { height: auto; }

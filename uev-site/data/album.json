@@ -1,0 +1,58 @@
+[
+  {
+    "image": "img/ballon-stand.webp",
+    "alt": "Le stand de l'UEV sous un barnum, avec la banderole « Union des Écrivains Vosgiens »",
+    "legende": "Le stand, au Ballon d'Alsace",
+    "format": "grand",
+    "largeur": 1100,
+    "hauteur": 722
+  },
+  {
+    "image": "img/ballon-musique.webp",
+    "alt": "Un guitariste joue sous un barnum vert, dans une clairière",
+    "legende": "Des chansons entre les livres",
+    "format": "moyen",
+    "largeur": 1000,
+    "hauteur": 759
+  },
+  {
+    "image": "img/ballon-public.webp",
+    "alt": "Le public assis sur des bancs dans l'herbe à la Fête du Ballon",
+    "legende": "Le public dans la clairière",
+    "format": "",
+    "largeur": 1100,
+    "hauteur": 825
+  },
+  {
+    "image": "img/theatre-pique-nique.webp",
+    "alt": "Quatre comédiens en costume jouent une scène de pique-nique en lisière de forêt",
+    "legende": "Maurice Pottecher, joué par RECRE",
+    "format": "",
+    "largeur": 1100,
+    "hauteur": 733
+  },
+  {
+    "image": "img/village-auteurs.webp",
+    "alt": "Le stand de l'UEV sous une tente blanche, avec des visiteurs",
+    "legende": "Au Village des auteurs",
+    "format": "",
+    "largeur": 813,
+    "hauteur": 526
+  },
+  {
+    "image": "img/theatre-sotre.webp",
+    "alt": "Trois comédiens en chapeau haut-de-forme attablés pour un repas de Noël",
+    "legende": "Le festin du sotré de Noël",
+    "format": "large",
+    "largeur": 1100,
+    "hauteur": 604
+  },
+  {
+    "image": "img/scene-ouverte-tiers-lieu.webp",
+    "alt": "Une vingtaine de personnes assises dans des fauteuils au tiers-lieu Ailleurs",
+    "legende": "Soirée au tiers-lieu « Ailleurs »",
+    "format": "large",
+    "largeur": 1100,
+    "hauteur": 535
+  }
+]

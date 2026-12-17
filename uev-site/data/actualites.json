@@ -1,13 +1,95 @@
 {
-  "actualites": [
-    { "id": "ballon-2026", "date": "2026-08-15", "categorie": "Rencontre", "titre": "Fête du Ballon : rencontres littéraires au sommet", "texte": "Dimanche 16 août 2026, l'UEV et RECRE présentent une nouvelle fois le volet culturel de la fête artisanale du Ballon d'Alsace : écrivains de toute la région, ateliers d'écriture passants et musique.", "lien": "https://lesecritsvains.canalblog.com/2026/08/a-la-fete-du-ballon-le-16-aout-rencontres-au-sommet-de-la-litterature-regionale.html", "source": "Blog officiel de l'UEV" },
-    { "id": "village-2026", "date": "2026-06-05", "categorie": "Rencontre", "titre": "Les écrivains vosgiens au Village des auteurs régionaux", "texte": "Seize auteurs présents au Thillot, dont André Balaud, Nicolas Cassagnau, Micheline Faliguerho et René-Vincent Viry.", "lien": "https://lesecritsvains.canalblog.com/2026/06/les-ecrivains-vosgiens-au-village-des-auteurs-regionaux-dimanche.html", "source": "Blog officiel de l'UEV" },
-    { "id": "cinema-2026", "date": "2026-05-27", "categorie": "Atelier", "titre": "« Faisons cinéma avec le territoire » : atelier gratuit à Saulxures", "texte": "Samedi 30 mai à 9 h 30, médiathèque de Saulxures-sur-Moselotte : une séance d'écriture autour des films tournés dans les Vosges.", "lien": "https://lesecritsvains.canalblog.com/2026/05/faisons-cinema-avec-le-territoire.html", "source": "Blog officiel de l'UEV" },
-    { "id": "imaginales-2026", "date": "2026-05-27", "categorie": "Salon", "titre": "Treize auteurs de l'UEV aux Imaginales", "texte": "Les auteurs de l'Union des Écrivains Vosgiens tiennent leur stand au festival d'Épinal.", "lien": "https://lesecritsvains.canalblog.com/2026/05/les-auteurs-de-l-union-des-ecrivains-vosgiens-aux-imaginal.html", "source": "Blog officiel de l'UEV" },
-    { "id": "veillee-2025", "date": "2025-12-12", "categorie": "Hommage", "titre": "Veillée d'hiver à Vagney et hommage à Michel Villaume", "texte": "L'UEV participe à la veillée d'hiver du Plateau Ivre avec des poèmes issus de ses ateliers, et rend hommage à Michel Villaume, créateur du Village des auteurs régionaux.", "lien": "https://lesecritsvains.canalblog.com/2025/12/ce-soir.html", "source": "Blog officiel de l'UEV" },
-    { "id": "vosgiotheque-2025", "date": "2025-11-07", "categorie": "Inauguration", "titre": "La Vosgiothèque ouvre ses portes à Épinal", "texte": "Plus de quarante auteurs de l'UEV ont confié leurs ouvrages à cette bibliothèque vosgienne, inaugurée le 9 novembre 2025 au tiers-lieu « Ailleurs ».", "lien": "https://lesecritsvains.canalblog.com/2025/11/fete-du-tiers-lieu-ailleurs-l-eau-qui-mord-et-la-vosgiotheque.html", "source": "Blog officiel de l'UEV" }
-  ],
-  "presse": [
-    { "id": "rgm-vosgiotheque", "date": "2025-11-07", "media": "Radio RGM (107 MHz)", "titre": "La journée des écrivains vosgiens et la Vosgiothèque", "texte": "Émission consacrée à la Journée des auteurs du 9 novembre, annoncée sur le blog de l'UEV et rediffusée en décembre 2025. À écouter en direct sur radioguemezot.eu.", "lien": "https://lesecritsvains.canalblog.com/2025/12/sur-rgm-la-journee-des-ecrivains-vosgiens-et-la-vosgiotheque-rediffusion.html" }
-  ]
+ "actualites": [
+  {
+   "id": "pottecher-2026",
+   "date": "2026-12-16",
+   "categorie": "Spectacle",
+   "titre": "Dernière représentation du cycle Maurice Pottecher par RECRE",
+   "texte": "Vendredi 18 décembre à 20 h, médiathèque du Thillot : trois pièces de Maurice Pottecher, du « Sotré de Noël » au « Château de Hans », sur le thème du cinéma.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/12/derniere-representation-du-cycle-maurice-pottecher-par-recre.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "avent-2026",
+   "date": "2026-12-12",
+   "categorie": "Appel à textes",
+   "titre": "Avent… avant Noël ! Déjà lumière !",
+   "texte": "Lettres au Père Noël, poèmes, cris d'espoir : les textes manuscrits peuvent être affichés dans les vitrines d'Épinal. Remise des prix par l'UEV le dimanche 20 décembre à 15 h.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/12/avent.avant-noel-deja-lumiere.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "energie-mots-2026",
+   "date": "2026-11-05",
+   "categorie": "Rencontre",
+   "titre": "L'Union des Écrivains Vosgiens et l'énergie des mots",
+   "texte": "Assemblée générale le 6 novembre au Centre culturel d'Épinal, puis scène ouverte et ateliers d'écriture à la Fête du tiers-lieu « Ailleurs », du 7 au 8 novembre.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/11/l-union-des-ecrivains-vosgiens-et-l-energie-des-mots.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "ballon-2026",
+   "date": "2026-08-15",
+   "categorie": "Rencontre",
+   "titre": "Fête du Ballon : rencontres littéraires au sommet",
+   "texte": "Dimanche 16 août 2026, l'UEV et RECRE présentent une nouvelle fois le volet culturel de la fête artisanale du Ballon d'Alsace : écrivains de toute la région, ateliers d'écriture passants et musique.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/08/a-la-fete-du-ballon-le-16-aout-rencontres-au-sommet-de-la-litterature-regionale.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "village-2026",
+   "date": "2026-06-05",
+   "categorie": "Rencontre",
+   "titre": "Les écrivains vosgiens au Village des auteurs régionaux",
+   "texte": "Seize auteurs présents au Thillot, dont André Balaud, Nicolas Cassagnau, Micheline Faliguerho et René-Vincent Viry.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/06/les-ecrivains-vosgiens-au-village-des-auteurs-regionaux-dimanche.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "cinema-2026",
+   "date": "2026-05-27",
+   "categorie": "Atelier",
+   "titre": "« Faisons cinéma avec le territoire » : atelier gratuit à Saulxures",
+   "texte": "Samedi 30 mai à 9 h 30, médiathèque de Saulxures-sur-Moselotte : une séance d'écriture autour des films tournés dans les Vosges.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/05/faisons-cinema-avec-le-territoire.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "imaginales-2026",
+   "date": "2026-05-27",
+   "categorie": "Salon",
+   "titre": "Treize auteurs de l'UEV aux Imaginales",
+   "texte": "Les auteurs de l'Union des Écrivains Vosgiens tiennent leur stand au festival d'Épinal.",
+   "lien": "https://lesecritsvains.canalblog.com/2026/05/les-auteurs-de-l-union-des-ecrivains-vosgiens-aux-imaginal.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "veillee-2025",
+   "date": "2025-12-12",
+   "categorie": "Hommage",
+   "titre": "Veillée d'hiver à Vagney et hommage à Michel Villaume",
+   "texte": "L'UEV participe à la veillée d'hiver du Plateau Ivre avec des poèmes issus de ses ateliers, et rend hommage à Michel Villaume, créateur du Village des auteurs régionaux.",
+   "lien": "https://lesecritsvains.canalblog.com/2025/12/ce-soir.html",
+   "source": "Blog officiel de l'UEV"
+  },
+  {
+   "id": "vosgiotheque-2025",
+   "date": "2025-11-07",
+   "categorie": "Inauguration",
+   "titre": "La Vosgiothèque ouvre ses portes à Épinal",
+   "texte": "Plus de quarante auteurs de l'UEV ont confié leurs ouvrages à cette bibliothèque vosgienne, inaugurée le 9 novembre 2025 au tiers-lieu « Ailleurs ».",
+   "lien": "https://lesecritsvains.canalblog.com/2025/11/fete-du-tiers-lieu-ailleurs-l-eau-qui-mord-et-la-vosgiotheque.html",
+   "source": "Blog officiel de l'UEV"
+  }
+ ],
+ "presse": [
+  {
+   "id": "rgm-vosgiotheque",
+   "date": "2025-11-07",
+   "media": "Radio RGM (107 MHz)",
+   "titre": "La journée des écrivains vosgiens et la Vosgiothèque",
+   "texte": "Émission consacrée à la Journée des auteurs du 9 novembre, annoncée sur le blog de l'UEV et rediffusée en décembre 2025. À écouter en direct sur radioguemezot.eu.",
+   "lien": "https://lesecritsvains.canalblog.com/2025/12/sur-rgm-la-journee-des-ecrivains-vosgiens-et-la-vosgiotheque-rediffusion.html"
+  }
+ ]
 }
