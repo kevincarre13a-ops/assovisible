@@ -5,6 +5,25 @@
    ============================================================ */
 window.TPO = {
   saison: "2026-2027",
+  /* Histoire et lignée — sources : brochure TPO, toum.asso.fr, toumdespertuis.net, annuaire des associations */
+  citation: { texte: "Le Tai Chi Chuan doit être aspiration à la sérénité et à la compréhension de soi. C'est vraiment un exercice intérieur… Plus de pratique permettra d'acquérir une subtilité sans fin.", auteur: "Maître Tung Kai Ying" },
+  histoire: [
+    { an: "1983", titre: "Naissance de Toum à Paris", texte: "L'association Toum est fondée à Paris à l'initiative d'Anya Méot. Elle donnera naissance à plusieurs associations Toum, en France et à l'étranger." },
+    { an: "1985", titre: "Toum Porte Océane à Niort", texte: "Toum Porte Océane est créée à Niort (date à confirmer par l'association). Elle est aujourd'hui dirigée par Liliane Lapomme." },
+    { an: "1992", titre: "Déclaration en préfecture", texte: "L'association est déclarée pour « promouvoir dans la région l'étude, la pratique, l'enseignement, la recherche et le développement du Tai Chi Chuan »." },
+    { an: "Aujourd'hui", titre: "De la forêt à l'océan", texte: "Douze cours par semaine à Niort, en forêt de Chizé et à Châtelaillon-Plage, avec quatre enseignantes diplômées." }
+  ],
+  lignee: [
+    { nom: "Yang Cheng Fu", role: "Maître de l'école Yang" },
+    { nom: "Tung Ying Kié", role: "Son assistant principal pendant 17 ans, fondateur du style Tung" },
+    { nom: "Tung Hu Ling", role: "Fils de Tung Ying Kié" },
+    { nom: "Tung Kai Ying", role: "Petit-fils, formé par son grand-père et son père" },
+    { nom: "Anya Méot", role: "Élève de Maître Tung Kai Ying, fondatrice de Toum (Paris, 1983)" },
+    { nom: "Toum Porte Océane", role: "Niort, Châtelaillon-Plage, forêt de Chizé" }
+  ],
+  /* Position des lieux sur la carte stylisée (x, y sur 600 × 420) */
+  carte: { niort: [452, 112], vaubalier: [508, 236], chatelaillon: [150, 316] },
+
   contact: {
     nom: "Liliane Lapomme",
     tel: "06 89 86 64 84",
