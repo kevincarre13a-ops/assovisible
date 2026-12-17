@@ -253,6 +253,14 @@ await page.locator('.publish.ok').waitFor();
 ok('plus rien en attente', true);
 await shot('e2e-5c-en-ligne');
 
+console.log('Visites du site');
+await page.locator('.tile', { hasText: 'Visites du site' }).click();
+await page.getByRole('heading', { name: 'Visites du site' }).waitFor();
+ok('page « Visites du site » avec les compteurs', (await page.locator('.stat').count()) === 4);
+await shot('e2e-9-visites');
+await page.getByRole('button', { name: '← Retour au menu' }).click();
+await page.getByRole('heading', { name: /Que voulez-vous modifier/ }).waitFor();
+
 console.log('Aide, mot de passe, déconnexion');
 await page.locator('.tile', { hasText: 'Aide' }).click();
 ok('page d\'aide', await page.getByRole('heading', { name: 'Aide' }).isVisible());

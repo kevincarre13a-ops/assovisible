@@ -2,7 +2,8 @@
 import pages from './pages.generated.json' with { type: 'json' };
 import { isLang, isPage, isEditable } from './lib/config.mjs';
 import { pagesStore } from './lib/store.mjs';
-import { readSession } from './lib/auth.mjs';
+import { readSession, clientIp } from './lib/auth.mjs';
+import { isHuman, recordView } from './lib/stats.mjs';
 
 export function splice(html, main, footer) {
   let out = html;
@@ -11,7 +12,7 @@ export function splice(html, main, footer) {
   return out;
 }
 
-export default async (req) => {
+export default async (req, context) => {
   const url = new URL(req.url);
   let l = url.searchParams.get('l'), p = url.searchParams.get('p');
   if (!(isLang(l) && isPage(p))) {
@@ -39,6 +40,11 @@ export default async (req) => {
     html = splice(base, m && m.html, f && f.html);
   } catch (e) {
     console.error('Lecture des modifications impossible, page d\'origine affichée :', e && e.message);
+  }
+  // Mesure d'audience : vrais visiteurs seulement (ni robots, ni administrateur connecté, ni aperçus).
+  if (!preview && isHuman(req) && !readSession(req)) {
+    const job = recordView({ req, ip: clientIp(req, context), lang: l, page: p }).catch((e) => console.error('Comptage impossible :', e && e.message));
+    if (context && typeof context.waitUntil === 'function') context.waitUntil(job); else await job;
   }
   return new Response(html, {
     headers: {

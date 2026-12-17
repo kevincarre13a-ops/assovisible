@@ -4,6 +4,7 @@ import { json, env, isLang, isEditable, PAGES } from './lib/config.mjs';
 import { pagesStore, mediaStore } from './lib/store.mjs';
 import { getCredentials, verifyPassword, hashPassword, makeSession, readSession, sessionCookie, clearCookie, sameOriginWrite, rateState, registerFail, clearFails, clientIp } from './lib/auth.mjs';
 import { sanitizeFragment } from './lib/sanitize.mjs';
+import { summary } from './lib/stats.mjs';
 
 const MAX_HTML = 700 * 1024, MAX_IMG = 3 * 1024 * 1024, MAX_DOC = 4 * 1024 * 1024, KEEP_VERSIONS = 20;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,6 +37,10 @@ async function saveWithHistory(st, key, histPrefix, html, by) {
 const actions = {
   async me(ctx) {
     return json({ ok: true, user: ctx.session.u });
+  },
+
+  async stats() {
+    return json({ ok: true, ...(await summary()) });
   },
 
   async pages() {

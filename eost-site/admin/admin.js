@@ -149,6 +149,7 @@
         h('h2', {}, 'Pages en breton (Brezhoneg)'), h('div', { class: 'grid' }, tiles('br')),
         h('h2', {}, 'Autres'),
         h('div', { class: 'grid' },
+          h('button', { class: 'tile', type: 'button', onclick: showStats }, 'Visites du site', h('small', {}, 'Combien de personnes viennent sur le site')),
           h('button', { class: 'tile', type: 'button', onclick: showHelp }, 'Aide', h('small', {}, 'Comment faire ?')),
           h('a', { class: 'tile', href: '/', target: '_blank', rel: 'noopener' }, 'Voir le site en ligne', h('small', {}, 'S\'ouvre dans un nouvel onglet'))),
         h('p', { class: 'muted', style: 'margin-top:36px' }, 'Vous ne pouvez pas ajouter ou supprimer de page, ni changer la mise en page : le reste du site est modifiable.')));
@@ -186,6 +187,37 @@
         h('li', {}, h('b', {}, 'Mettre en ligne (une seule fois) : '), 'quand TOUTES vos pages sont terminées (français et breton), retournez au menu et cliquez sur « Mettre le site en ligne ». Ne le faites pas page par page : cela peut provoquer des erreurs sur le site.'),
         h('li', {}, h('b', {}, 'Vous vous êtes trompé ? '), '« Anciennes versions » permet de revenir en arrière. « Annuler la dernière action » défait le dernier déplacement, ajout ou suppression.')),
       h('p', { class: 'muted' }, 'Le pied de page (en bas de chaque page, avec les coordonnées) est commun à toutes les pages d\'une même langue : si vous le modifiez, le changement s\'applique à toutes les pages.'));
+  }
+  /* ---------- visites du site ---------- */
+  async function showStats() {
+    editorActive = false;
+    const r = await api('stats');
+    const wrap = h('div', { class: 'wrap' }, h('h1', {}, 'Visites du site'));
+    app.replaceChildren(topBar(h('button', { class: 'btn small', onclick: showHome }, '← Retour au menu')), wrap);
+    if (!r.ok) { wrap.append(h('div', { class: 'err' }, r.error || 'Impossible de lire les visites.')); return; }
+    const nf = (n) => Number(n || 0).toLocaleString('fr-FR');
+    const card = (title, v) => h('div', { class: 'stat' }, h('small', {}, title), h('b', {}, nf(v.visitors)), h('span', {}, (v.visitors > 1 ? 'visites' : 'visite') + ' · ' + nf(v.views) + ' page' + (v.views > 1 ? 's' : '') + ' vue' + (v.views > 1 ? 's' : '')));
+    wrap.append(
+      h('div', { class: 'stats-grid' }, card('Aujourd\'hui', r.today), card('7 derniers jours', r.d7), card('30 derniers jours', r.d30), card(r.start ? 'Depuis le ' + new Date(r.start + 'T12:00:00').toLocaleDateString('fr-FR') : 'Depuis le début', r.total)));
+    if (!r.start) { wrap.append(h('p', { class: 'card' }, 'Aucune visite comptée pour le moment. Le comptage a commencé : revenez dans quelques jours.')); }
+    if (r.days && r.days.length) {
+      const max = Math.max(1, ...r.days.map((d) => d.visitors));
+      const byDay = Object.fromEntries(r.days.map((d) => [d.day, d]));
+      const bars = [];
+      for (let i = 29; i >= 0; i--) {
+        const dt = new Date(Date.now() - i * 86400000);
+        const key = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
+        const d = byDay[key] || { visitors: 0, views: 0 };
+        const label = dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+        bars.push(h('div', { class: 'bar-col', title: label + ' : ' + d.visitors + ' visite(s), ' + d.views + ' page(s) vue(s)' }, h('div', { class: 'bar-fill', style: 'height:' + Math.round((d.visitors / max) * 100) + '%' }), h('span', {}, i % 5 === 0 ? label : '')));
+      }
+      wrap.append(h('h2', {}, 'Visites par jour (30 derniers jours)'), h('div', { class: 'bars' }, bars));
+    }
+    if (r.top && r.top.length) {
+      const name = (t) => { const p = PAGES.find((x) => x.key === t.page); return (p ? p[t.lang] : t.page) + (t.lang === 'br' ? ' (breton)' : ''); };
+      wrap.append(h('h2', {}, 'Pages les plus vues (30 derniers jours)'), h('ol', { class: 'toplist' }, r.top.map((t) => h('li', {}, h('span', {}, name(t)), h('b', {}, nf(t.views))))));
+    }
+    wrap.append(h('p', { class: 'muted', style: 'margin-top:28px' }, 'Une « visite » correspond à une personne un jour donné (si elle revient le lendemain, elle compte de nouveau). Les robots ne sont pas comptés, ni vos propres passages quand vous êtes connecté à l\'espace administrateur. Les chiffres sont approximatifs. Aucun cookie n\'est utilisé.'));
   }
   function showHelp() {
     editorActive = false;

@@ -266,6 +266,14 @@ ok('anciennes versions effacées : pied de page FR', (await post('purge-history'
 for (const u of ['/agenda', '/galerie', '/activites', '/', '/br/agenda']) { const t = await pubfetch(u); ok(`site public propre : ${u}`, !/\(test\)|\(mis à jour\)| bis|Sortie au moulin|nouvelle légende|Deiziataer EOST|data-count="31"|\/media\//.test(t)); }
 { const j = await (await page.evaluate(async () => (await fetch('/.netlify/functions/admin-api?a=pages', { method: 'POST', headers: { 'X-Requested-With': 'eost-admin', 'Content-Type': 'application/json' }, body: '{}' })).json())); ok('plus aucun brouillon ni page modifiée', j.pages.every((p) => !p.draft && !p.modified) && Object.keys(j.footers).length === 0); }
 
+console.log('Visites du site');
+await page.locator('.tile', { hasText: 'Visites du site' }).click();
+await page.getByRole('heading', { name: 'Visites du site' }).waitFor();
+ok('page « Visites du site » avec les compteurs', (await page.locator('.stat').count()) === 4);
+await shot('e2e-9-visites');
+await page.getByRole('button', { name: '← Retour au menu' }).click();
+await page.getByRole('heading', { name: /Que voulez-vous modifier/ }).waitFor();
+
 console.log('Aide, mot de passe, déconnexion');
 await page.locator('.tile', { hasText: 'Aide' }).click();
 ok('page d\'aide', await page.getByRole('heading', { name: 'Aide' }).isVisible());

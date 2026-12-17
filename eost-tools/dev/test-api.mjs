@@ -124,6 +124,29 @@ console.log('Plus de messages dans l\'espace administrateur');
 r = await api2('messages', undefined, cookie); ok('l\'action « messages » n\'existe plus', r.status === 404);
 r = await api2('message-delete', { key: 'm:x' }, cookie); ok('ni la suppression', r.status === 404);
 
+console.log('Visites du site');
+// fetch() impose « Sec-Fetch-Mode: cors » : on passe par http pour imiter un vrai navigateur.
+const { request: httpReq } = await import('node:http');
+const visit = (u, headers) => new Promise((res, rej) => { const q = httpReq(B2 + u, { headers }, (rs) => { rs.resume(); rs.on('end', () => res(rs.statusCode)); }); q.on('error', rej); q.end(); });
+const NAV = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36', 'Accept-Language': 'fr-FR,fr;q=0.9', 'Sec-Fetch-Mode': 'navigate' };
+r = await api2('stats', undefined, cookie); const st0 = await r.json(); ok('statistiques lisibles par l\'administrateur', st0.ok && typeof st0.total.views === 'number');
+r = await fetch(B2 + '/.netlify/functions/admin-api?a=stats', { method: 'POST', headers: H, body: '{}' }); ok('statistiques refusées sans connexion', r.status === 401);
+for (const u of ['/', '/agenda', '/br/']) await visit(u, NAV);
+await visit('/agenda', NAV);
+await visit('/', { ...NAV, 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' });
+await visit('/', { 'User-Agent': 'curl/8.0' });
+await visit('/', { ...NAV, 'Accept-Language': '' });
+await visit('/', { ...NAV, Cookie: cookie });
+await visit('/agenda?draft=1', { ...NAV, Cookie: cookie });
+await new Promise((res) => setTimeout(res, 200));
+r = await api2('stats', undefined, cookie); const st1 = await r.json();
+ok('4 pages vues comptées (robots, outils, administrateur et aperçus exclus)', st1.today.views - st0.today.views === 4, JSON.stringify(st1.today));
+ok('1 visite (même personne, même jour)', st1.today.visitors - st0.today.visitors === 1 || (st0.today.visitors === 1 && st1.today.visitors === 1));
+ok('pages les plus vues : agenda en tête', st1.top[0].page === 'agenda' && st1.top[0].views >= 2, JSON.stringify(st1.top));
+ok('le breton est compté à part', st1.top.some((t) => t.lang === 'br' && t.page === 'index'));
+ok('totaux 7 et 30 jours cohérents', st1.d7.views === st1.today.views && st1.d30.views >= st1.d7.views && st1.total.views >= st1.d30.views);
+ok('aucune adresse IP stockée', !JSON.stringify(st1).includes('127.0.0.1'));
+
 console.log('Entretien');
 r = await api2('purge-history', { lang: 'fr', page: 'agenda' }, cookie); const pj = await r.json(); ok('effacer les anciennes versions (entretien)', pj.ok === true);
 r = await api2('history', { lang: 'fr', page: 'agenda' }, cookie); ok('plus aucune ancienne version', ((await r.json()).items || []).length === 0);

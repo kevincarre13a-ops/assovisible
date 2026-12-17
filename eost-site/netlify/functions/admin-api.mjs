@@ -12683,6 +12683,42 @@ function sanitizeFragment(html) {
   return (0, import_sanitize_html.default)(String(html || ""), OPTS);
 }
 
+// fn/lib/stats.mjs
+var statsStore = () => openStore("eost-stats");
+var dayKey = (d = /* @__PURE__ */ new Date()) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+async function summary() {
+  const st = statsStore();
+  const { blobs } = await st.list({ prefix: "v:" });
+  const keys = blobs.map((b) => b.key).sort();
+  const today = dayKey();
+  const since = (n) => dayKey(new Date(Date.now() - (n - 1) * 864e5));
+  const days = [];
+  const pages30 = {};
+  let total = { views: 0, visitors: 0 };
+  const sum = { today: { views: 0, visitors: 0 }, d7: { views: 0, visitors: 0 }, d30: { views: 0, visitors: 0 } };
+  for (const k of keys) {
+    const day = k.slice(2);
+    const r = await st.get(k, { type: "json" });
+    if (!r) continue;
+    const v = { views: r.views || 0, visitors: (r.fp || []).length };
+    total.views += v.views;
+    total.visitors += v.visitors;
+    if (day === today) sum.today = v;
+    if (day >= since(7)) {
+      sum.d7.views += v.views;
+      sum.d7.visitors += v.visitors;
+    }
+    if (day >= since(30)) {
+      sum.d30.views += v.views;
+      sum.d30.visitors += v.visitors;
+      days.push({ day, ...v });
+      for (const [p, n] of Object.entries(r.pages || {})) pages30[p] = (pages30[p] || 0) + n;
+    }
+  }
+  const top = Object.entries(pages30).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([p, n]) => ({ lang: p.split(":")[0], page: p.split(":")[1], views: n }));
+  return { ...sum, total, start: keys.length ? keys[0].slice(2) : null, days, top };
+}
+
 // fn/admin-api.mjs
 var MAX_HTML = 700 * 1024;
 var MAX_IMG = 3 * 1024 * 1024;
@@ -12721,6 +12757,9 @@ async function saveWithHistory(st, key, histPrefix, html, by) {
 var actions = {
   async me(ctx) {
     return json({ ok: true, user: ctx.session.u });
+  },
+  async stats() {
+    return json({ ok: true, ...await summary() });
   },
   async pages() {
     const st = pagesStore();
