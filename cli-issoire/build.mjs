@@ -442,7 +442,6 @@ const pages = {};
   }).join('');
 
   const c = site.chiffres;
-  const counters = [[c.adherents, 'adhérents cette année', '--rouge'], [c.activites, 'activités', '--jaune'], [c.themes, 'thèmes', '--vert'], [c.niveauxRando, 'niveaux de randonnée', '--bleu']];
   const body = `
 <section class="acts-section" id="activites" aria-labelledby="titre-activites">
   <div class="container">
@@ -467,13 +466,6 @@ const pages = {};
       <h2>Cinq univers aux couleurs du club</h2>
     </div>
     <div class="themes">${themeCards}</div>
-  </div>
-</section>
-
-<section class="section section--nuit" aria-labelledby="chiffres">
-  <div class="container">
-    <h2 id="chiffres" class="${reveal(0)}" style="text-align:center;margin-bottom:36px">Le CLI en chiffres</h2>
-    <div class="counters">${counters.map(([n, l, v], i) => `<div class="counter ${reveal(i)}" style="--c:var(${v})"><span class="counter__num" data-count="${n}">${n}</span><span class="counter__label">${esc(l)}</span></div>`).join('')}</div>
   </div>
 </section>
 
@@ -502,7 +494,7 @@ ${tryBand()}`;
 function themePage(t) {
   const acts = activites.filter((a) => a.theme === t.slug);
   // heroUneParActivite : une tuile par activité (première photo de chaque fiche)
-  const photos = t.heroUneParActivite ? acts.map((a) => (a.photos || [])[0]).filter(Boolean) : acts.flatMap((a) => a.photos || []);
+  const photos = t.heroPhotos ? t.heroPhotos.map((src) => ({ src })) : t.heroUneParActivite ? acts.map((a) => (a.photos || [])[0]).filter(Boolean) : acts.flatMap((a) => a.photos || []);
   const hero = pageHero({ eyebrow: 'Notre thème', title: t.nom, lead: t.intro, theme: t, icone: t.icone, photos, max: t.heroUneParActivite ? 6 : 4 });
   let extra = '';
   if (t.slug === 'sorties') {
@@ -661,7 +653,7 @@ ${tryBand()}`;
 
 /* Galerie */
 {
-  const hero = pageHero({ eyebrow: 'Galerie', title: 'Le club en images', lead: 'Voyages, randonnées et moments partagés : les photos de nos adhérents, classées par activité.', theme: NEUTRAL, icone: 'camera', photos: [{ src: 'club/der24-25' }, { src: 'club/dole-10' }, { src: 'club/der24-07' }, { src: 'club/yvo-08' }] });
+  const hero = pageHero({ eyebrow: 'Galerie', title: 'Le club en images', lead: 'Voyages, randonnées et moments partagés : les photos de nos adhérents, classées par activité.', theme: NEUTRAL, icone: 'camera', photos: [{ src: 'club/der24-25' }, { src: 'club/dole-10' }, { src: 'galerie/dessin-peinture-02' }, { src: 'illustrations/jeux-de-societe' }] });
   const albums = news.flatMap((n) => (n.liens || []).filter((l) => /photos\.app\.goo\.gl/.test(l.url)).map((l) => ({ ...l, groupe: n.dateLabel })));
   const body = `
 <section class="section">
@@ -681,7 +673,7 @@ ${tryBand()}`;
   <div class="container">
     <h2>Albums photo des voyages</h2>
     <p class="lead">Les albums complets des voyages des randonneurs, jour après jour.</p>
-    ${['Voyage 2025', '17 au 23 juin 2024'].map((g) => `<h3 style="margin-top:24px">${esc(g === 'Voyage 2025' ? 'Voyage 2025' : 'Voyage 2024, Alpes du Sud (' + g + ')')}</h3><div class="albums">${albums.filter((a) => a.groupe === g).map((a) => `<a href="${esc(a.url)}"${NEWTAB}>${icon('camera')}${esc(a.texte)}<span class="sr-only"> (nouvel onglet)</span></a>`).join('')}</div>`).join('')}
+    ${['Voyage 2025', '17 au 23 juin 2024'].filter((g) => albums.some((a) => a.groupe === g)).map((g) => `<h3 style="margin-top:24px">${esc(g === 'Voyage 2025' ? 'Voyage 2025' : 'Voyage 2024, Alpes du Sud (' + g + ')')}</h3><div class="albums">${albums.filter((a) => a.groupe === g).map((a) => `<a href="${esc(a.url)}"${NEWTAB}>${icon('camera')}${esc(a.texte)}<span class="sr-only"> (nouvel onglet)</span></a>`).join('')}</div>`).join('')}
   </div>
 </section>
 <dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">

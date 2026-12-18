@@ -31,38 +31,5 @@
         "url": "https://photos.app.goo.gl/9tnhR8ykUE67Unk87"
       }
     ]
-  },
-  {
-    "id": "rando-voyage-2024",
-    "date": "2024-06-17",
-    "dateLabel": "17 au 23 juin 2024",
-    "titre": "Voyage 2024 dans les Alpes du Sud",
-    "texte": "Grenoble, le lac de Serre-Ponçon, Réallon, Gap, Embrun, Chorges : sept jours de sorties dans les Alpes du Sud.",
-    "liens": [
-      {
-        "texte": "1er jour : Grenoble",
-        "url": "https://photos.app.goo.gl/eeMjkzwwkYDdsVcd7"
-      },
-      {
-        "texte": "2e jour : lac de Serre-Ponçon",
-        "url": "https://photos.app.goo.gl/C9LgqvS5rAABhsSU8"
-      },
-      {
-        "texte": "3e jour : lac Saint-Apollinaire, Réallon",
-        "url": "https://photos.app.goo.gl/7DxjgU7WCeRnorJF6"
-      },
-      {
-        "texte": "4e jour : barrage et Gap",
-        "url": "https://photos.app.goo.gl/WfqPzj36wKgDBzXp7"
-      },
-      {
-        "texte": "5e jour : Embrun et Chorges",
-        "url": "https://photos.app.goo.gl/qiq4CxxSHcQ2c3m17"
-      },
-      {
-        "texte": "Dernier jour : marché de Chorges",
-        "url": "https://photos.app.goo.gl/dU1CHjMj7HSAJ6H39"
-      }
-    ]
   }
 ]

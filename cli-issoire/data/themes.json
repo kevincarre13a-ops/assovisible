@@ -10,7 +10,13 @@
     "accroche": "Bouger, danser, jouer : le plaisir d'être ensemble.",
     "intro": "Gymnastique, pilates, danse et jeux de société : des moments joyeux, à son rythme, où l'on rencontre du monde.",
     "image": "activites/danse-salle",
-    "fonce": "#A93218"
+    "fonce": "#A93218",
+    "heroPhotos": [
+      "illustrations/gymnastique",
+      "illustrations/gymnastique-2",
+      "illustrations/pilates",
+      "illustrations/jeux-de-societe"
+    ]
   },
   {
     "slug": "solidarite",
@@ -36,7 +42,13 @@
     "accroche": "Les volcans d'Auvergne et bien au-delà, à pied ou à vélo.",
     "intro": "Randonnée pédestre en quatre groupes de niveau, randonnée cycliste, voyages et séjours.",
     "image": "club/dole-20",
-    "fonce": "#2E7D32"
+    "fonce": "#2E7D32",
+    "heroPhotos": [
+      "club/dole-20",
+      "club/dole-12",
+      "club/dole-29",
+      "activites/velo-peloton-cli"
+    ]
   },
   {
     "slug": "ateliers",
