@@ -19,7 +19,7 @@ function years(iso){var d=new Date(iso),n=new Date(),y=n.getFullYear()-d.getFull
 var site;
 get('site.json').then(function(s){site=s;
  $$('[data-don]').forEach(function(a){a.setAttribute('href','faire-un-don.html')});
- var dl=$('[data-don-external]');if(dl){if(s.lienDon){dl.href=s.lienDon;dl.rel='noopener';dl.target='_blank';dl.textContent='Donner en ligne (nouvel onglet)'}else{dl.removeAttribute('href');dl.setAttribute('aria-disabled','true');dl.textContent='Lien de don en ligne à renseigner';var nt=$('[data-don-note]');if(nt)nt.textContent=s.lienDonNote}}
+ var dl=$('[data-don-external]');if(dl){if(s.lienDon){dl.href=s.lienDon;dl.rel='noopener';dl.target='_blank';dl.setAttribute('aria-label',dl.textContent+' (nouvel onglet)')}else{dl.removeAttribute('href');dl.setAttribute('aria-disabled','true');dl.textContent='Lien de don en ligne à renseigner';var nt=$('[data-don-note]');if(nt)nt.textContent=s.lienDonNote}}
  // cagnotte
  $$('[data-cagnotte]').forEach(function(c){var g=s.cagnotte,bar=$('.progress',c),txt=$('.cag-txt',c);
   if(g.montant!=null&&g.objectif){var pct=Math.min(100,Math.round(g.montant/g.objectif*100));bar.setAttribute('aria-valuenow',pct);setTimeout(function(){$('i',bar).style.width=pct+'%'},300);txt.textContent=g.montant.toLocaleString('fr-FR')+' € collectés sur '+g.objectif.toLocaleString('fr-FR')+' € ('+pct+' %)'}

@@ -326,9 +326,10 @@ write("actualites.html","Actualités","Les dernières nouvelles des Amis d'Handi
 don = pagehead("Un don, un équipement, un sourire","Votre soutien finance directement du matériel pour des enfants en situation de handicap.","Faire un don") + f'''
 <section id="don"><div class="wrap split">
 <div class="card reveal" style="background:var(--cream)">{icon("coeur","c3")}<h2>Donner en ligne</h2>
-<p>Le don se fait sur une plateforme sécurisée externe (HelloAsso ou équivalent). Aucun paiement n'est géré sur ce site.</p>
-<p><a class="btn coral" data-don-external href="#don">Donner en ligne</a></p>
-<p class="wait-txt" data-don-note></p>{CAG}</div>
+<p>Le don se fait sur HelloAsso, plateforme de paiement sécurisée dédiée aux associations. Aucun paiement n'est géré sur ce site.</p>
+<p><a class="btn coral" data-don-external href="https://www.helloasso.com/associations/les-amis-d-handimak" target="_blank" rel="noopener">Donner en ligne sur HelloAsso</a></p>
+<p class="wait-txt" data-don-note hidden></p>
+<figure style="margin:1.4rem 0 0;text-align:center"><img src="assets/qr-helloasso.png" alt="QR code vers la page HelloAsso des Amis d'HandiMak" width="200" height="200" loading="lazy" style="width:200px;height:auto;margin-inline:auto;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px"><figcaption class="meta" style="margin-top:8px">Scannez avec votre téléphone pour donner ou adhérer sur HelloAsso.</figcaption></figure></div>
 <div class="reveal"><p class="eyebrow">Mention fiscale</p><h2>Reçu fiscal et déduction</h2>
 <p class="wait-txt">Texte à valider par l'association une fois son statut confirmé (éligibilité au reçu fiscal). Aucun avantage fiscal n'est annoncé en l'état.</p>
 <p class="eyebrow" style="margin-top:2rem">Par chèque, espèces ou virement</p>
@@ -367,8 +368,9 @@ con = pagehead("Rejoignez l'aventure","Bénévole, adhérent, partenaire ou simp
 <ul class="list"><li>Ateliers du samedi après-midi</li><li>Confection et vente de sachets de blé</li><li>Organisation et logistique des événements</li></ul>
 <div id="adhesion"><p class="eyebrow" style="margin-top:2rem">Adhésion</p><h3>10 € par an, valable un an</h3>
 <p>L'adhésion est effective à partir de septembre. Elle permet d'être informé de chaque événement, d'échanger avec nous et de participer aux ateliers. Nous sommes présents chaque année au forum des associations de Rognac.</p>
+<p><a class="btn coral" href="https://www.helloasso.com/associations/les-amis-d-handimak" target="_blank" rel="noopener">Adhérer en ligne sur HelloAsso</a></p>
 <p><a class="btn alt" href="assets/bulletin-adhesion.pdf" download>Télécharger le bulletin d'adhésion (PDF)</a></p>
-<p class="meta">À imprimer, compléter et remettre à l'association avec le règlement de 10 €.</p></div></div>
+<p class="meta">En ligne sur HelloAsso, ou sur papier : à imprimer, compléter et remettre à l'association avec le règlement de 10 €.</p></div></div>
 <div class="card reveal" id="contact"><h2>Écrire à l'association</h2>
 <form name="contact" method="POST" action="merci.html" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="contact">

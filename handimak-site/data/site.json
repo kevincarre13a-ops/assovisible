@@ -8,7 +8,7 @@
   "email": "l.a.d.handimak@gmail.com",
   "contacts": [{"nom": "Laurie Marafico", "role": "Présidente", "tel": "06 51 86 13 35"}, {"nom": "Laurène Corral", "role": "Trésorière", "tel": "06 31 84 05 21"}],
   "facebook": "https://www.facebook.com/p/Les-Amis-dHandiMak-100090082867432/",
-  "lienDon": "",
+  "lienDon": "https://www.helloasso.com/associations/les-amis-d-handimak",
   "lienDonNote": "À renseigner : lien HelloAsso (ou équivalent) de la collecte en cours. Aucun paiement n'est géré sur ce site.",
   "cagnotte": { "titre": "Collecte en cours", "montant": null, "objectif": null, "note": "Montant collecté et objectif à renseigner par l'association." },
   "prochainEvenement": { "titre": "Pochon de blé de la Sainte-Barbe, 1 €, avec l'AEPH", "date": "2026-12-04T09:00:00", "lieu": "Commerces partenaires de Rognac", "note": "Date traditionnelle du 4 décembre. Édition 2026 à confirmer par l'association." }
