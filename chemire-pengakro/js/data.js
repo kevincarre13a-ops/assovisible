@@ -49,8 +49,8 @@ window.SITE_DATA = {
       ],
       resultats: "Les magasins sont opérationnels depuis le 1er octobre 2025 : les producteurs y déposent leurs récoltes. Une journée de bilan avec exposition a réuni les partenaires financiers à Chemiré le 25 octobre 2025, et l'inauguration à Pengakro a marqué l'année des 20 ans du comité.",
       reste: "Reste à financer : l'équipement du bureau des magasins et l'achat de balances.",
-      images: ["img/magasins-terrain.webp", "img/magasins-murs.webp", "img/magasins-pignon.webp", "img/magasins-beton.webp"],
-      alts: ["Terrain et bâtiments des magasins de stockage à Pengakro", "Murs en élévation des magasins", "Pignon des magasins en construction", "Béton de propreté sur le chantier"],
+      images: ["img/magasins-pignon.webp", "img/magasins-murs.webp", "img/magasins-beton.webp", "img/magasins-terrain.webp"],
+      alts: ["Les magasins de stockage en construction : le pignon", "Murs en élévation des magasins", "Béton de propreté sur le chantier", "Le terrain préparé pour les magasins, devant le marché couvert"],
       source: "Site du comité (pages « Magasins de stockage »), Ouest-France (oct. 2025 et nov. 2026)"
     },
     {
@@ -69,8 +69,8 @@ window.SITE_DATA = {
       ],
       resultats: "Chantier commencé en 2017 et achevé en novembre 2021. Inauguré fin octobre – début novembre 2022 en présence d'une délégation de Chemiré (chacun ayant payé son voyage). Le marché est devenu un lieu de vie sociale pour les habitants.",
       reste: "",
-      images: ["img/marche-couvert.webp", "img/marche-maquette.webp", "img/inauguration-marche.webp"],
-      alts: ["Le marché couvert de Pengakro", "Maquette 3D du projet de marché couvert", "Cérémonie d'inauguration du marché couvert"],
+      images: ["img/marche-termine.webp", "img/marche-couvert.webp", "img/marche-maquette.webp", "img/inauguration-marche.webp"],
+      alts: ["Le marché couvert de Pengakro terminé", "Le marché couvert en fin de chantier", "Maquette 3D du projet de marché couvert", "Cérémonie d'inauguration du marché couvert"],
       source: "Site du comité (pages « Marché couvert », « Inauguration du marché », « Notre voyage à Pengakro »)"
     },
     {
@@ -179,7 +179,7 @@ window.SITE_DATA = {
       titre: "Assemblée générale : retour sur l'année des 20 ans",
       lieu: "Chemiré-le-Gaudin",
       texte: "Le président Michel Foucault est revenu sur les 20 ans du comité et l'inauguration des magasins de stockage à Pengakro. Une délégation de quatre personnes a passé dix jours en Côte d'Ivoire et visité l'école, le collège, la maternité et la bibliothèque. Les membres sortants du conseil d'administration ont été réélus.",
-      image: "img/magasins-terrain.webp", imageAlt: "Les magasins de stockage de Pengakro",
+      image: "img/magasins-pignon.webp", imageAlt: "Les magasins de stockage de Pengakro en construction",
       source: "Ouest-France, 12 novembre 2026"
     },
     {
@@ -276,7 +276,7 @@ window.SITE_DATA = {
       date: "2025-10-31", cote: "ci",
       titre: "Les magasins de stockage sont opérationnels",
       texte: "Depuis le 1er octobre 2025, les producteurs déposent leurs récoltes de cacao et de café dans les nouveaux magasins. Pour le président de la MUDEP, les infrastructures ont un impact significatif sur la vie des habitants.",
-      image: "img/magasins-pignon.webp", imageAlt: "Bâtiment des magasins de stockage",
+      image: "img/magasins-pignon.webp", imageAlt: "Les magasins de stockage en construction",
       source: "Site du comité / Ouest-France", lien: "https://www.ouest-france.fr/pays-de-la-loire/chemire-le-gaudin-72210/chemire-pengakro-la-mise-en-service-des-magasins-de-stockage-fetee-aecb284b-8084-4051-828e-00b98696e0dc"
     },
     {
@@ -298,13 +298,14 @@ window.SITE_DATA = {
   /* ---------- Galerie ----------
      cat : "projets" | "evenements" | "pengakro" ; groupe = sous-titre */
   galerie: [
-    { src: "img/magasins-terrain.webp", alt: "Les magasins de stockage achevés", cat: "projets", groupe: "Magasins de stockage" },
-    { src: "img/magasins-fouilles.webp", alt: "Implantation et fouilles des magasins", cat: "projets", groupe: "Magasins de stockage" },
+        { src: "img/magasins-fouilles.webp", alt: "Implantation et fouilles des magasins", cat: "projets", groupe: "Magasins de stockage" },
     { src: "img/magasins-beton.webp", alt: "Béton de propreté", cat: "projets", groupe: "Magasins de stockage" },
     { src: "img/magasins-soubassement.webp", alt: "Murs de soubassement et chaînage", cat: "projets", groupe: "Magasins de stockage" },
     { src: "img/magasins-murs.webp", alt: "Murs en élévation et poteaux", cat: "projets", groupe: "Magasins de stockage" },
     { src: "img/magasins-pignon.webp", alt: "Le pignon des magasins", cat: "projets", groupe: "Magasins de stockage" },
-    { src: "img/marche-couvert.webp", alt: "Le marché couvert", cat: "projets", groupe: "Marché couvert" },
+    { src: "img/magasins-terrain.webp", alt: "Le terrain des magasins, devant le marché couvert", cat: "projets", groupe: "Magasins de stockage" },
+    { src: "img/marche-termine.webp", alt: "Le marché couvert terminé", cat: "projets", groupe: "Marché couvert" },
+    { src: "img/marche-couvert.webp", alt: "Le marché couvert en fin de chantier", cat: "projets", groupe: "Marché couvert" },
     { src: "img/marche-maquette.webp", alt: "Maquette du marché couvert", cat: "projets", groupe: "Marché couvert" },
     { src: "img/inauguration-marche.webp", alt: "Inauguration du marché couvert", cat: "projets", groupe: "Marché couvert" },
     { src: "img/maternite.webp", alt: "La maternité", cat: "projets", groupe: "Maternité" },

@@ -213,3 +213,68 @@
   /* Année du pied de page */
   $all("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 })();
+
+/* ==========================================================
+   VERSION 2 — effets visuels renforcés
+   ========================================================== */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  /* Progression de lecture, parallaxe du héro, frise, retour en haut */
+  var bar = document.querySelector(".scroll-progress span"), mapCard = document.querySelector(".hero .map-card"),
+      tl = document.querySelector(".timeline"), top = document.querySelector(".to-top"), ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max) : 0);
+    if (mapCard && !reduce && y < window.innerHeight) mapCard.style.setProperty("--par", (y * -0.08).toFixed(1) + "px");
+    if (tl) { var r = tl.getBoundingClientRect(); tl.style.setProperty("--tl", Math.max(0, Math.min(1, (window.innerHeight * 0.6 - r.top) / r.height)).toFixed(3)); }
+    if (top) top.hidden = y < 700;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  window.addEventListener("resize", frame); frame();
+  if (top) top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* Heures locales des deux villages */
+  var clocks = all("[data-clock]");
+  function tick() {
+    clocks.forEach(function (c) {
+      try { c.textContent = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: c.getAttribute("data-clock") }).format(new Date()).replace(":", " h "); } catch (e) {}
+    });
+  }
+  if (clocks.length) { tick(); setInterval(tick, 15000); }
+
+  /* Comparateur maquette / réalité */
+  all(".ba").forEach(function (ba) {
+    var input = ba.querySelector("input"), touched = false;
+    function set(v) { ba.style.setProperty("--pos", v + "%"); }
+    input.addEventListener("input", function () { touched = true; set(input.value); });
+    if (reduce || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en, obs) {
+      if (!en[0].isIntersecting) return; obs.disconnect();
+      var t0 = null;
+      (function demo(t) {
+        if (touched) return; if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / 2600), v = 50 + Math.sin(p * Math.PI * 2) * 32;
+        set(v.toFixed(1)); input.value = v;
+        if (p < 1) requestAnimationFrame(demo);
+      })(performance.now());
+    }, { threshold: 0.6 }).observe(ba);
+  });
+
+  /* Relief des cartes au survol (souris uniquement) */
+  if (fine && !reduce) {
+    all(".project-card, .news-card, .pillar, .support-card, .partner").forEach(function (c) {
+      c.classList.add("tilt");
+      c.addEventListener("mousemove", function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.classList.add("is-tilting");
+        c.style.transform = "perspective(900px) rotateX(" + (-y * 6).toFixed(2) + "deg) rotateY(" + (x * 7).toFixed(2) + "deg) translateY(-6px)";
+      });
+      c.addEventListener("mouseleave", function () { c.classList.remove("is-tilting"); c.style.transform = ""; });
+    });
+  }
+})();

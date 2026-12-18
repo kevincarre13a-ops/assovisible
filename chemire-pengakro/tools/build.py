@@ -11,9 +11,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAP = json.loads((ROOT / "tools" / "map.json").read_text())
 
 SITE = "Comité de Solidarité Chemiré-le-Gaudin – Pengakro"
-PHONE = "06 87 15 91 06"
-PHONE_HREF = "+33687159106"
-EMAIL = "foucault.michel.luc@wanadoo.fr"
 
 NAV = [
     ("index.html", "Accueil"),
@@ -56,6 +53,7 @@ def head(title, desc, page):
 <title>{full}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#13223f">
+<meta name="robots" content="noindex">
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
@@ -90,11 +88,12 @@ def header(page):
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 </header>
 <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
   <ul>{mob}<li><a href="mentions-legales.html"{cur("mentions-legales.html")}>Mentions légales</a></li></ul>
   <a class="btn btn--primary" href="soutenir.html">{ICON["heart"]} Nous soutenir</a>
-  <p class="mobile-contact">Une question ? <a href="tel:{PHONE_HREF}">{PHONE}</a></p>
+  <p class="mobile-contact">Une question ? <a href="contact.html">Écrivez-nous</a></p>
 </nav>
 <main id="contenu" tabindex="-1">
 """
@@ -123,9 +122,9 @@ def footer():
       </div>
       <div class="footer-contact">
         <h2>Nous joindre</h2>
-        <p><strong>Michel Foucault</strong>, président</p>
-        <p><a href="tel:{PHONE_HREF}">{PHONE}</a></p>
-        <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p><strong>Martine Delahaye</strong>, présidente</p>
+        <p><a href="contact.html">Écrire au comité</a></p>
+        <p>Adhésions : Ginette Puisset, trésorière<br><a href="tel:+33662242641">06 62 24 26 41</a></p>
         <p>Siège : Mairie<br>72210 Chemiré-le-Gaudin</p>
         <div class="social">
           <a href="https://chemire-pengakro.asso-web.com/" target="_blank" rel="noopener">Ancien site du comité <span class="sr-only">(nouvel onglet)</span></a>
@@ -141,6 +140,7 @@ def footer():
     </div>
   </div>
 </footer>
+<button class="to-top" type="button" aria-label="Revenir en haut de la page" hidden>{ICON["arrow"]}</button>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
@@ -204,6 +204,12 @@ def hero_map():
   <div class="map-label map-label--fr">Chemiré-le-Gaudin<small>Sarthe, France</small></div>
   <div class="map-label map-label--ci">Pengakro<small>Gontougo, Côte d'Ivoire</small></div>
   <div class="map-distance">≈ 4 500 km</div>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
+      <circle cx="100" cy="100" r="98" fill="#d9741f"/><circle cx="100" cy="100" r="58" fill="none" stroke="#13223f" stroke-width="1.5" stroke-dasharray="3 5"/>
+      <g class="seal-ring"><text><textPath href="#sealPath" startOffset="0">20 ANS DE SOLIDARITÉ ✦ 2006 – 2026 ✦ SARTHE – CÔTE D'IVOIRE ✦</textPath></text></g>
+      <text class="seal-num" x="100" y="112" text-anchor="middle">20</text><text class="seal-unit" x="100" y="136" text-anchor="middle">ANS</text></svg>
+  </div>
 </div>"""
 
 
@@ -217,7 +223,12 @@ def write(name, title, desc, body):
 # ACCUEIL
 # =====================================================================
 index = f"""<section class="hero">
-  <div class="hero-bg" style="background-image:url('img/marche-couvert.webp')" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-slide" style="background-image:url('img/marche-couvert.webp')"></div>
+    <div class="hero-slide" style="background-image:url('img/delegation-2022.webp')"></div>
+    <div class="hero-slide" style="background-image:url('img/magasins-terrain.webp')"></div>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div>
       <div class="hero-badges reveal">
@@ -225,7 +236,7 @@ index = f"""<section class="hero">
         <span class="badge"><span class="dot" style="background:#f0a24b"></span>Côte d'Ivoire</span>
         <span class="badge">Depuis 2006</span>
       </div>
-      <h1 class="reveal">Chemiré-le-Gaudin<span class="amp">&amp; main dans la main avec</span>Pengakro</h1>
+      <h1 class="hero-title"><span class="line"><span>Chemiré-le-Gaudin</span></span><span class="amp line"><span>&amp; main dans la main avec</span></span><span class="line"><span>Pengakro</span></span></h1>
       <p class="lead reveal reveal-delay-1">Depuis vingt ans, notre comité relie un village du bocage sarthois et un village ivoirien. Ensemble, avec les habitants de Pengakro, nous construisons des projets utiles&nbsp;: maternité, bibliothèque, marché couvert, magasins de stockage…</p>
       <div class="btn-row reveal reveal-delay-2">
         <a class="btn btn--primary" href="soutenir.html">{ICON["heart"]} Nous soutenir</a>
@@ -236,13 +247,44 @@ index = f"""<section class="hero">
   </div>
   <a class="scroll-hint" href="#le-comite"><span></span>Découvrir</a>
 </section>
-<div class="wax-band" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Maternité</span><i>✦</i><span>Eau potable</span><i>✦</i><span>Bibliothèque</span><i>✦</i><span>600 kg de livres</span><i>✦</i><span>Marché couvert</span><i>✦</i><span>Magasins de stockage</span><i>✦</i><span>Maternité</span><i>✦</i><span>Eau potable</span><i>✦</i><span>Bibliothèque</span><i>✦</i><span>600 kg de livres</span><i>✦</i><span>Marché couvert</span><i>✦</i><span>Magasins de stockage</span><i>✦</i></div></div>
+<p class="sr-only">Réalisations : maternité, eau potable, bibliothèque, 600 kg de livres, marché couvert, magasins de stockage.</p>
+
+<section class="section twin-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Ici et là-bas</p>
+      <h2>Deux villages d'un millier d'habitants, à 4 500 km l'un de l'autre</h2>
+    </div>
+    <div class="twin">
+      <article class="twin-card twin-card--fr reveal">
+        <img src="img/fete-2023-public.webp" alt="Des habitants de Chemiré-le-Gaudin réunis lors de la fête au village" loading="lazy">
+        <div class="twin-body">
+          <p class="twin-country">France · Sarthe</p>
+          <h3>Chemiré-le-Gaudin</h3>
+          <ul><li>Environ 1 000 habitants</li><li>À une vingtaine de kilomètres du Mans</li><li>Bocage sarthois, Val de Sarthe</li></ul>
+          <p class="twin-clock"><span>Il est</span> <strong data-clock="Europe/Paris">--:--</strong> <span>à Chemiré</span></p>
+        </div>
+      </article>
+      <div class="twin-link" aria-hidden="true"><span class="twin-line"></span><span class="twin-knot">{ICON["hands"]}</span><span class="twin-line"></span></div>
+      <article class="twin-card twin-card--ci reveal reveal-delay-1">
+        <img src="img/pengakro-campagne.webp" alt="Un chemin de terre dans la campagne de Pengakro" loading="lazy">
+        <div class="twin-body">
+          <p class="twin-country">Côte d'Ivoire · Gontougo</p>
+          <h3>Pengakro</h3>
+          <ul><li>1 013 habitants (recensement 2014)</li><li>À environ 250 km au nord-est d'Abidjan</li><li>Terre de café et de cacao</li></ul>
+          <p class="twin-clock"><span>Il est</span> <strong data-clock="Africa/Abidjan">--:--</strong> <span>à Pengakro</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section class="section section--pattern" id="le-comite">
   <div class="container">
     <div class="section-head center reveal">
       <p class="eyebrow">Le comité en 3 points</p>
-      <h2>Deux villages, une même envie d'avancer</h2>
+      <h2>Une même envie d'avancer</h2>
     </div>
     <div class="grid grid-3">
       <article class="card pillar reveal">
@@ -283,6 +325,25 @@ index = f"""<section class="hero">
     </div>
     <div class="grid grid-3" data-render="projets-phares" data-limit="3"></div>
     <p class="text-center mt-2"><a class="btn btn--outline" href="projets.html">Voir tous les projets {ICON["arrow"]}</a></p>
+  </div>
+</section>
+
+<section class="section section--navy ba-section">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">Du plan au village</p>
+      <h2>De la maquette à la réalité</h2>
+      <p>Le marché couvert a été imaginé dès 2016. Après quatre ans de chantier mené avec la MUDEP, il a été inauguré en 2022 et sert aujourd'hui aux vendeuses de Pengakro et des villages voisins.</p>
+      <p class="ba-hint">{ICON["arrow"]} Faites glisser le curseur pour comparer</p>
+      <a class="btn btn--primary" href="projets.html#marche">Voir la fiche du marché</a>
+    </div>
+    <div class="ba reveal reveal-delay-1" style="--pos:50%">
+      <img src="img/marche-termine.webp" alt="Le marché couvert de Pengakro, construit" loading="lazy">
+      <img class="ba-top" src="img/marche-maquette.webp" alt="Maquette 3D du projet de marché couvert" loading="lazy">
+      <span class="ba-tag ba-tag--l">La maquette</span><span class="ba-tag ba-tag--r">Le marché construit</span>
+      <span class="ba-handle" aria-hidden="true"><span>‹ ›</span></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer la maquette et le marché construit">
+    </div>
   </div>
 </section>
 
@@ -352,9 +413,9 @@ TIMELINE = [
 tl = "".join(f'<li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="tl-year">{y}</div><div class="tl-card"><h3>{t}</h3><p>{d}</p></div></li>' for y, t, d in TIMELINE)
 
 BUREAU = [
-    ("Michel Foucault", "Président"),
+    ("Martine Delahaye", "Présidente"),
     ("Ginette Puisset", "Trésorière"),
-    ("Martine Delahaye", "Trésorière adjointe"),
+    ("Michel Foucault", "Ancien président"),
     ("Alain Lechêne-Papillon", "Secrétaire et chargé de communication"),
     ("Marcel N'Damité", "Président fondateur"),
     ("Michel Pavard", "Président d'honneur"),
@@ -430,7 +491,7 @@ comite = page_hero("Le comité", "Une association de bénévoles sarthois qui, d
     <div class="section-head reveal">
       <p class="eyebrow">Bureau et conseil d'administration</p>
       <h2>Les visages du comité</h2>
-      <p class="note-src">Composition publiée sur le site du comité. <span class="tag-edit">À vérifier</span> après l'assemblée générale de novembre 2026.</p>
+      <p class="note-src">Composition publiée sur le site du comité. Présidence mise à jour en décembre 2026. <span class="tag-edit">À vérifier</span> les autres fonctions du nouveau bureau.</p>
     </div>
     <div class="people">{people}</div>
   </div>
@@ -761,16 +822,16 @@ write("partenaires.html", "Partenaires",
 # =====================================================================
 # CONTACT
 # =====================================================================
-contact = page_hero("Contact", "Une question, une envie d'aider, une idée ? Écrivez-nous ou appelez le président du comité.",
+contact = page_hero("Contact", "Une question, une envie d'aider, une idée ? Écrivez-nous, un membre du bureau vous répondra.",
                     "img/magasins-murs.webp", "Contact", "Parlons-en") + f"""
 <section class="section">
   <div class="container split" style="align-items:start">
     <div class="reveal">
       <h2>Nos coordonnées</h2>
       <ul class="contact-list">
-        <li><span class="contact-ico">{ICON["user"]}</span><div><strong>Michel Foucault</strong>Président du comité</div></li>
-        <li><span class="contact-ico">{ICON["phone"]}</span><div><strong>Téléphone</strong><a href="tel:{PHONE_HREF}">{PHONE}</a></div></li>
-        <li><span class="contact-ico">{ICON["mail"]}</span><div><strong>E-mail</strong><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
+        <li><span class="contact-ico">{ICON["user"]}</span><div><strong>Martine Delahaye</strong>Présidente du comité<br><span class="note-src">Pour lui écrire, utilisez le formulaire ci-contre.</span></div></li>
+        <li><span class="contact-ico">{ICON["phone"]}</span><div><strong>Adhésions — Ginette Puisset, trésorière</strong><a href="tel:+33662242641">06 62 24 26 41</a></div></li>
+        <li><span class="contact-ico">{ICON["mail"]}</span><div><strong>E-mail de la trésorière</strong><a href="mailto:ginette.puisset@orange.fr">ginette.puisset@orange.fr</a></div></li>
         <li><span class="contact-ico">{ICON["pin"]}</span><div><strong>Siège social</strong>Mairie<br>72210 Chemiré-le-Gaudin</div></li>
       </ul>
       <h2 class="mt-3">Plan d'accès</h2>
@@ -796,7 +857,7 @@ contact = page_hero("Contact", "Une question, une envie d'aider, une idée ? Éc
 </section>
 """
 write("contact.html", "Contact",
-      "Contacter le Comité de Solidarité Chemiré-le-Gaudin – Pengakro : Michel Foucault, 06 87 15 91 06, siège à la mairie de Chemiré-le-Gaudin (72210).", contact)
+      "Contacter le Comité de Solidarité Chemiré-le-Gaudin – Pengakro : formulaire, adhésions, siège à la mairie de Chemiré-le-Gaudin (72210).", contact)
 
 # =====================================================================
 # MERCI (retour des formulaires)
@@ -815,15 +876,15 @@ mentions = page_hero("Mentions légales", "Informations légales, données perso
 <section class="section">
   <div class="container prose">
     <h2>Éditeur du site</h2>
-    <p><strong>Comité de Solidarité Chemiré-le-Gaudin – Pengakro</strong><br>Association loi 1901 déclarée en préfecture de la Sarthe — Journal officiel, annonce n°&nbsp;1088 du 11&nbsp;novembre&nbsp;2006.<br>Siège social : Mairie, 72210 Chemiré-le-Gaudin.<br>Téléphone : <a href="tel:{PHONE_HREF}">{PHONE}</a> — E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><strong>Comité de Solidarité Chemiré-le-Gaudin – Pengakro</strong><br>Association loi 1901 déclarée en préfecture de la Sarthe — Journal officiel, annonce n°&nbsp;1088 du 11&nbsp;novembre&nbsp;2006.<br>Siège social : Mairie, 72210 Chemiré-le-Gaudin.<br>Contact : <a href="contact.html">formulaire de contact</a></p>
     <p><span class="tag-edit">À compléter</span> Numéro RNA et, le cas échéant, numéro SIRET.</p>
     <h2>Directeur de la publication</h2>
-    <p>Michel Foucault, président du comité. <span class="tag-edit">À confirmer</span></p>
+    <p>Martine Delahaye, présidente du comité. <span class="tag-edit">À confirmer</span></p>
     <h2>Hébergement</h2>
     <p>Netlify, Inc. — 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis — <a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a></p>
     <h2>Données personnelles</h2>
     <p>Les informations envoyées via les formulaires (nom, e-mail, téléphone, message) sont utilisées uniquement par le comité pour répondre aux demandes et gérer les adhésions. Elles ne sont ni vendues ni transmises à des tiers, et sont conservées le temps nécessaire au traitement de la demande.</p>
-    <p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression de vos données : écrivez à <a href="mailto:{EMAIL}">{EMAIL}</a>. Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>
+    <p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression de vos données : écrivez au comité via le <a href="contact.html">formulaire de contact</a>. Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>
     <h2>Cookies</h2>
     <p>Ce site n'utilise aucun cookie de mesure d'audience ni de publicité. Les cartes intégrées sont fournies par OpenStreetMap et les polices de caractères par Google Fonts.</p>
     <h2>Crédits</h2>
