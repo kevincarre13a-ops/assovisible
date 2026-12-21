@@ -216,12 +216,18 @@ def fiche(s, i, clair=False, fichier=None):
     else:
         teaser = f"""<img class="photo" style="margin-top:12px;aspect-ratio:16/10" src="img/{s["photo"]}" alt="{esc(s["titre"])}" loading="lazy">
 <p class="legende-teaser">Teaser de la compagnie à venir</p>"""
+    if s.get("yt"):
+        affiche_html = (f'<button class="affiche-teaser" data-yt-modal="{s["yt"]}" aria-label="Voir la bande-annonce de {esc(s["titre"])}">'
+                        f'<img src="img/{s["img"]}" alt="Affiche de {esc(s["titre"])}" width="617" height="861"><span class="play"></span></button>'
+                        '<p class="legende-affiche">▶ Cliquez sur l\'affiche pour voir la bande-annonce</p>')
+    else:
+        affiche_html = f'<img src="img/{s["img"]}" alt="Affiche de {esc(s["titre"])}" width="617" height="861">'
     nav_p = f'<a href="{prec["page"]}">← {esc(prec["titre"])}</a>' if prec else '<a href="saison-2026-2027.html">← Toute la saison</a>'
     nav_s = f'<a href="{suiv["page"]}">{esc(suiv["titre"])} →</a>' if suiv else '<a href="saison-2026-2027.html">Toute la saison →</a>'
     o += f"""<section>
  <div class="wrap">
   <div class="fiche">
-   <div class="affiche"><img src="img/{s["img"]}" alt="Affiche de {esc(s["titre"])}" width="617" height="861"></div>
+   <div class="affiche">{affiche_html}</div>
    <div>
     {badge}<span class="kicker" style="display:inline">{esc(s["genre"])}</span>
     <h1>{esc(s["titre"])}</h1>
@@ -239,6 +245,7 @@ def fiche(s, i, clair=False, fichier=None):
   <nav class="nav-fiches" aria-label="Autres spectacles">{nav_p}<a href="saison-2026-2027.html">Toute la saison</a>{nav_s}</nav>
  </div>
 </section>
+<dialog id="bande-annonce" aria-label="Bande-annonce"><button class="fermer" aria-label="Fermer">×</button><div class="ba-cadre"></div></dialog>
 """
     o += footer(); write(fichier or s["page"], o)
 

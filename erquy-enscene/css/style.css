@@ -217,3 +217,20 @@ form textarea{min-height:120px;resize:vertical}
 .pied-bas{border-top:1px solid rgba(255,255,255,.12);margin-top:14px;padding-top:8px;color:#bdb2a0;font-size:.8rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rideau{display:none}}
+
+/* Grand écran : l'affiche de la fiche lance la bande-annonce (téléphone inchangé) */
+.affiche-teaser{all:unset;display:block;position:relative;cursor:default;pointer-events:none;border-radius:4px}
+.affiche-teaser .play{display:none}
+.legende-affiche{display:none;font-size:.85rem;color:var(--texte-doux);margin:6px 0 0;text-align:center}
+@media(min-width:900px){
+  .affiche-teaser{pointer-events:auto;cursor:pointer}
+  .affiche-teaser:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+  .affiche-teaser .play{display:grid;place-items:center;position:absolute;inset:0;opacity:.85;transition:opacity .2s}
+  .affiche-teaser .play::before{content:"";width:62px;height:62px;border-radius:50%;background:rgba(140,29,44,.92);box-shadow:0 0 0 7px rgba(140,29,44,.3)}
+  .affiche-teaser .play::after{content:"";position:absolute;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+  .affiche-teaser:hover .play{opacity:1}
+  .affiche-teaser:hover img{filter:brightness(.85)}
+  .legende-affiche{display:block}
+}
+#bande-annonce .ba-cadre{position:absolute;inset:60px 4vw 4vh;display:grid;place-items:center}
+#bande-annonce iframe{width:min(1100px,100%);aspect-ratio:16/9;border:0;border-radius:8px;background:#000}

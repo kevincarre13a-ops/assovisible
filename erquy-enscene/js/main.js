@@ -137,3 +137,26 @@ document.querySelectorAll('.photo-teaser[data-yt]').forEach(function (b) {
     b.parentNode.replaceChild(box, b);
   });
 });
+
+/* Grand écran : clic sur l'affiche = bande-annonce dans une fenêtre */
+(function () {
+  var dlg = document.getElementById('bande-annonce');
+  if (!dlg || !dlg.showModal) return;
+  var cadre = dlg.querySelector('.ba-cadre');
+  var fermer = function () { cadre.innerHTML = ''; if (dlg.open) dlg.close(); };
+  document.querySelectorAll('.affiche-teaser[data-yt-modal]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt-modal') + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label') || 'Bande-annonce';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      cadre.innerHTML = '';
+      cadre.appendChild(f);
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.fermer').addEventListener('click', fermer);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === cadre) fermer(); });
+  dlg.addEventListener('close', function () { cadre.innerHTML = ''; });
+})();
