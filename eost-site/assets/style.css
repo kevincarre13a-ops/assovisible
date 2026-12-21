@@ -131,3 +131,6 @@ figure.cover{float:right;margin:0 0 20px 28px;width:200px}figure.cover img{width
 
 /* Pastille « Powered by Netlify » injectée par l hébergeur : masquée (offre payante, masquage autorisé). */
 #nl-badge-frame{display:none!important}
+
+/* Images sans hauteur imposée : garder leurs proportions (photos ajoutées depuis l espace administrateur). */
+main img[height]:not([style*="height"]){height:auto}

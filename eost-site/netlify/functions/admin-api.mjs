@@ -5651,18 +5651,18 @@ var require_non_secure = __commonJS({
   "node_modules/nanoid/non-secure/index.cjs"(exports, module) {
     var urlAlphabet = "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict";
     var customAlphabet = (alphabet, defaultSize = 21) => {
-      return (size = defaultSize) => {
+      return (size2 = defaultSize) => {
         let id = "";
-        let i = size | 0;
+        let i = size2 | 0;
         while (i-- > 0) {
           id += alphabet[Math.random() * alphabet.length | 0];
         }
         return id;
       };
     };
-    var nanoid = (size = 21) => {
+    var nanoid = (size2 = 21) => {
       let id = "";
-      let i = size | 0;
+      let i = size2 | 0;
       while (i-- > 0) {
         id += urlAlphabet[Math.random() * 64 | 0];
       }
@@ -12600,6 +12600,7 @@ var SVG_SELF = ["path", "circle", "ellipse", "rect", "line", "polyline", "polygo
 var SVG_ATTRS = ["viewBox", "preserveAspectRatio", "d", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "transform", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "width", "height", "offset", "stop-color", "stop-opacity", "opacity", "fill-opacity", "points", "gradientUnits", "gradientTransform", "fill-rule", "clip-rule", "font-family", "font-size", "text-anchor", "href", "xmlns", "focusable"];
 var HTML_TAGS = ["section", "div", "article", "aside", "span", "p", "br", "h1", "h2", "h3", "h4", "small", "b", "strong", "i", "em", "u", "sup", "sub", "a", "ul", "ol", "li", "figure", "figcaption", "img", "button", "form", "label", "input", "select", "option", "textarea", "iframe", "blockquote", "hr", "table", "thead", "tbody", "tr", "td", "th", "code"];
 var len = /^-?[\d.]+(px|rem|em|%|s)?$/;
+var size = /^(auto|-?[\d.]+(px|rem|em|%|vh|vw)?)$/;
 var lenList = /^[\d.\s\-a-z%]+$/;
 var color = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z-]+\))$/;
 var allowedStyles = {
@@ -12619,9 +12620,12 @@ var allowedStyles = {
     "object-position": [/^[\d.\s%a-z-]+$/],
     "background": [color],
     "color": [color],
-    "width": [len],
-    "height": [len],
-    "max-width": [len],
+    "width": [size],
+    "height": [size],
+    "max-width": [size],
+    "max-height": [size],
+    "border-radius": [lenList],
+    "aspect-ratio": [/^[\d.\s/]+$/],
     "display": [/^(block|inline-block|inline|none|flex|grid)$/],
     "border-color": [color],
     "gap": [lenList],

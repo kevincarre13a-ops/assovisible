@@ -6,13 +6,14 @@ const SVG_ATTRS = ['viewBox', 'preserveAspectRatio', 'd', 'fill', 'stroke', 'str
 const HTML_TAGS = ['section', 'div', 'article', 'aside', 'span', 'p', 'br', 'h1', 'h2', 'h3', 'h4', 'small', 'b', 'strong', 'i', 'em', 'u', 'sup', 'sub', 'a', 'ul', 'ol', 'li', 'figure', 'figcaption', 'img', 'button', 'form', 'label', 'input', 'select', 'option', 'textarea', 'iframe', 'blockquote', 'hr', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'code'];
 
 const len = /^-?[\d.]+(px|rem|em|%|s)?$/;
+const size = /^(auto|-?[\d.]+(px|rem|em|%|vh|vw)?)$/;
 const lenList = /^[\d.\s\-a-z%]+$/;
 const color = /^(#[0-9a-fA-F]{3,8}|var\(--[a-z-]+\))$/;
 const allowedStyles = {
   '*': {
     'align-items': [/^[a-z-]+$/], 'margin-bottom': [len], 'margin-top': [len], 'margin': [lenList], 'padding': [lenList], 'padding-top': [len], 'padding-bottom': [len],
     'columns': [/^[\d\s.a-z]+$/], 'column-gap': [len], 'break-inside': [/^(avoid|auto)$/], 'animation-delay': [len], 'object-fit': [/^(cover|contain|fill|none|scale-down)$/],
-    'object-position': [/^[\d.\s%a-z-]+$/], 'background': [color], 'color': [color], 'width': [len], 'height': [len], 'max-width': [len],
+    'object-position': [/^[\d.\s%a-z-]+$/], 'background': [color], 'color': [color], 'width': [size], 'height': [size], 'max-width': [size], 'max-height': [size], 'border-radius': [lenList], 'aspect-ratio': [/^[\d.\s/]+$/],
     'display': [/^(block|inline-block|inline|none|flex|grid)$/], 'border-color': [color], 'gap': [lenList], 'font-size': [len], 'transform-box': [/^(fill-box|view-box|stroke-box)$/], 'text-align': [/^(left|right|center|justify)$/], 'transform-origin': [/^[\d.\s%a-z-]+$/], 'opacity': [/^[\d.]+$/],
   },
 };
