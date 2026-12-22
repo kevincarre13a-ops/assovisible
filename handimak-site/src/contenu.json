@@ -1,0 +1,343 @@
+{
+ "evenements": [
+  {
+   "id": "ateliers",
+   "titre": "Ateliers créatifs et récréatifs",
+   "date": "",
+   "heure": "",
+   "quand": "Un samedi après-midi par mois",
+   "lieu": "Local de l’association, 88 boulevard Jean Jaurès, Rognac",
+   "texte": "Plâtre, peinture, coloriage, activités artistiques et goûter partagé. Local accessible en fauteuil roulant, cour sécurisée, 10 enfants par atelier.",
+   "picto": "atelier",
+   "image": "",
+   "lien": "",
+   "passe": false
+  },
+  {
+   "id": "tournoi",
+   "titre": "Tournoi de football",
+   "date": "",
+   "heure": "",
+   "quand": "Date à venir",
+   "lieu": "",
+   "texte": "Un tournoi solidaire pour se retrouver autour du sport et de l’inclusion.",
+   "picto": "sport",
+   "image": "",
+   "lien": "",
+   "passe": false
+  },
+  {
+   "id": "flashmob",
+   "titre": "Journée flashmob « handicap visible et invisible »",
+   "date": "",
+   "heure": "",
+   "quand": "Date à venir",
+   "lieu": "",
+   "texte": "Une journée organisée avec d’autres associations pour sensibiliser au handicap, visible ou non.",
+   "picto": "flashmob",
+   "image": "",
+   "lien": "",
+   "passe": false
+  },
+  {
+   "id": "mediation",
+   "titre": "Médiation animale",
+   "date": "",
+   "heure": "",
+   "quand": "Date à venir",
+   "lieu": "",
+   "texte": "Avec Gaëlle Olivares, des ateliers autour de la médiation animale et de la bonne conduite à tenir face à un chien.",
+   "picto": "animal",
+   "image": "",
+   "lien": "",
+   "passe": false
+  },
+  {
+   "id": "ble-2026",
+   "titre": "Pochon de blé de la Sainte-Barbe avec l’AEPH",
+   "date": "2026-12-04",
+   "heure": "",
+   "quand": "Décembre 2026",
+   "lieu": "Rognac",
+   "texte": "« Un petit brin de blé, un grand élan de solidarité. » Avec l’AEPH, des pochons de blé à 1 €, confectionnés par nos bénévoles, pour soutenir nos projets d’inclusion.",
+   "picto": "ble",
+   "image": "/assets/affiche-sainte-barbe.webp",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch6",
+   "titre": "Blé de la Sainte-Barbe 2023, 2024, 2025",
+   "date": "",
+   "heure": "",
+   "quand": "Chaque décembre",
+   "lieu": "",
+   "texte": "600 sachets en 2023, 900 en 2024, 1 300 attendus en 2025. Cette action a financé un stage intensif d'ergothérapie de 400 € en juin 2025.",
+   "picto": "ble",
+   "image": "",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch5",
+   "titre": "Appel aux dons pour des soins non remboursés",
+   "date": "",
+   "heure": "",
+   "quand": "Juin 2025",
+   "lieu": "",
+   "texte": "Objectif de 1 800 € : grâce à la générosité de toutes et tous, 2 300 € ont pu être attribués à la famille.",
+   "picto": "coeur",
+   "image": "",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch4",
+   "titre": "Kermesse",
+   "date": "",
+   "heure": "",
+   "quand": "2025",
+   "lieu": "",
+   "texte": "Une kermesse organisée par l’association en 2025.",
+   "picto": "fete",
+   "image": "",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch3",
+   "titre": "Médiation animale",
+   "date": "",
+   "heure": "",
+   "quand": "Avril 2025",
+   "lieu": "",
+   "texte": "Gaëlle Olivares est venue avec deux chiots pour une séance de médiation animale très appréciée des enfants.",
+   "picto": "animal",
+   "image": "",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch2",
+   "titre": "Ateliers des fêtes : grands-mères, mères, pères",
+   "date": "",
+   "heure": "",
+   "quand": "2024-2025",
+   "lieu": "",
+   "texte": "Des ateliers créatifs en inclusion, ouverts aux enfants, à leur fratrie et à leurs parents, suivis d'un goûter offert.",
+   "picto": "atelier",
+   "image": "",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch1",
+   "titre": "Un cerisier au port de Rognac",
+   "date": "",
+   "heure": "",
+   "quand": "Mai 2024",
+   "lieu": "",
+   "texte": "Sollicités par l'association Nostamar, nous avons un cerisier à l'effigie de l'association, le long de la balade accessible PMR au bord de l'étang. Un article de La Provence a mis l'action en avant.",
+   "picto": "arbre",
+   "image": "",
+   "lien": "",
+   "passe": true
+  },
+  {
+   "id": "arch0",
+   "titre": "Journée de la femme : beauté et bien-être",
+   "date": "",
+   "heure": "",
+   "quand": "Mars 2024",
+   "lieu": "",
+   "texte": "Des intervenants du bien-être, de la coiffure et du maquillage se sont réunis pour mettre les femmes à l'honneur. Les fonds, avec une tombola et des dons, ont financé un siège de bain de 600 €, prêté aux enfants qui en ont besoin.",
+   "picto": "femme",
+   "image": "",
+   "lien": "",
+   "passe": true
+  }
+ ],
+ "actualites": [
+  {
+   "id": "nsite",
+   "titre": "Notre site internet est en ligne",
+   "date": "2026-12-09",
+   "texte": "Retrouvez ici nos événements, nos actualités, les bulletins d’adhésion et de don, et toutes les façons de nous soutenir.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "n0",
+   "titre": "Assemblée générale du 14 mars 2026",
+   "date": "2026-03-14",
+   "texte": "Les statuts et le règlement intérieur ont été votés à l'unanimité. L'adresse postale est le CAM, 120 boulevard des Jeunes. Le bureau compte une présidente, une secrétaire et une trésorière. Au programme des projets : ateliers créatifs, tournoi de football, journée flashmob et partenariat médiation animale.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "n1",
+   "titre": "Invitation à la radio Zinzine (88.1)",
+   "date": "2026-03-14",
+   "texte": "L'association est invitée à participer à une émission de radio Zinzine, 88.1, à Aix-en-Provence, pour parler de ses projets inclusifs.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "n2",
+   "titre": "116 adhérents sur la saison 2024/2025",
+   "date": "2025-09-01",
+   "texte": "La communauté grandit : une quarantaine d'adhérents en 2023, 116 sur la saison 2024/2025. L'adhésion est de 10 € par an, valable à partir de septembre.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "n3",
+   "titre": "Un local municipal et des ateliers en inclusion",
+   "date": "2024-09-01",
+   "texte": "Depuis septembre 2024, l'association dispose d'un local municipal où se tiennent ateliers créatifs, rencontres entre parents et permanences des bénévoles.",
+   "image": "",
+   "lien": ""
+  }
+ ],
+ "galerie": [
+  {
+   "id": "g0",
+   "titre": "Blé de la Sainte-Barbe",
+   "texte": "L’opération « Pochon de blé » menée avec l’AEPH.",
+   "photos": [
+    {
+     "src": "/assets/affiche-sainte-barbe.webp",
+     "alt": "Affiche de l’opération Pochon de blé, avec l’AEPH"
+    }
+   ]
+  }
+ ],
+ "affiche": {
+  "visible": true,
+  "surtitre": "Sainte-Barbe",
+  "titre": "Un petit brin de blé, un grand élan de solidarité",
+  "texte": "Nos associations, l’AEPH (Association Ensemble Pour le Handicap) et Les Amis d’HandiMak, unissent leurs forces pour faire grandir de beaux projets, favoriser l’inclusion et apporter du soutien aux personnes en situation de handicap et à leurs familles.\n\nLe pochon de blé : 1 €, confectionné par nos bénévoles.",
+  "phrase": "Un petit geste aujourd’hui peut faire pousser de grandes choses demain !",
+  "image": "/assets/affiche-sainte-barbe.webp",
+  "alt": "Affiche : La différence nous rend plus riche. Un petit brin de blé, un grand élan de solidarité. Pochon de blé, 1 euro, par l’AEPH et Les Amis d’HandiMak."
+ },
+ "partenaires": [
+  {
+   "id": "p0",
+   "nom": "AEPH – Association Ensemble pour le Handicap",
+   "type": "Partenaire fréquent",
+   "texte": "Association rognacaise pour les adultes en situation de handicap. Partenaire fréquent, notamment pour l'opération « Pochon de blé » de la Sainte-Barbe.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p1",
+   "nom": "Mairie de Rognac",
+   "type": "Institution",
+   "texte": "Mise à disposition du local municipal (Centre d'Animation Municipal) pour les ateliers et rencontres.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p2",
+   "nom": "Association Nostamar",
+   "type": "Association",
+   "texte": "À l'origine du cerisier planté au port de Rognac.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p3",
+   "nom": "Gaëlle Olivares",
+   "type": "Intervenante",
+   "texte": "Médiation animale lors des ateliers.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p4",
+   "nom": "Médiathèque de Rognac",
+   "type": "Équipement public",
+   "texte": "Accueil et soutien de l'équipe de la médiathèque.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p5",
+   "nom": "Commerçants de Rognac et alentours",
+   "type": "Commerces",
+   "texte": "Relais de la vente des sachets de blé de la Sainte-Barbe.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p6",
+   "nom": "Association de parents d'élèves",
+   "type": "Association",
+   "texte": "Relais de la vente des sachets de blé.",
+   "image": "",
+   "lien": ""
+  },
+  {
+   "id": "p7",
+   "nom": "Naestro",
+   "type": "Parrain",
+   "texte": "Chanteur, parrain de l'association.",
+   "image": "",
+   "lien": ""
+  }
+ ],
+ "chiffres": [
+  {
+   "id": "c0",
+   "valeur": "116",
+   "libelle": "adhérents en 2024/2025",
+   "note": "Contre une quarantaine la première année"
+  },
+  {
+   "id": "c1",
+   "valeur": "1300",
+   "libelle": "sachets de blé prévus en 2025",
+   "note": "600 en 2023, 900 en 2024"
+  },
+  {
+   "id": "c2",
+   "valeur": "10",
+   "libelle": "enfants accueillis par atelier",
+   "note": "En inclusion, un samedi après-midi par mois"
+  },
+  {
+   "id": "c9",
+   "valeur": "auto",
+   "libelle": "ans d'existence",
+   "note": "Depuis le 5 janvier 2023"
+  }
+ ],
+ "infos": {
+  "email": "l.a.d.handimak@gmail.com",
+  "local": "88 boulevard Jean Jaurès, 13340 Rognac",
+  "postale": "CAM, 120 boulevard des Jeunes, 13340 Rognac",
+  "contacts": [
+   {
+    "nom": "Laurie Marafico",
+    "role": "Présidente",
+    "tel": "06 51 86 13 35"
+   },
+   {
+    "nom": "Laurène Corral",
+    "role": "Trésorière",
+    "tel": "06 31 84 05 21"
+   }
+  ],
+  "facebook": "https://www.facebook.com/p/Les-Amis-dHandiMak-100090082867432/",
+  "lienDon": "https://www.helloasso.com/associations/les-amis-d-handimak",
+  "lienAdhesion": "https://www.helloasso.com/associations/les-amis-d-handimak",
+  "cheque": "",
+  "collecteMontant": "",
+  "collecteObjectif": ""
+ },
+ "documents": {
+  "adhesion": "/assets/bulletin-adhesion.pdf",
+  "don": "/assets/bulletin-don.pdf"
+ }
+}

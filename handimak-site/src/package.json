@@ -1,0 +1,1 @@
+{"name":"handimak-outils","private":true,"type":"module","scripts":{"build":"python3 build.py && node build.mjs","test":"node tests/api.mjs && node tests/navigateur.mjs"},"dependencies":{"@netlify/blobs":"^11.1.15","esbuild":"^0.28.2","node-html-parser":"^9.0.22","sanitize-html":"^2.19.0"}}
