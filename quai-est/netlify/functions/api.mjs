@@ -182,12 +182,16 @@ export async function handle(req, ctx = {}) {
     const s = store("compte"), k = `essais/${ip}`;
     const t = (await s.get(k, { type: "json" })) || { n: 0, until: 0 };
     if (t.until > Date.now()) return fail(`Trop d’essais. Réessayez dans ${Math.ceil((t.until - Date.now()) / 60000)} min.`, 429);
+    // plafond global : 100 erreurs par heure, toutes adresses confondues
+    const hour = Math.floor(Date.now() / 36e5), g = (await s.get("essais-total", { type: "json" })) || {}, total = g.hour === hour ? g.n : 0;
+    if (total >= 100) return fail("Trop d’essais. Réessayez dans une heure.", 429);
     const b = await req.json().catch(() => ({}));
     const acc = await account();
     const [salt, hash] = String(acc.pw).split(":");
     const ok = !!hash && !!env("SESSION_SECRET") && same(str(b.login, 80).toLowerCase(), acc.login.toLowerCase()) & same(hashPw(str(b.password, 200), salt), hash);
     if (!ok) {
       const n = t.n + 1;
+      await s.setJSON("essais-total", { hour, n: total + 1 });
       await s.setJSON(k, n >= 8 ? { n: 0, until: Date.now() + 10 * 60000 } : { n, until: 0 });
       return fail("Identifiant ou mot de passe incorrect.", 401);
     }

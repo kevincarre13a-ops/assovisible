@@ -75,8 +75,10 @@
   function recevoir(c) { S.rev = c.rev || 0; S.at = c.at; S.brut = c; S.c = {}; ['settings', 'news', 'events', 'photos', 'pages'].forEach(function (k) { S.c[k] = copie(c[k] !== undefined ? c[k] : S.initial[k]); }); }
   function enregistrer(section, data, label, btn) {
     var txt = btn && btn.innerHTML; if (btn) { btn.disabled = true; btn.textContent = 'Publication en cours…'; }
-    return api('PUT', '/api/content', { section: section, data: data, rev: S.rev, label: label }).then(function (c) { recevoir(c); S.sale = false; return c; })
-      .catch(function (e) { if (btn) { btn.disabled = false; btn.innerHTML = txt; } toast(e.message, true); throw e; });
+    // on attend la fin de la publication avant de pouvoir cliquer ailleurs
+    var attente = h('div', { class: 'voile attente', role: 'status' }, h('p', {}, h('span', { class: 'roue' }), 'Publication en cours…')); document.body.appendChild(attente);
+    return api('PUT', '/api/content', { section: section, data: data, rev: S.rev, label: label }).then(function (c) { attente.remove(); recevoir(c); S.sale = false; return c; })
+      .catch(function (e) { attente.remove(); if (btn) { btn.disabled = false; btn.innerHTML = txt; } toast(e.message, true); throw e; });
   }
   function chargerMsgs() { return api('GET', '/api/messages').then(function (r) { S.msgs = r.items; pastilles(); }).catch(function () {}); }
   function nonLus() { return S.msgs.filter(function (m) { return m.kind === 'contact' && !m.lu; }).length; }
@@ -102,7 +104,7 @@
   function choisirPhoto(cb, avecRetour) {
     var g = h('div', { class: 'grille' }), fermer;
     S.c.photos.slice().reverse().forEach(function (p) { g.appendChild(h('button', { type: 'button', class: 'choix', title: p.alt, onclick: function () { fermer(); cb(p.src); } }, h('img', { src: chemin(p.thumb || p.src), alt: p.alt, loading: 'lazy' }))); });
-    var neuve = h('button', { type: 'button', class: 'btn p', onclick: function () { fichier(IMAGES, false, function (l) { neuve.disabled = true; neuve.textContent = 'Envoi de la photo…'; envoyerPhoto(l[0]).then(function (u) { fermer(); cb(u); }).catch(function (e) { neuve.disabled = false; neuve.textContent = 'Prendre une photo de mon appareil'; toast(e.message, true); }); }); } }, 'Prendre une photo de mon appareil');
+    var neuve = h('button', { type: 'button', class: 'btn p', onclick: function () { fichier(IMAGES, false, function (l) { neuve.disabled = true; neuve.textContent = 'Envoi de la photo…'; envoyerPhoto(l[0]).then(function (u) { fermer(); cb(u); }).catch(function (e) { neuve.disabled = false; neuve.textContent = 'Choisir une photo sur mon appareil'; toast(e.message, true); }); }); } }, 'Choisir une photo sur mon appareil');
     fermer = fenetre('Choisir une photo', [h('div', { class: 'actions' }, neuve, avecRetour && h('button', { type: 'button', class: 'btn', onclick: function () { fermer(); cb(''); } }, 'Remettre la photo d’origine')), h('h3', { style: 'margin:1.4rem 0 .7rem' }, 'Ou une photo déjà sur le site'), g], [{ t: 'Annuler' }], true);
   }
 
@@ -145,7 +147,7 @@
     var fr = h('iframe', { title: 'Aperçu', height: '430' });
     var box = h('div', { class: 'apercu' }, h('span', { class: 'lab', text: 'Aperçu sur le site' }), fr);
     box.maj = function () {
-      fr.srcdoc = '<!doctype html><html lang="fr"><head><base href="/" target="_blank"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="/css/style.css?v=6"><style>body{padding:16px;overflow:hidden;background:#fffdfa}a{pointer-events:none}</style></head><body>' + rendu() + '</body></html>';
+      fr.srcdoc = '<!doctype html><html lang="fr"><head><base href="/" target="_blank"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="/css/style.css?v=7"><style>body{padding:16px;overflow:hidden;background:#fffdfa}a{pointer-events:none}</style></head><body>' + rendu() + '</body></html>';
     };
     fr.addEventListener('load', function () { try { fr.height = Math.min(700, fr.contentDocument.body.scrollHeight + 6); } catch (e) {} });
     var t; box.bientot = function () { clearTimeout(t); t = setTimeout(box.maj, 350); }; setTimeout(box.maj, 0); return box;

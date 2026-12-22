@@ -78,7 +78,7 @@
       for (var p = el.parentElement; p; p = p.parentElement) if (pris.has(p)) return;
       var h = el.innerHTML.replace(/\s+/g, ' ').trim(); if (!h) return;
       pris.add(el);
-      textes.push({ el: el, z: zone(el), k: cle('t-' + zone(el).charAt(0) + '-' + hash(h)), html: el.innerHTML, href: el.getAttribute('href') });
+      textes.push({ el: el, z: zone(el), k: cle('t-' + zone(el).charAt(0) + '-' + hash(h.replace(/ href="[^"]*"/g, ''))), html: el.innerHTML, href: el.getAttribute('href') });
     });
     $$('#main img').forEach(function (el) {
       if (el.closest(HORS)) return;
@@ -160,6 +160,8 @@
     var ct = st && st.contact;
     liensMail.forEach(function (m) { m.el.setAttribute('href', 'mailto:' + (ct && ct.email || m.txt)); if (/@/.test(m.txt)) m.el.textContent = ct && ct.email || m.txt; });
     liensFb.forEach(function (a) { a.setAttribute('href', ct && ct.facebook ? url(ct.facebook) : 'https://www.facebook.com/BiennaleKoltes'); });
+    // les blocs réécrits ne sont plus suivis par l'animation d'apparition : on les montre tout de suite
+    $$('[data-live] .rv').forEach(function (x) { x.classList.add('in'); });
     d.dispatchEvent(new CustomEvent('qe:contenu'));
   }
   function prochaine(el, n) {
@@ -238,7 +240,7 @@
       bt('✓ Terminé', 'Terminer la modification de ce texte', fermer, 'ok');
       bt('<b>G</b>', 'Mettre en gras', function () { d.execCommand('bold'); });
       bt('<i>I</i>', 'Mettre en italique', function () { d.execCommand('italic'); });
-      if (t.href !== null) bt('Changer le lien', 'Changer la page ouverte par ce bouton', function () { var x = t; fermer(); dire({ type: 'lien', z: x.z, k: x.k, href: x.el.getAttribute('href') }); });
+      if (t.href !== null) bt('Changer le lien', 'Changer la page ouverte par ce bouton', function () { var x = t; fermer(); dire({ type: 'lien', z: x.z, k: x.k, href: (x.el.getAttribute('href') || '').replace(/^\/([\w-]+)((?:#.*)?)$/, '$1.html$2') }); });
       bt('Texte d’origine', 'Remettre le texte d’origine', function () { t.el.innerHTML = t.html; });
       d.body.appendChild(barre); placer(t.el);
     }
@@ -261,7 +263,7 @@
       fermer();
       if (i) { e.preventDefault(); e.stopPropagation(); dire({ type: 'image', z: i.z, k: i.k }); return; }
       var a = e.target.closest('a');
-      if (a) { e.preventDefault(); var m = /(?:^|\/)([\w-]+)\.html/.exec(a.getAttribute('href') || ''); if (m && a.closest('.site-header')) dire({ type: 'aller', page: m[1] }); }
+      if (a) { e.preventDefault(); var m = /(?:^|\/)([\w-]+)(?:\.html)?(?:[?#].*)?$/.exec(a.getAttribute('href') || '') || (a.getAttribute('href') === '/' ? ['', 'index'] : null); if (m && a.closest('.site-header')) dire({ type: 'aller', page: m[1] }); }
     }, true);
     addEventListener('message', function (e) {
       if (e.origin !== location.origin || !e.data || !e.data.cmd) return;
