@@ -134,3 +134,6 @@ figure.cover{float:right;margin:0 0 20px 28px;width:200px}figure.cover img{width
 
 /* Images sans hauteur imposée : garder leurs proportions (photos ajoutées depuis l espace administrateur). */
 main img[height]:not([style*="height"]){height:auto}
+
+/* Agenda : les mois longs (Mezheven, C hwevrer) tiennent dans la pastille. */
+.ev .date{padding:8px 4px}.ev .date span{font-size:.78rem;letter-spacing:.05em;overflow-wrap:anywhere}
