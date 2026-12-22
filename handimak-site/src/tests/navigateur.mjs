@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'; import { execSync } from 'node:chil
 const require = createRequire(path.join(execSync('npm root -g').toString().trim(), 'x.js')); const { chromium } = require('playwright');
 const live = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : null, shots = process.argv[3]; const s = live ? { url: live, stop() {} } : await (await import('./serveur.mjs')).start();
 const P = ['/', '/association.html', '/notre-action.html', '/evenements.html', '/galerie.html', '/actualites.html', '/faire-un-don.html', '/partenaires.html', '/contact.html', '/mentions-legales.html', '/merci.html'];
-const V = [['petit téléphone', 320, 640, 1], ['iPhone', 390, 844, 1], ['téléphone couché', 844, 390, 1], ['tablette', 768, 1024, 1], ['tablette couchée', 1024, 768, 1], ['ordinateur', 1366, 768, 0]];
+const V = [['petit téléphone', 320, 640, 1], ['iPhone', 390, 844, 1], ['téléphone couché', 844, 390, 1], ['tablette', 768, 1024, 1], ['tablette couchée', 1024, 768, 1], ['petit ordinateur', 1100, 700, 0], ['ordinateur', 1366, 768, 0]];
 const partie = process.env.PARTIE || ''; // « site » ou « admin » pour lancer en parallèle
 const bad = [], b = await chromium.launch(); let n = 0;
 if (partie !== 'admin') await Promise.all(V.map(async ([nom, width, height, touch]) => {
@@ -24,7 +24,7 @@ if (partie !== 'admin') await Promise.all(V.map(async ([nom, width, height, touc
       const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       for (const e of document.querySelectorAll('.btn,.tag,.eyebrow,.nav a')) { if (!vis(e)) continue; let f = e; while (f && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(f).backgroundColor)) f = f.parentElement; if (!f) continue; const x = lum(getComputedStyle(e).color), y = lum(getComputedStyle(f).backgroundColor), k = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); if (k < 4.5) o.push('contraste faible ' + k.toFixed(1) + ' : ' + e.textContent.trim().slice(0, 30)); }
       if (document.querySelectorAll('h1').length !== 1) o.push('h1 : ' + document.querySelectorAll('h1').length);
-      if (/à renseigner|undefined|NaN|null|\[object|%%|<!--S/.test(document.body.innerText)) o.push('texte technique visible'); if (!document.querySelector('.adm-link')) o.push('lien admin absent');
+      if (/à renseigner|undefined|NaN|null|\[object|%%|<!--S/.test(document.body.innerText)) o.push('texte technique visible'); const al = document.querySelector('.adm-link'); if (!al) o.push('lien admin absent'); else if (al.getBoundingClientRect().bottom > document.querySelector('.ftr').getBoundingClientRect().bottom + 1) o.push('lien admin hors du pied de page');
       return o;
     });
     n++; r.forEach((x) => bad.push(`${nom} ${u} ${x}`)); if (shots) await p.screenshot({ path: `${shots}/${width}-${u.replace(/\W/g, '') || 'accueil'}.png`, fullPage: true });
@@ -42,7 +42,7 @@ if (!live && partie !== 'site') { // ---- administration
   for (const [nom, width, height] of [['ordinateur', 1280, 850], ['téléphone', 390, 844]]) {
     const c = await b.newContext({ viewport: { width, height }, locale: 'fr-FR', hasTouch: width < 500, isMobile: width < 500 }), p = await c.newPage(), v = await c.newPage(); p.setDefaultTimeout(8000);
     p.on('pageerror', (e) => A.push(nom + ' JS ' + e.message)); const T = nom === 'téléphone' ? 'tél' : 'ordi';
-    const large = async (o) => { if (shots) await p.screenshot({ path: `${shots}/admin-${T}-${o.replace(/\W/g, '')}.png` }); return ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), nom + ' déborde : ' + o); }; const B = (t) => p.getByRole('button', { name: t }).first(); const save = async () => { await p.click('#save'); await p.waitForSelector('.toast:has-text("Enregistré")'); };
+    const large = async (o) => { if (shots) await p.screenshot({ path: `${shots}/admin-${T}-${o.replace(/\W/g, '')}.png` }); return ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 && [...document.querySelectorAll('.btn,.tile,.card')].every((e) => { const q = e.getBoundingClientRect(); return !q.width || (q.right <= innerWidth + 1 && q.left >= -1); })), nom + ' déborde : ' + o); }; const B = (t) => p.getByRole('button', { name: t }).first(); const save = async () => { await p.click('#save'); await p.waitForSelector('.toast:has-text("Enregistré")'); };
     try {
       await p.goto(s.url); await p.click('.adm-link'); await p.waitForSelector('#user'); await large('connexion');
       await p.fill('#user', 'handimak'); await p.fill('#pass', 'non'); await p.click('text=Entrer'); await p.waitForSelector('.err:has-text("incorrect")'); await p.fill('#pass', 'test-local'); await p.click('text=Entrer'); await p.waitForSelector('text=Que voulez-vous faire'); await large('menu');

@@ -164,3 +164,4 @@ input[type=checkbox]{accent-color:var(--blue)}
 a[href^="tel:"]{white-space:nowrap}
 #rgpd{flex:none;width:30px!important;height:30px;min-height:30px;padding:0}
 @media(min-width:520px) and (max-width:1000px){.stats{grid-template-columns:1fr 1fr}}
+.ftr small{display:flow-root}

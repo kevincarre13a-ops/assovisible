@@ -13128,7 +13128,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13175,7 +13175,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], association: [`<!doctype html>
 <html lang="fr">
@@ -13189,7 +13189,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13237,7 +13237,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], contact: [`<!doctype html>
 <html lang="fr">
@@ -13251,7 +13251,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13311,7 +13311,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], evenements: [`<!doctype html>
 <html lang="fr">
@@ -13325,7 +13325,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13372,7 +13372,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], "faire-un-don": [`<!doctype html>
 <html lang="fr">
@@ -13386,7 +13386,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13435,7 +13435,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], galerie: [`<!doctype html>
 <html lang="fr">
@@ -13449,7 +13449,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13499,7 +13499,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], index: [`<!doctype html>
 <html lang="fr">
@@ -13513,7 +13513,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13572,7 +13572,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], "mentions-legales": [`<!doctype html>
 <html lang="fr">
@@ -13586,7 +13586,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13633,7 +13633,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], merci: [`<!doctype html>
 <html lang="fr">
@@ -13647,7 +13647,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13693,7 +13693,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], "notre-action": [`<!doctype html>
 <html lang="fr">
@@ -13707,7 +13707,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13755,7 +13755,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `], partenaires: [`<!doctype html>
 <html lang="fr">
@@ -13769,7 +13769,7 @@ var templates_default = { actualites: [`<!doctype html>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=d1716596">
+<link rel="stylesheet" href="/assets/style.css?v=9f0d6eaa">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -13816,7 +13816,7 @@ var templates_default = { actualites: [`<!doctype html>
 </div>
 <small>\xA9 `, { s: "annee" }, ` Les Amis d'HandiMak \xB7 Association loi 1901 \xB7 RNA W134010967 \xB7 Rognac (Bouches-du-Rh\xF4ne) \xB7 <a href="/mentions-legales.html">Mentions l\xE9gales et confidentialit\xE9</a><a class="adm-link" href="/admin/" rel="nofollow">\u{1F512} Espace administrateur</a></small>
 </div></footer>
-<script src="/assets/app.js?v=d1716596" defer></script>
+<script src="/assets/app.js?v=9f0d6eaa" defer></script>
 </body></html>
 `] };
 

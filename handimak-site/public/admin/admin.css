@@ -44,3 +44,4 @@ textarea{min-height:140px;resize:vertical}
 .ed{display:flex;flex-direction:column;height:100vh;height:100dvh}.ed .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:5px solid var(--sun);padding:10px 14px}.ed .bar b{flex:1;min-width:150px}.ed iframe{flex:1;border:0;width:100%;background:#fff}.ed .tip{background:#fff7dc;padding:8px 16px;font-size:.88rem}
 @media(max-width:640px){html{font-size:18px}.two{grid-template-columns:1fr}.top small{display:none}.top img{height:42px}.item{flex-wrap:wrap}.item .t{flex-basis:calc(100% - 92px)}.item>.row{width:100%}.item>.row .btn{flex:1}.save .btn{flex:1}.save .btn.main{flex-basis:100%;order:-1}.tiles{grid-template-columns:1fr}.tile{min-height:84px}}
 @media(max-width:640px){.toast{bottom:172px}.top .btn{white-space:nowrap;font-size:.8rem;padding:6px 10px}}
+@media(max-width:560px){.top>div:not(.sp){display:none}}
