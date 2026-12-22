@@ -18,6 +18,8 @@
   "telephonePermanence": "04 73 96 33 53",
   "email": "contact@cli63.org",
   "permanence": "le samedi de 10h à 11h30, salle Tournesol (1er étage de la Maison des associations)",
+  "permanenceCourte": "le samedi, 10h–11h30",
+  "permanenceContact": "Permanence uniquement le samedi matin de 10h à 11h30 en salle Tournesol (1er étage)",
   "espaceAdherent": {
     "url": "https://cli63.org/connexion.php",
     "note": "Lien repris de l'ancien site. À remplacer ici si l'adresse de l'espace adhérent change."

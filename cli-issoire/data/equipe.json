@@ -113,13 +113,34 @@
     }
   ],
   "note": "Photos des membres : à ajouter uniquement avec leur accord. Sans accord, une silhouette est affichée.",
-  "photos": {
-    "Jean-Pierre Vacher": "equipe/jean-pierre-vacher",
-    "Christian Fuster": "equipe/christian-fuster",
-    "Patrick Chesne": "equipe/patrick-chesne",
-    "Brigitte Coquelin": "equipe/brigitte-coquelin",
-    "Nicole Barrault": "equipe/nicole-barrault",
-    "Pierre Rossi": "equipe/pierre-rossi",
-    "Sylvie Lecherbonnier": "equipe/sylvie-lecherbonnier"
-  }
+  "photos": [
+    {
+      "nom": "Jean-Pierre Vacher",
+      "photo": "equipe/jean-pierre-vacher"
+    },
+    {
+      "nom": "Christian Fuster",
+      "photo": "equipe/christian-fuster"
+    },
+    {
+      "nom": "Patrick Chesne",
+      "photo": "equipe/patrick-chesne"
+    },
+    {
+      "nom": "Brigitte Coquelin",
+      "photo": "equipe/brigitte-coquelin"
+    },
+    {
+      "nom": "Nicole Barrault",
+      "photo": "equipe/nicole-barrault"
+    },
+    {
+      "nom": "Pierre Rossi",
+      "photo": "equipe/pierre-rossi"
+    },
+    {
+      "nom": "Sylvie Lecherbonnier",
+      "photo": "equipe/sylvie-lecherbonnier"
+    }
+  ]
 }

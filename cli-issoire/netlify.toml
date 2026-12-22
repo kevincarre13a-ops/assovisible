@@ -37,3 +37,16 @@
   [headers.values]
     Content-Type = "application/gpx+xml"
     Content-Disposition = "attachment"
+
+# Espace administrateur : jamais indexé, jamais gardé en mémoire, jamais affiché dans un autre site
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

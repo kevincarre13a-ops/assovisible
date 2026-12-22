@@ -176,12 +176,18 @@
   if (form && sel) {
     var formName = form.querySelector('input[name="form-name"]');
     var syncForm = function () {
-      var name = 'contact-' + (sel.value || 'secretariat');
+      // data-form : activité ajoutée depuis l'espace administrateur, sans formulaire à elle
+      var opt = sel.options[sel.selectedIndex];
+      var name = 'contact-' + ((opt && opt.getAttribute('data-form')) || sel.value || 'secretariat');
       formName.value = name;
       form.setAttribute('name', name);
     };
     sel.addEventListener('change', syncForm);
     syncForm();
+    if (document.querySelector('.apercu-bandeau')) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.alert("Ceci est un aperçu : le message n'est pas envoyé.");
+    });
   }
 
   /* ---------- lecteur audio : lecture de la page à voix haute ---------- */

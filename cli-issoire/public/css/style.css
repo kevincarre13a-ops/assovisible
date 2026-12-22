@@ -494,7 +494,7 @@ dialog.lightbox::backdrop { background: rgba(10, 18, 30, .94); }
 .footer-brand .plate { background: #fff; border-radius: 22px; padding: 10px; display: flex; flex: none; }
 .footer-brand img { height: 92px; width: auto; }
 .footer-brand strong { font: 900 1.2rem var(--font-title); color: #fff; line-height: 1.2; }
-.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .15); padding: 20px 0 28px; font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: #B9C7D6; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .15); padding: 20px 0 96px; font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: #B9C7D6; }
 .site-footer .btn { box-shadow: none; }
 
 /* ---------- apparitions ---------- */
@@ -583,3 +583,11 @@ body.inner::before { content: ""; position: fixed; right: 0; top: 0; z-index: -1
 }
 .people:not(.people--comite) .person { grid-template-columns: 72px 1fr; }
 .people:not(.people--comite) .person__avatar { width: 72px; height: 72px; }
+
+/* ---------- espace administrateur : lien du pied de page, aperçu privé, photo d'actualité ---------- */
+.footer-admin { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; }
+.apercu-bandeau { position: sticky; top: 0; z-index: 200; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; padding: 10px 16px; background: #FFC20E; color: #13263D; font-size: 1rem; text-align: center; border-bottom: 4px solid #13263D; }
+.apercu-bandeau a { color: #13263D; font-weight: 700; padding: 6px 0; }
+.news-card__photo { margin: 0; border-radius: 16px; overflow: hidden; }
+.news-card__photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.news-card p + p { margin-top: .2em; }

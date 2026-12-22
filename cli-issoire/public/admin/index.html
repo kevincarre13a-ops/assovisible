@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13263D">
+<title>Espace administrateur | CLI Issoire</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo-cli-blanc.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<a class="saut" href="#ecran">Aller au contenu</a>
+<header class="entete">
+  <div class="entete__int">
+    <a class="marque" href="#/"><span class="marque__logo"><img src="/img/logo-cli.png" alt="" width="52" height="51"></span><span><strong>Espace administrateur</strong><small>CLI · Club Culture et Loisirs Issoirien</small></span></a>
+    <div class="entete__actions" id="actions" hidden>
+      <a class="bouton bouton--entete" href="/" target="_blank" rel="noopener">🌐 Voir le site</a>
+      <a class="bouton bouton--entete" href="#/aide">❓ Aide</a>
+      <button class="bouton bouton--entete" type="button" id="deconnexion">🚪 Se déconnecter</button>
+    </div>
+  </div>
+  <div class="ruban" aria-hidden="true"></div>
+</header>
+<div id="publication" class="publication" hidden></div>
+<main id="ecran" tabindex="-1">
+  <div id="message" role="status" aria-live="polite"></div>
+  <div id="app"><p class="attente">⏳ Chargement…</p></div>
+  <noscript><p class="message message--erreur">L'espace administrateur a besoin de JavaScript pour fonctionner.</p></noscript>
+</main>
+<div id="fenetre"></div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

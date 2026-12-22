@@ -1,6 +1,18 @@
 # Site du CLI — Club Culture et Loisirs Issoirien
 
-Site vitrine statique (HTML/CSS/JS, sans backend), généré à partir de fichiers de données.
+Site vitrine généré à partir de fichiers de données, avec un espace administrateur (`/admin/`) pour le club.
+
+## ⚠️ À lire avant toute modification par l'agence
+Dès qu'une rubrique a été **mise en ligne depuis l'espace administrateur**, c'est cette version (Netlify Blobs) qui s'affiche, et plus celle des fichiers `data/`. Modifier `data/` ne change alors plus rien sur le site pour cette rubrique. Faire ces changements de contenu dans `/admin/`. Les fichiers `data/` restent le contenu d'origine, et le secours si la base ne répond pas.
+
+## Espace administrateur
+- `public/admin/` : l'écran. `lib/schema.mjs` : tous les champs modifiables et leurs vérifications. `lib/textes.mjs` : les textes des pages.
+- `lib/rendu.mjs` : fabrique les pages, à la construction du site comme à la demande. `lib/contenu.mjs` : assemble contenu d'origine et contenu du club.
+- `netlify/functions/` : `connexion`, `contenu` (brouillons), `fichiers` (photos, PDF, GPX), `publication` (mettre en ligne / annuler), `page` (pages publiques et aperçu privé).
+- « Enregistrer » garde un brouillon. Seul « Mettre en ligne » change le site. Les fichiers retirés ne sont effacés qu'après la mise en ligne.
+- Variables Netlify : `CLI_ADMIN_IDENTIFIANT`, `CLI_ADMIN_MDP_HASH` (résultat de `empreinte('mot de passe')` dans `netlify/lib/auth.mjs`), `CLI_SESSION_SECRET` (32 caractères ou plus ; le changer déconnecte tout le monde). Redéployer après un changement. Ne jamais écrire le mot de passe dans le dépôt.
+- Vérifications : `npm install`, puis `sh outils/essais.sh` (serveur et navigateur, 5 tailles d'écran). Essai sur l'ordinateur : `node outils/serveur-local.mjs`.
+- Le guide PDF contient les accès : il va dans `livrables/`, ignoré par git.
 
 ## Où modifier quoi ?
 

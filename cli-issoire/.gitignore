@@ -1,3 +1,5 @@
 .netlify
 node_modules
 dist
+lib/origine.genere.mjs
+livrables/

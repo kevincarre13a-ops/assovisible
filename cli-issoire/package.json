@@ -1,0 +1,14 @@
+{
+  "name": "cli-issoire",
+  "private": true,
+  "type": "module",
+  "description": "Site du Club Culture et Loisirs Issoirien et son espace administrateur.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node outils/tests.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/cache": "^4.2.5"
+  }
+}
