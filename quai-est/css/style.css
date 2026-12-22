@@ -379,3 +379,16 @@ form.f{display:grid;gap:1.1rem}
   .rv,.hero-logo img{opacity:1!important;transform:none!important}
 }
 @media print{.site-header,.site-footer,.scroll-cue{display:none}}
+
+/* ---------- Espace administration : éléments liés ---------- */
+.placeholder{display:none}
+.placeholder.rempli{display:block;border:0;border-left:4px solid var(--red);background:#fff}
+.qe-vide{display:none!important}
+[data-live][hidden],.cd-row[hidden]{display:none!important}
+.admin-link{display:inline-flex;align-items:center;gap:.45rem}
+.form-err{margin:0;padding:.8rem 1rem;background:#fff;color:var(--red-deep);border-left:4px solid var(--red-deep);font-weight:600}
+.article{padding:calc(var(--header-h) + 3rem) 0 5rem}
+.article h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:.4em}
+.article .art-img{width:100%;margin:1.5rem 0 2rem}
+.article .prose{font-size:1.12rem}
+.two>*,.prose{min-width:0;overflow-wrap:break-word}

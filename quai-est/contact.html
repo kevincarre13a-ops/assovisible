@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Fraunces:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -50,7 +50,7 @@
 <label class="check"><input type="checkbox" name="consentement" value="oui" required><span>J’accepte que mes données soient utilisées pour répondre à ma demande (voir <a href="mentions.html#donnees">mentions légales</a>).</span></label>
 <button class="btn" type="submit">Envoyer <span class="arr">→</span></button></form></div>
 <div class="prose rv"><div class="kicker">Coordonnées</div><h2>Où nous trouver</h2>
-<address style="font-style:normal;font-size:1.2rem"><strong>Association Quai Est</strong><br>Maison des associations<br>1, rue du Coëtlosquet<br>57000 Metz<br><a href="mailto:quai.est.koltes@cojfa.net">quai.est.koltes@cojfa.net</a></address>
+<address data-live="address" style="font-style:normal;font-size:1.2rem"><strong>Association Quai Est</strong><br>Maison des associations<br>1, rue du Coëtlosquet<br>57000 Metz<br><a href="mailto:quai.est.koltes@cojfa.net">quai.est.koltes@cojfa.net</a></address>
 <p style="margin-top:1rem"><a class="btn ghost" href="https://www.facebook.com/BiennaleKoltes" target="_blank" rel="noopener">Page Facebook</a></p>
 <div id="map-box" style="margin-top:1.5rem"><button class="btn ghost" type="button" id="map-btn">Afficher la carte</button><p style="font-size:.9rem;opacity:.7;margin-top:.6rem">La carte (OpenStreetMap) ne se charge qu’à votre demande.</p></div>
 <p style="margin-top:1rem"><a href="https://www.openstreetmap.org/?mlat=49.1152&amp;mlon=6.1745#map=17/49.1152/6.1745" target="_blank" rel="noopener">Ouvrir dans OpenStreetMap ↗</a></p></div>
@@ -113,16 +113,17 @@
       <div><h4>Explorer</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="actu.html">Actu</a></li><li><a href="koltes.html">B.-M. Koltès</a></li><li><a href="evenements.html">Évènements</a></li><li><a href="biennales.html">Biennales</a></li></ul></div>
       <div><h4>&nbsp;</h4><ul><li><a href="photos.html">Photothèque</a></li><li><a href="prix-koltes.html">Prix Koltès</a></li><li><a href="ateliers.html">Ateliers et animations</a></li><li><a href="recherches.html">Recherches et publications</a></li><li><a href="partenaires.html">Partenaires</a></li><li><a href="contact.html">Contact &amp; newsletter</a></li></ul></div>
       <div><h4>Coordonnées</h4>
-        <address style="font-style:normal">
+        <address data-live="address" style="font-style:normal">
           <strong>Association Quai Est</strong><br>Maison des associations<br>1, rue du Coëtlosquet<br>57000 Metz<br>
           <a href="mailto:quai.est.koltes@cojfa.net">quai.est.koltes@cojfa.net</a>
         </address>
         <ul style="margin-top:1rem"><li><a href="mentions.html">Mentions légales &amp; cookies</a></li></ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>© <span data-year>2026</span> Association Quai Est — Biennale Koltès. Tous droits réservés.</span><span>Refonte du site historique biennale-koltes.fr</span></div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Association Quai Est — Biennale Koltès. Tous droits réservés.</span><a class="admin-link" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Espace administration</a></div>
   </div>
 </footer>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/contenu.js?v=1" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </body>
 </html>

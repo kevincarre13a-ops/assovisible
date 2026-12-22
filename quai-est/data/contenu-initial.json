@@ -1,0 +1,861 @@
+{
+ "rev": 0,
+ "settings": {
+  "next": {
+   "num": "#8",
+   "start": "2027-11-12",
+   "end": "2027-11-27",
+   "text": "Deux semaines de théâtre, à Metz et en Moselle. La programmation sera annoncée par l’association ; le Prix Koltès « Envie de futur » y présentera ses trois finalistes. Inscrivez-vous à la lettre d’information pour être prévenu(e) en premier."
+  },
+  "banner": {
+   "on": true,
+   "text": "Appel à candidatures · Prix Koltès « Envie de futur » · jusqu’au 31 janvier 2027",
+   "btn": "Candidater",
+   "href": "prix-koltes.html#edition-2027"
+  },
+  "contact": {
+   "email": "quai.est.koltes@cojfa.net",
+   "address": "Association Quai Est\nMaison des associations\n1, rue du Coëtlosquet\n57000 Metz",
+   "facebook": "https://www.facebook.com/BiennaleKoltes"
+  }
+ },
+ "news": [
+  {
+   "id": "n01",
+   "date": "2026-12-15",
+   "label": "Décembre 2026",
+   "tag": "Association",
+   "title": "Assemblée générale : Pierre Degott élu président de Quai Est",
+   "text": "Réunie en décembre 2026, l’assemblée générale de l’association a désigné son nouveau président, Pierre Degott.",
+   "body": "",
+   "image": "img/ag-2026.webp",
+   "logo": false,
+   "href": "contact.html#assemblee-generale"
+  },
+  {
+   "id": "n02",
+   "date": "2026-11-28",
+   "label": "Novembre 2026",
+   "tag": "Ateliers",
+   "title": "« Écrire le mouvement » : retour sur la restitution",
+   "text": "Le 5 décembre 2026, au marché de Noël de la Fondation Bompard, les sept participant·es de l’atelier ont présenté leurs portraits en costumes.",
+   "body": "",
+   "image": "img/atelier-bompard-restitution.webp",
+   "logo": false,
+   "href": "ateliers.html#fondation-bompard"
+  },
+  {
+   "id": "n03",
+   "date": "2026-11-10",
+   "label": "",
+   "tag": "Biennale #8",
+   "title": "Biennale Koltès #8 : du 12 au 27 novembre 2027",
+   "text": "Les dates de la prochaine édition sont fixées : du vendredi 12 au samedi 27 novembre 2027, à Metz et en Moselle.",
+   "body": "",
+   "image": "img/logo-quai-est-biennale-koltes.png",
+   "logo": true,
+   "href": "evenements.html#prochain"
+  },
+  {
+   "id": "n04",
+   "date": "2026-11-04",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Prix Koltès « Envie de futur » : l’appel à candidatures est ouvert",
+   "text": "Un appel de nouveaux récits aux jeunes autrices et auteurs de moins de 35 ans, sur le thème de l’utopie radicale. Dépôt des candidatures jusqu’au 31 janvier 2027.",
+   "body": "",
+   "image": "img/logo-quai-est-biennale-koltes.png",
+   "logo": true,
+   "href": "prix-koltes.html#edition-2027"
+  },
+  {
+   "id": "n05",
+   "date": "2026-06-27",
+   "label": "",
+   "tag": "Hommage",
+   "title": "Disparition de Richard Bance, président de Quai Est",
+   "text": "Journaliste au Républicain Lorrain pendant plus de quarante ans, il avait porté l’année Koltès de 2009 et présidé l’association. Il s’est éteint à 82 ans.",
+   "body": "",
+   "image": "img/logo-quai-est-biennale-koltes.png",
+   "logo": true,
+   "href": "contact.html#hommage"
+  },
+  {
+   "id": "n06",
+   "date": "2025-11-20",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "3e Prix Koltès : le marathon de lectures",
+   "text": "Quatre textes en finale, lus à voix haute dans les lieux partenaires de Metz puis à l’Espace Koltès, avec vote du public et remise des prix.",
+   "body": "",
+   "image": "img/marathon-4D8C.webp",
+   "logo": false,
+   "href": "prix-koltes.html#edition-2025"
+  },
+  {
+   "id": "n07",
+   "date": "2025-11-09",
+   "label": "",
+   "tag": "Biennale #7",
+   "title": "Le programme de la 7e Biennale est en ligne",
+   "text": "Spectacle musical d’ouverture, créations, lectures, concert de chants du monde, cinéma : tout le détail des dix rendez-vous de « Voyages ».",
+   "body": "",
+   "image": "img/prog25-1.webp",
+   "logo": false,
+   "href": "biennale-2025.html#programme"
+  },
+  {
+   "id": "n08",
+   "date": "2025-10-03",
+   "label": "",
+   "tag": "Biennale #7",
+   "title": "Du 14 au 28 novembre 2025 : Biennale Koltès #7",
+   "text": "Deux semaines de théâtre, de musique, de danse et de cinéma pour voyager dans l’univers de Koltès. Affiche et annonce de l’édition.",
+   "body": "",
+   "image": "img/aff-2025.webp",
+   "logo": false,
+   "href": "biennale-2025.html"
+  },
+  {
+   "id": "n09",
+   "date": "2023-12-27",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Prix Koltès #2 en quelques images",
+   "text": "Le second Prix évolue vers davantage d’accompagnement des jeunes auteurs : retour en images et en vidéo sur l’édition.",
+   "body": "",
+   "image": "img/ph/2023-10.webp",
+   "logo": false,
+   "href": "prix-2023.html#prix"
+  },
+  {
+   "id": "n10",
+   "date": "2023-12-17",
+   "label": "",
+   "tag": "Retour sur…",
+   "title": "C’était la 6e Biennale « Qui ? Koltès ! »",
+   "text": "De l’inauguration à l’Opéra-Théâtre à la soirée de clôture à Montigny-lès-Metz : l’édition 2023 en images.",
+   "body": "",
+   "image": "img/ph/2023-05.webp",
+   "logo": false,
+   "href": "prix-2023.html#galerie"
+  },
+  {
+   "id": "n11",
+   "date": "2023-11-16",
+   "label": "",
+   "tag": "Biennale #6",
+   "title": "6e Biennale : de nombreux artistes attendus",
+   "text": "Rendez-vous le vendredi 17 novembre 2023 à 20 h à l’Opéra-Théâtre de Metz pour l’inauguration.",
+   "body": "",
+   "image": "img/ph/2023-08.webp",
+   "logo": false,
+   "href": "prix-2023.html#programme"
+  },
+  {
+   "id": "n12",
+   "date": "2023-10-28",
+   "label": "",
+   "tag": "Biennale #6",
+   "title": "Programme complet de la 6e Biennale",
+   "text": "Soirée inaugurale, création Utopie\\Viande, marathon de lectures, Tabataba et soirée de clôture : le programme en cinq volets.",
+   "body": "",
+   "image": "img/aff-2023.webp",
+   "logo": false,
+   "href": "prix-2023.html#programme"
+  },
+  {
+   "id": "n13",
+   "date": "2022-09-05",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Prix Koltès #2 : l’appel à textes est lancé",
+   "text": "Deuxième édition du concours : cent jours pour écrire une fiction dramatique, avec dépôt des textes avant le 24 septembre 2022.",
+   "body": "",
+   "image": "img/prix-2022-papers.webp",
+   "logo": false,
+   "href": "prix-2023.html#prix"
+  },
+  {
+   "id": "n14",
+   "date": "2022-02-15",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Retour sur le Prix Koltès 2021, en chiffres",
+   "text": "100 jours pour écrire, 147 textes reçus, 9 lieux, 4 finalistes : le bilan de la première édition.",
+   "body": "",
+   "image": "img/prix-2021-visuel.webp",
+   "logo": false,
+   "href": "prix-2021.html#chiffres"
+  },
+  {
+   "id": "n15",
+   "date": "2021-11-21",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Résultats du Prix Bernard-Marie Koltès 2021",
+   "text": "Alexandre Horréard remporte le Prix du jury avec Utopie\\Viande ; le Prix du public est partagé avec Emmanuel Gavard (Les Endormis).",
+   "body": "",
+   "image": "img/prix-jury.webp",
+   "logo": false,
+   "href": "prix-2021.html#resultats"
+  },
+  {
+   "id": "n16",
+   "date": "2021-11-11",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Marathon de lectures : les 19 et 20 novembre 2021",
+   "text": "Quatre textes lus dans quatre lieux de Metz puis à l’Espace Koltès, avec un vote réservé aux spectateurs ayant entendu les quatre lectures.",
+   "body": "",
+   "image": "img/prix-public.webp",
+   "logo": false,
+   "href": "prix-2021.html#marathon"
+  },
+  {
+   "id": "n17",
+   "date": "2021-10-10",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Le jury du Prix se réunit à l’Espace Koltès",
+   "text": "Sous la présidence de François Koltès, le jury désigne les quatre textes finalistes le 7 octobre 2021.",
+   "body": "",
+   "image": "img/prix-2021.webp",
+   "logo": false,
+   "href": "prix-2021.html#jury"
+  },
+  {
+   "id": "n18",
+   "date": "2021-01-06",
+   "label": "",
+   "tag": "Prix Koltès",
+   "title": "Naissance du Prix Bernard-Marie Koltès « Prolonger le geste »",
+   "text": "Quai Est et l’Espace Bernard-Marie Koltès lancent un concours d’écriture dramatique pour soutenir les jeunes écritures contemporaines et francophones.",
+   "body": "",
+   "image": "img/prix-2021-visuel.webp",
+   "logo": false,
+   "href": "prix-koltes.html"
+  },
+  {
+   "id": "n19",
+   "date": "2019-03-06",
+   "label": "",
+   "tag": "Biennale 2019",
+   "title": "Programme du 27 mars au 6 avril 2019",
+   "text": "Second volet de la 4e Biennale : Roberto Zucco à l’Opéra-Théâtre, La Nuit juste avant les forêts, Dans la solitude des champs de coton, Moi Bernard…",
+   "body": "",
+   "image": "img/ph/2018-12.webp",
+   "logo": false,
+   "href": "biennale-2018.html#printemps"
+  },
+  {
+   "id": "n20",
+   "date": "2019-01-17",
+   "label": "",
+   "tag": "Biennale 2018",
+   "title": "4e Biennale : « Écritures de l’exil », du 13 au 17 novembre 2018",
+   "text": "Le programme complet et la rétrospective en images de l’édition 2018.",
+   "body": "",
+   "image": "img/aff-2018.webp",
+   "logo": false,
+   "href": "biennale-2018.html"
+  },
+  {
+   "id": "n21",
+   "date": "2017-11-01",
+   "label": "",
+   "tag": "Inter-biennale",
+   "title": "Inter-biennale 2017 : le théâtre québécois contemporain",
+   "text": "Deux spectacles de la compagnie Théâtre en Scène, une conférence-débat et une exposition photo à l’Hôtel de Ville de Metz.",
+   "body": "",
+   "image": "img/logo-quai-est-biennale-koltes.png",
+   "logo": true,
+   "href": "inter-biennale-2017.html"
+  },
+  {
+   "id": "n22",
+   "date": "2016-11-03",
+   "label": "",
+   "tag": "Biennale 2016",
+   "title": "3e Biennale « Hantises » : du 3 au 19 novembre 2016",
+   "text": "Colloque international, spectacle d’ouverture et La Nuit juste avant les forêts à l’Opéra-Théâtre de Metz.",
+   "body": "",
+   "image": "img/aff-2016.webp",
+   "logo": false,
+   "href": "biennale-2016.html"
+  }
+ ],
+ "events": [
+  {
+   "id": "e01",
+   "date": "2026-12-05",
+   "time": "15 h",
+   "title": "« Écrire le mouvement » — restitution de l’atelier",
+   "place": "Fondation Bompard, Novéant-sur-Moselle",
+   "text": "Les portraits en costumes ont été présentés au marché de Noël de la Fondation Bompard.",
+   "image": "img/atelier-bompard-restitution.webp",
+   "href": "ateliers.html#fondation-bompard"
+  }
+ ],
+ "photos": [
+  {
+   "id": "p001",
+   "src": "img/aff-2025.webp",
+   "thumb": "img/aff-2025.webp",
+   "ed": "2025",
+   "cat": "aff",
+   "alt": "Affiche de la 7e Biennale, « Voyages »",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p002",
+   "src": "img/ph/2023-01.webp",
+   "thumb": "img/ph/2023-01-t.webp",
+   "ed": "2023",
+   "cat": "pub",
+   "alt": "Soirée inaugurale à l’Opéra-Théâtre de Metz",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p003",
+   "src": "img/ph/2023-02.webp",
+   "thumb": "img/ph/2023-02-t.webp",
+   "ed": "2023",
+   "cat": "pub",
+   "alt": "Soirée inaugurale, vue de la scène",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p004",
+   "src": "img/ph/2023-03.webp",
+   "thumb": "img/ph/2023-03-t.webp",
+   "ed": "2023",
+   "cat": "pub",
+   "alt": "Rencontre-événement de la soirée inaugurale",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p005",
+   "src": "img/ph/2023-04.webp",
+   "thumb": "img/ph/2023-04-t.webp",
+   "ed": "2023",
+   "cat": "pub",
+   "alt": "Après la soirée inaugurale, autour d’une table",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p006",
+   "src": "img/ph/2023-05.webp",
+   "thumb": "img/ph/2023-05-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "« Tabataba », mise en scène de Stanislas Nordey (TNS)",
+   "credit": "© Jean-Louis Fernandez"
+  },
+  {
+   "id": "p007",
+   "src": "img/ph/2023-06.webp",
+   "thumb": "img/ph/2023-06-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "« Tabataba », mise en scène de Stanislas Nordey (TNS)",
+   "credit": "© Jean-Louis Fernandez"
+  },
+  {
+   "id": "p008",
+   "src": "img/ph/2023-07.webp",
+   "thumb": "img/ph/2023-07-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "« Tabataba », mise en scène de Stanislas Nordey (TNS)",
+   "credit": "© Jean-Louis Fernandez"
+  },
+  {
+   "id": "p009",
+   "src": "img/ph/2023-08.webp",
+   "thumb": "img/ph/2023-08-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Photographie de scène (Massimo Riggi, Roberto Zucco)",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p010",
+   "src": "img/ph/2023-09.webp",
+   "thumb": "img/ph/2023-09-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Sortie de chantier, 25 novembre 2023",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p011",
+   "src": "img/ph/2023-10.webp",
+   "thumb": "img/ph/2023-10-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Sortie de chantier, 25 novembre 2023",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p012",
+   "src": "img/ph/2023-11.webp",
+   "thumb": "img/ph/2023-11-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Sortie de chantier, 25 novembre 2023",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p013",
+   "src": "img/ph/2023-12.webp",
+   "thumb": "img/ph/2023-12-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Marathon de lectures au FRAC Lorraine",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p014",
+   "src": "img/ph/2023-13.webp",
+   "thumb": "img/ph/2023-13-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Marathon de lectures au FRAC Lorraine",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p015",
+   "src": "img/ph/2023-14.webp",
+   "thumb": "img/ph/2023-14-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Lecture au Centre Pompidou-Metz",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p016",
+   "src": "img/ph/2023-15.webp",
+   "thumb": "img/ph/2023-15-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Lecture au Centre Pompidou-Metz",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p017",
+   "src": "img/ph/2023-16.webp",
+   "thumb": "img/ph/2023-16-t.webp",
+   "ed": "2023",
+   "cat": "spec",
+   "alt": "Lecture mise en espace, marathon du Prix #2",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p018",
+   "src": "img/ph/2023-17.webp",
+   "thumb": "img/ph/2023-17-t.webp",
+   "ed": "2023",
+   "cat": "pub",
+   "alt": "Échanges autour du marathon de lectures",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p019",
+   "src": "img/ph/2023-18.webp",
+   "thumb": "img/ph/2023-18-t.webp",
+   "ed": "2023",
+   "cat": "pub",
+   "alt": "Soirée de clôture à Montigny-lès-Metz",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p020",
+   "src": "img/aff-2023.webp",
+   "thumb": "img/aff-2023.webp",
+   "ed": "2023",
+   "cat": "aff",
+   "alt": "Affiche de la 6e Biennale, « Qui ? Koltès ! »",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p021",
+   "src": "img/prix-2023.webp",
+   "thumb": "img/prix-2023.webp",
+   "ed": "2023",
+   "cat": "aff",
+   "alt": "Affiche du Prix Koltès #2",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p022",
+   "src": "img/ph/2021-01.webp",
+   "thumb": "img/ph/2021-01-t.webp",
+   "ed": "2021",
+   "cat": "jury",
+   "alt": "Le jury et l’équipe du Prix Koltès, 2021",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p023",
+   "src": "img/ph/2021-02.webp",
+   "thumb": "img/ph/2021-02-t.webp",
+   "ed": "2021",
+   "cat": "jury",
+   "alt": "Le jury du Prix Koltès, 2021",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p024",
+   "src": "img/ph/2021-03.webp",
+   "thumb": "img/ph/2021-03-t.webp",
+   "ed": "2021",
+   "cat": "jury",
+   "alt": "Prix Koltès 2021, remise des prix",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p025",
+   "src": "img/prix-2021.webp",
+   "thumb": "img/prix-2021.webp",
+   "ed": "2021",
+   "cat": "aff",
+   "alt": "Visuel du Prix Koltès 2021",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p026",
+   "src": "img/ph/2018-01.webp",
+   "thumb": "img/ph/2018-01-t.webp",
+   "ed": "2018",
+   "cat": "aff",
+   "alt": "La Biennale 2018 s’affiche place d’Armes à Metz",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p027",
+   "src": "img/ph/2018-02.webp",
+   "thumb": "img/ph/2018-02-t.webp",
+   "ed": "2018",
+   "cat": "pub",
+   "alt": "Accueil de la Biennale à l’Agora",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p028",
+   "src": "img/ph/2018-03.webp",
+   "thumb": "img/ph/2018-03-t.webp",
+   "ed": "2018",
+   "cat": "pub",
+   "alt": "La Biennale à l’Agora, de nuit",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p029",
+   "src": "img/ph/2018-04.webp",
+   "thumb": "img/ph/2018-04-t.webp",
+   "ed": "2018",
+   "cat": "pub",
+   "alt": "La Biennale à l’Agora",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p030",
+   "src": "img/ph/2018-05.webp",
+   "thumb": "img/ph/2018-05-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Lecture-spectacle « Allers-retours »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p031",
+   "src": "img/ph/2018-06.webp",
+   "thumb": "img/ph/2018-06-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Lecture-spectacle « Allers-retours »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p032",
+   "src": "img/ph/2018-07.webp",
+   "thumb": "img/ph/2018-07-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Lecture-spectacle « Allers-retours »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p033",
+   "src": "img/ph/2018-08.webp",
+   "thumb": "img/ph/2018-08-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Mise en voix d’extraits de « Dans la solitude des champs de coton »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p034",
+   "src": "img/ph/2018-09.webp",
+   "thumb": "img/ph/2018-09-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Mise en voix d’extraits de « Dans la solitude des champs de coton »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p035",
+   "src": "img/ph/2018-10.webp",
+   "thumb": "img/ph/2018-10-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Mise en voix d’extraits de « Dans la solitude des champs de coton »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p036",
+   "src": "img/ph/2018-11.webp",
+   "thumb": "img/ph/2018-11-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "« Passeport », lecture à deux voix et deux langues",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p037",
+   "src": "img/ph/2018-12.webp",
+   "thumb": "img/ph/2018-12-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "« Passeport », lecture à deux voix et deux langues",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p038",
+   "src": "img/ph/2018-13.webp",
+   "thumb": "img/ph/2018-13-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "« Passeport », lecture à deux voix et deux langues",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p039",
+   "src": "img/ph/2018-14.webp",
+   "thumb": "img/ph/2018-14-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "« Nos histoires », feuilleton à deux voix",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p040",
+   "src": "img/ph/2018-15.webp",
+   "thumb": "img/ph/2018-15-t.webp",
+   "ed": "2018",
+   "cat": "pub",
+   "alt": "« Nos histoires », feuilleton à deux voix",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p041",
+   "src": "img/ph/2018-16.webp",
+   "thumb": "img/ph/2018-16-t.webp",
+   "ed": "2018",
+   "cat": "pub",
+   "alt": "Lecture « Traverser l’autoroute »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p042",
+   "src": "img/ph/2018-17.webp",
+   "thumb": "img/ph/2018-17-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Lecture « Traverser l’autoroute »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p043",
+   "src": "img/ph/2018-18.webp",
+   "thumb": "img/ph/2018-18-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Lecture musicale avec contrebasse",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p044",
+   "src": "img/ph/2018-19.webp",
+   "thumb": "img/ph/2018-19-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Spectacle de clôture, novembre 2018",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p045",
+   "src": "img/ph/2018-20.webp",
+   "thumb": "img/ph/2018-20-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Spectacle de clôture, novembre 2018",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p046",
+   "src": "img/ph/2018-21.webp",
+   "thumb": "img/ph/2018-21-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Spectacle de clôture, novembre 2018",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p047",
+   "src": "img/ph/2018-22.webp",
+   "thumb": "img/ph/2018-22-t.webp",
+   "ed": "2018",
+   "cat": "spec",
+   "alt": "Installation performative « Murs » au musée de la Cour d’Or",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p048",
+   "src": "img/aff-2018.webp",
+   "thumb": "img/aff-2018.webp",
+   "ed": "2018",
+   "cat": "aff",
+   "alt": "Affiche de la 4e Biennale, « Écritures de l’exil »",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p049",
+   "src": "img/ph/2016-01.webp",
+   "thumb": "img/ph/2016-01-t.webp",
+   "ed": "2016",
+   "cat": "spec",
+   "alt": "Scène de spectacle, Biennale 2016",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p050",
+   "src": "img/ph/2016-02.webp",
+   "thumb": "img/ph/2016-02-t.webp",
+   "ed": "2016",
+   "cat": "spec",
+   "alt": "Scène de spectacle, Biennale 2016",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p051",
+   "src": "img/ph/2016-03.webp",
+   "thumb": "img/ph/2016-03-t.webp",
+   "ed": "2016",
+   "cat": "spec",
+   "alt": "Scène de spectacle, Biennale 2016",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p052",
+   "src": "img/aff-2016.webp",
+   "thumb": "img/aff-2016.webp",
+   "ed": "2016",
+   "cat": "aff",
+   "alt": "Affiche de la 3e Biennale, « Hantises »",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p053",
+   "src": "img/aff-2012.webp",
+   "thumb": "img/aff-2012.webp",
+   "ed": "2012",
+   "cat": "aff",
+   "alt": "Affiche de la Biennale 2012",
+   "credit": "Affiche · archives Quai Est"
+  },
+  {
+   "id": "p054",
+   "src": "img/ph/2009-01.webp",
+   "thumb": "img/ph/2009-01-t.webp",
+   "ed": "2009",
+   "cat": "aff",
+   "alt": "Affiche officielle de l’intégrale Koltès, 16-24 octobre 2009",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p055",
+   "src": "img/ph/2009-02.webp",
+   "thumb": "img/ph/2009-02-t.webp",
+   "ed": "2009",
+   "cat": "aff",
+   "alt": "Affiche d’exposition « 2009, l’année Koltès »",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p056",
+   "src": "img/ph/2009-03.webp",
+   "thumb": "img/ph/2009-03-t.webp",
+   "ed": "2009",
+   "cat": "aff",
+   "alt": "Panneaux de l’exposition, intégrale 2009",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p057",
+   "src": "img/ph/2009-04.webp",
+   "thumb": "img/ph/2009-04-t.webp",
+   "ed": "2009",
+   "cat": "aff",
+   "alt": "Vitrine de l’exposition, intégrale 2009",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p058",
+   "src": "img/ph/2009-05.webp",
+   "thumb": "img/ph/2009-05-t.webp",
+   "ed": "2009",
+   "cat": "pub",
+   "alt": "Séance de lecture autour d’une table, 2009",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p059",
+   "src": "img/ph/2009-06.webp",
+   "thumb": "img/ph/2009-06-t.webp",
+   "ed": "2009",
+   "cat": "pub",
+   "alt": "Le bus Koltès, Metz 2009",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p060",
+   "src": "img/ph/2009-07.webp",
+   "thumb": "img/ph/2009-07-t.webp",
+   "ed": "2009",
+   "cat": "pub",
+   "alt": "Inauguration devant le bus Koltès, 2009",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p061",
+   "src": "img/ph/2009-08.webp",
+   "thumb": "img/ph/2009-08-t.webp",
+   "ed": "2009",
+   "cat": "aff",
+   "alt": "L’Hôtel de Ville de Metz aux couleurs de l’intégrale",
+   "credit": "Archives Quai Est"
+  },
+  {
+   "id": "p062",
+   "src": "img/ph/2009-09.webp",
+   "thumb": "img/ph/2009-09-t.webp",
+   "ed": "2009",
+   "cat": "pub",
+   "alt": "Table ronde, intégrale Koltès 2009",
+   "credit": "Archives Quai Est"
+  }
+ ],
+ "pages": {}
+}

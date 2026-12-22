@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Fraunces:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -47,9 +47,9 @@
 <h2 style="font-size:2.2rem">Propriété intellectuelle</h2>
 <p>Les affiches, photographies et logos proviennent du site de l’association et restent la propriété de leurs auteurs ou de Quai Est. Les textes de présentation sont rédigés pour ce site. Les œuvres de Bernard-Marie Koltès (Éditions de Minuit) ne sont pas reproduites. Toute reproduction sans autorisation est interdite.</p>
 <h2 id="donnees" style="font-size:2.2rem">Données personnelles</h2>
-<p>Les formulaires de contact et de newsletter collectent les informations que vous saisissez (nom, courriel, message) pour répondre à votre demande ou vous envoyer la lettre d’information de l’association. Elles sont traitées via Netlify Forms et conservées le temps nécessaire. Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos données ou vous désinscrire en écrivant à <a href="mailto:quai.est.koltes@cojfa.net">quai.est.koltes@cojfa.net</a>.</p>
+<p>Les formulaires de contact et de newsletter collectent les informations que vous saisissez (nom, courriel, message) pour répondre à votre demande ou vous envoyer la lettre d’information de l’association. Elles sont enregistrées de façon sécurisée chez l’hébergeur du site (Netlify), consultables uniquement dans l’espace d’administration protégé de l’association, et conservées le temps nécessaire au traitement de votre demande. Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos données ou vous désinscrire en écrivant à <a href="mailto:quai.est.koltes@cojfa.net">quai.est.koltes@cojfa.net</a>.</p>
 <h2 id="cookies" style="font-size:2.2rem">Cookies et services tiers</h2>
-<p>Ce site ne dépose aucun cookie de suivi ni outil d’analyse. Il charge des polices depuis Google Fonts (votre adresse IP est alors transmise à Google). La carte OpenStreetMap n’est chargée que si vous cliquez sur « Afficher la carte ». Les liens vers Facebook et YouTube mènent à des sites tiers soumis à leurs propres règles.</p>
+<p>Ce site ne dépose aucun cookie de suivi ni outil d’analyse. Seul l’espace d’administration, réservé à l’association, utilise un cookie technique de connexion. Il charge des polices depuis Google Fonts (votre adresse IP est alors transmise à Google). La carte OpenStreetMap n’est chargée que si vous cliquez sur « Afficher la carte ». Les liens vers Facebook et YouTube mènent à des sites tiers soumis à leurs propres règles.</p>
 <h2 style="font-size:2.2rem">Accessibilité</h2>
 <p>Le site vise un haut niveau d’accessibilité : navigation au clavier, contrastes élevés, animations désactivées si votre système le demande. Signalez-nous toute difficulté via la page <a href="contact.html">Contact</a>.</p>
 </div></section></main>
@@ -65,16 +65,17 @@
       <div><h4>Explorer</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="actu.html">Actu</a></li><li><a href="koltes.html">B.-M. Koltès</a></li><li><a href="evenements.html">Évènements</a></li><li><a href="biennales.html">Biennales</a></li></ul></div>
       <div><h4>&nbsp;</h4><ul><li><a href="photos.html">Photothèque</a></li><li><a href="prix-koltes.html">Prix Koltès</a></li><li><a href="ateliers.html">Ateliers et animations</a></li><li><a href="recherches.html">Recherches et publications</a></li><li><a href="partenaires.html">Partenaires</a></li><li><a href="contact.html">Contact &amp; newsletter</a></li></ul></div>
       <div><h4>Coordonnées</h4>
-        <address style="font-style:normal">
+        <address data-live="address" style="font-style:normal">
           <strong>Association Quai Est</strong><br>Maison des associations<br>1, rue du Coëtlosquet<br>57000 Metz<br>
           <a href="mailto:quai.est.koltes@cojfa.net">quai.est.koltes@cojfa.net</a>
         </address>
         <ul style="margin-top:1rem"><li><a href="mentions.html">Mentions légales &amp; cookies</a></li></ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>© <span data-year>2026</span> Association Quai Est — Biennale Koltès. Tous droits réservés.</span><span>Refonte du site historique biennale-koltes.fr</span></div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Association Quai Est — Biennale Koltès. Tous droits réservés.</span><a class="admin-link" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Espace administration</a></div>
   </div>
 </footer>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/contenu.js?v=1" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </body>
 </html>
