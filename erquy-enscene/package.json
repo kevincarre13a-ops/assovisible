@@ -1,0 +1,10 @@
+{
+  "name": "erquy-en-scene",
+  "private": true,
+  "type": "module",
+  "description": "Site d'Erquy en Scène et son espace administrateur (Netlify Functions + Blobs).",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.9",
+    "@netlify/functions": "^7.1.1"
+  }
+}

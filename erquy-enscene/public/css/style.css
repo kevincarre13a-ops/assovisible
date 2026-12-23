@@ -70,7 +70,7 @@ body.clair .btn-or:hover{background:var(--rouge);color:#fff}
 .menu.ouvert a{font-size:1.15rem;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
 @media(min-width:1000px){.menu{display:flex}.burger{display:none}}
 main{padding-top:var(--header)}
-.ruban-maquette{background:#ffe9a8;color:#3a2a00;text-align:center;font-weight:700;font-size:.8rem;padding:3px 10px}
+
 
 /* Accueil : héro compact, rideau */
 .hero{position:relative;overflow:hidden;isolation:isolate;padding:16px 0}
@@ -113,7 +113,7 @@ body.clair .hero .affiche img{box-shadow:0 0 0 4px var(--grenat),0 14px 30px rgb
 
 /* Affiches de la saison */
 .affiches{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
-@media(min-width:1000px){.affiches.dix{grid-template-columns:repeat(10,1fr)}}
+@media(min-width:1000px){.affiches.dix{grid-template-columns:repeat(var(--n,10),1fr)}}
 .affiches.cinq{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 @media(min-width:900px){.affiches.cinq{grid-template-columns:repeat(5,1fr)}}
 .affiches a,.affiches button{display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:4px;overflow:hidden;transition:transform .25s,box-shadow .25s}
@@ -121,7 +121,7 @@ body.clair .hero .affiche img{box-shadow:0 0 0 4px var(--grenat),0 14px 30px rgb
 .affiches img{width:100%;aspect-ratio:617/861;object-fit:cover;background:#000}
 
 /* Frise */
-.frise{list-style:none;margin:0;padding:4px 0 2px;display:grid;grid-template-columns:repeat(10,minmax(96px,1fr));overflow-x:auto;position:relative;scrollbar-width:thin}
+.frise{list-style:none;margin:0;padding:4px 0 2px;display:grid;grid-template-columns:repeat(var(--n,10),minmax(96px,1fr));overflow-x:auto;position:relative;scrollbar-width:thin}
 .frise li{position:relative;padding:22px 6px 0;font-size:.85rem;line-height:1.25}
 .frise li::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--or)}
 .frise li::after{content:"";position:absolute;left:6px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--or);border:3px solid var(--fond)}
@@ -200,7 +200,7 @@ form textarea{min-height:120px;resize:vertical}
 .encadre-saison{background:var(--carte);border:1px solid var(--bord);border-radius:var(--rayon);padding:12px 16px}
 .encadre-saison h2{font-size:1.15rem}
 .saison-filigrane{position:relative;isolation:isolate}
-.saison-filigrane::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(15,61,94,.82),rgba(13,10,12,.92)),url('../img/plage-erquy.jpg') center/cover}
+.saison-filigrane::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(15,61,94,.82),rgba(13,10,12,.92)),var(--filigrane,none) center/cover}
 
 /* Pied de page compact */
 .site-footer{background:#080607;color:#e9dfcd;border-top:3px solid var(--grenat);padding:22px 0 12px;font-size:.88rem;--titres:#d9b66b;--lien:#f0dca8}
@@ -236,3 +236,18 @@ form textarea{min-height:120px;resize:vertical}
 }
 #bande-annonce .ba-cadre{position:absolute;inset:60px 4vw 4vh;display:grid;place-items:center}
 #bande-annonce iframe{width:min(1100px,100%);aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+
+/* Contenus gérés depuis l'espace administrateur */
+.resa .btn{margin-left:6px;min-height:38px;padding:5px 16px}
+.boutons{display:flex;flex-wrap:wrap;gap:10px}
+.hero-vide{padding:46px 0}
+.hero.net .fond{filter:none;inset:0}
+.annonce{background:#f0dca8;color:#2a1a05;font-weight:700;text-align:center;padding:10px 0}
+.ruban-apercu{background:#1f6fa8;color:#fff;text-align:center;font-size:.95rem;padding:8px 12px}
+.affiches a,.affiches button{position:relative}
+.bandeau-statut{position:absolute;left:0;right:0;top:42%;background:rgba(192,50,44,.94);color:#fff;font:700 .95rem var(--corps);text-align:center;padding:5px 2px}
+.frise .statut{display:block;font-style:normal;font-weight:700;color:#ffb4a8}
+.recit p:last-child{margin-bottom:0}
+.photo-groupe{max-height:560px;object-fit:cover;margin-bottom:12px}
+.pied-bas .lien-admin{color:#d8cdbb;text-decoration:none;padding:4px 0}
+.pied-bas .lien-admin:hover{color:#fff;text-decoration:underline}

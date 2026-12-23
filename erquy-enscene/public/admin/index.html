@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace administrateur | Erquy en Scène</title>
+<link rel="icon" href="/img/logo-hd.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body>
+<a class="saut" href="#app">Aller au contenu</a>
+<header class="entete" id="entete" hidden>
+  <div class="large">
+    <a class="marque" href="#menu"><img src="/img/logo-hd.jpg" alt="Erquy en Scène" width="720" height="343"><span>Espace administrateur</span></a>
+    <div class="entete-boutons">
+      <a class="b b-tete" href="/" target="_blank" rel="noopener">Voir le site</a>
+      <button type="button" class="b b-tete" id="deconnexion">Se déconnecter</button>
+    </div>
+  </div>
+</header>
+<div id="publication" class="publication" role="region" aria-label="Mise en ligne" hidden></div>
+<main id="principal">
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+  <div id="app" tabindex="-1"><p class="attente">Chargement…</p></div>
+</main>
+<dialog id="boite" class="boite" aria-labelledby="boite-titre"></dialog>
+<noscript><p style="padding:30px;font:20px sans-serif">Cet espace a besoin de JavaScript. Merci de l'activer dans votre navigateur.</p></noscript>
+<script src="/admin/admin.js?v=1"></script>
+</body>
+</html>

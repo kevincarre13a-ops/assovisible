@@ -160,3 +160,20 @@ document.querySelectorAll('.photo-teaser[data-yt]').forEach(function (b) {
   dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === cadre) fermer(); });
   dlg.addEventListener('close', function () { cadre.innerHTML = ''; });
 })();
+
+/* Fréquentation : sans cookie, jamais dans l'aperçu privé */
+(function () {
+  var page = document.body.getAttribute('data-page');
+  if (!page || document.body.hasAttribute('data-apercu')) return;
+  var envoyer = function (type) {
+    try {
+      var corps = JSON.stringify({ page: page, type: type });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/visites', corps);
+      else fetch('/api/visites', { method: 'POST', body: corps, keepalive: true });
+    } catch (e) { /* la mesure ne doit jamais gêner la visite */ }
+  };
+  envoyer('vue');
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.btn-resa')) envoyer('reservation');
+  });
+})();
