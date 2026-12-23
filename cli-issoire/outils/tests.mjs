@@ -80,6 +80,8 @@ ok('photo encore là avant mise en ligne', (await api('GET', photo)).s === 200);
 await api('POST', '/api/publier');
 ok('photo supprimée ensuite', (await api('GET', photo)).s === 404 && (await api('GET', photo + '-m')).s === 404);
 
+ok('rubrique d’origine non stockée', !('galerie' in JSON.parse(magasins.get('cli-contenu').get('publie').d).sections));
+
 // 6. Refus avec message clair
 const refus = async (sec, f) => { const c = (await api('GET', '/api/contenu')).j; const v = c.sections[sec]; f(v); const q = await api('PUT', '/api/contenu/' + sec, { version: c.versions[sec] || '', valeur: v }); return q.s === 400 && q.j.erreur; };
 ok('email', await refus('coordonnees', (v) => { v.email = 'abc'; })); ok('téléphone', await refus('coordonnees', (v) => { v.telephone = 'abc'; }));

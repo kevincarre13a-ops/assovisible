@@ -1,0 +1,40 @@
+// Essai sur le site en ligne. Ajoute une actualité et une photo de test, vérifie, puis remet le site comme avant.
+// CLI_MDP=... CLI_ID=... node outils/e2e-live.mjs https://cli-issoire.netlify.app
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const { chromium, devices } = createRequire('/')('playwright');
+const B = process.argv[2], titre = 'ESSAI TECHNIQUE ' + Date.now();
+const nav = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
+const { defaultBrowserType, ...tel } = devices['iPhone 13'];
+const ctx = await nav.newContext({ ...tel, locale: 'fr-FR', reducedMotion: 'reduce' }), page = await ctx.newPage(), v = await (await nav.newContext()).newPage();
+page.setDefaultTimeout(20000);
+let rate = 0; const ok = (n, c) => { console.log((c ? '✅ ' : '❌ ') + n); if (!c) rate++; };
+page.on('pageerror', (e) => ok('erreur JS ' + e.message, false));
+page.on('console', (m) => { if (m.type() === 'error' && !/40[19]/.test(m.text())) ok('console ' + m.text(), false); });
+const pub = async (p) => { await v.goto(B + p); return v.content(); };
+const publier = async () => { await page.locator('#publier').click(); await page.locator('.boite .bouton--publier').click(); await page.getByText('C’est en ligne').waitFor(); return (await page.locator('.message').textContent()).includes('voient maintenant'); };
+await page.goto(B + '/'); await page.locator('.footer-admin').click();
+await page.fill('#identifiant', process.env.CLI_ID); await page.fill('#motdepasse', process.env.CLI_MDP); await page.getByRole('button', { name: 'Entrer' }).click();
+await page.getByText('Que voulez-vous modifier').waitFor(); ok('connexion depuis le pied de page', true);
+const etat = () => page.evaluate(() => fetch('/api/contenu', { headers: { 'x-cli': '1' } }).then((r) => r.json()));
+const avant = await etat(); ok('rien en attente au départ', avant.enAttente.length === 0);
+if (rate) process.exit(1);
+await pub('/actualites.html');
+await page.evaluate(() => { location.hash = '#/actualites/nouvelle'; });
+await page.getByLabel(/Activité concernée/).selectOption('vie-du-club'); await page.getByLabel(/^Titre/).first().fill(titre); await page.getByLabel(/^Texte( \*)?$/).first().fill('Essai.');
+const G = new URL('../public/img/galerie/', import.meta.url).pathname;
+await page.locator('input[type=file]').first().setInputFiles(G + fs.readdirSync(G).filter((f) => !/-m/.test(f))[0]); await page.getByText('Nouvelle photo prête').waitFor(); ok('envoi de photo', true);
+await page.locator('.enregistrer .bouton--vert').click(); await page.locator('.message--ok').waitFor(); ok('brouillon enregistré', true);
+ok('invisible du public', !(await pub('/actualites.html')).includes(titre));
+const ap = await ctx.newPage(); await ap.goto(B + '/apercu/actualites.html'); ok('aperçu privé', (await ap.content()).includes(titre)); await ap.close();
+ok('aperçu fermé au public', !(await pub('/apercu/actualites.html')).includes(titre));
+ok('mise en ligne immédiate', await publier());
+let t = Date.now(), vu = false; while (!vu && Date.now() - t < 20000) { vu = (await pub('/actualites.html')).includes(titre); if (!vu) await v.waitForTimeout(1000); } ok('visible du public après ' + Math.round((Date.now() - t) / 100) / 10 + ' s', vu);
+const src = await v.locator('.news-card__photo img').first().getAttribute('src'); ok('photo servie', (await v.request.get(B + src)).headers()['content-type'] === 'image/jpeg');
+await v.waitForTimeout(6000);
+// remise en état
+await page.evaluate(() => { location.hash = '#/actualites'; }); await page.locator('.ligne', { hasText: titre }).getByRole('link').click(); await page.getByRole('button', { name: 'Supprimer cette actualité' }).click(); await page.locator('.boite .bouton').last().click(); await page.getByText('C’est supprimé').waitFor(); await publier();
+t = Date.now(); while (vu && Date.now() - t < 20000) { vu = (await pub('/actualites.html')).includes(titre); if (vu) await v.waitForTimeout(1000); } ok('essai retiré du site', !vu);
+ok('photo effacée du serveur', (await v.request.get(B + src + '?x=1')).status() === 404);
+const apres = await etat(); ok('contenu identique à avant', JSON.stringify(apres.sections) === JSON.stringify(avant.sections) && !apres.enAttente.length);
+await nav.close(); process.exit(rate ? 1 : 0);

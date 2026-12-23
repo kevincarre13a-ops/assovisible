@@ -11,7 +11,7 @@ html { font-size: 19px; -webkit-text-size-adjust: 100%; scroll-padding-top: 20px
 body { margin: 0; background: var(--fond); color: var(--encre); font: 1rem/1.55 "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif; overflow-wrap: break-word; }
 h1, h2, h3, legend { font-family: "Nunito", "Trebuchet MS", sans-serif; font-weight: 900; color: var(--nuit); line-height: 1.2; margin: 0 0 .5em; }
 h1 { font-size: 1.85rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1.12rem; }
-h1:focus, main:focus { outline: none; }
+h1:focus, main:focus { outline: none !important; box-shadow: none !important; }
 p { margin: 0 0 1em; } img { max-width: 100%; display: block; } a { color: var(--bleu-f); }
 :focus-visible { outline: 4px solid var(--jaune); outline-offset: 2px; box-shadow: 0 0 0 2px var(--nuit); }
 .saut { position: absolute; left: -9999px; } .saut:focus { left: 10px; top: 10px; z-index: 50; background: #fff; padding: 12px; }
@@ -84,7 +84,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 26px 20px 90px; }
 .photo-carte { background: #fff; border: 2px solid var(--ligne); border-radius: var(--rayon); overflow: hidden; display: flex; flex-direction: column; }
 .photo-carte > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #E9EEF4; }
 .photo-carte__texte { padding: 10px 12px; flex: 1; font-size: .92rem; } .photo-carte__texte strong { display: block; color: var(--nuit); }
-.photo-carte__actions { padding: 0 12px 12px; display: flex; gap: 6px; flex-wrap: wrap; } .photo-carte__actions .bouton:first-child { flex: 1; }
+.photo-carte__actions { padding: 0 12px 12px; display: flex; gap: 6px; flex-wrap: wrap; } .photo-carte__actions .bouton { padding-inline: .5em; } .photo-carte__actions .bouton:first-child { flex: 1; white-space: nowrap; }
 
 /* formulaires */
 .carte { background: #fff; border: 2px solid var(--ligne); border-radius: var(--rayon); padding: 24px; box-shadow: var(--ombre); }
