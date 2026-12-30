@@ -10,8 +10,10 @@
   };
 
   /* ---------- Données ---------- */
+  // Espaces insécables : évite un « ! » ou un « » » seul en début de ligne
+  const nbsp = (s) => s.replace(/ ([»!?;:])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   const cache = {};
-  const getJSON = (name) => (cache[name] ||= fetch(`data/${name}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(name); return r.json(); }));
+  const getJSON = (name) => (cache[name] ||= fetch(`data/${name}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(name); return r.text(); }).then((t) => JSON.parse(t, (k, v) => (typeof v === 'string' ? nbsp(v) : v))));
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const parseDate = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
@@ -44,7 +46,20 @@
       nav.classList.toggle('is-open', open); document.body.classList.toggle('nav-open', open);
     };
     burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a:not([data-sub-toggle])')) setOpen(false); });
+    // Sous-menus : le clic sur l'onglet déroule la liste au lieu de changer de page
+    const subs = $$('[data-sub-toggle]', nav);
+    const setSub = (t, open) => { t.setAttribute('aria-expanded', String(open)); t.parentElement.classList.toggle('is-open', open); };
+    subs.forEach((t) => {
+      t.setAttribute('role', 'button'); t.setAttribute('aria-controls', t.dataset.subToggle); setSub(t, false);
+      const toggle = (e) => { e.preventDefault(); setSub(t, t.getAttribute('aria-expanded') !== 'true'); };
+      t.addEventListener('click', toggle);
+      t.addEventListener('keydown', (e) => { if (e.key === ' ') toggle(e); });
+      t.parentElement.addEventListener('focusout', (e) => { if (e.relatedTarget && !t.parentElement.contains(e.relatedTarget)) setSub(t, false); });
+      t.nextElementSibling.addEventListener('click', () => setSub(t, false));
+    });
+    document.addEventListener('click', (e) => subs.forEach((t) => { if (!t.parentElement.contains(e.target)) setSub(t, false); }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') subs.forEach((t) => { if (t.getAttribute('aria-expanded') === 'true') { setSub(t, false); t.focus(); e.stopImmediatePropagation(); } }); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); burger.focus(); } });
     window.matchMedia('(min-width: 1121px)').addEventListener('change', () => setOpen(false));
   }
@@ -157,7 +172,7 @@
     return `<article class="event-card ev-${e.type}${isNext ? ' is-next' : ''}" id="${e.id}">
       <div class="event-date"><span class="dw">${fmt(d, { weekday: 'short' }).replace('.', '')}</span><span class="d">${d.getDate()}</span><span class="m">${fmt(d, { month: 'short' }).replace('.', '')}${d.getFullYear() !== today.getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : ''}</span></div>
       <div class="event-body"><span class="event-type">${TYPES[e.type] || 'Rendez-vous'}</span>${isNext ? '<span class="badge-next">Prochain RDV</span>' : ''}${e.ongoing && e.fin ? '<span class="badge-next">En cours</span>' : ''}
-        <h3>${esc(e.titre)}</h3><p>${esc(meta)}</p>${e.description ? `<p>${esc(e.description)}</p>` : ''}${e.affiche ? `<p class="event-links"><a href="${esc(e.affiche)}" data-lightbox data-caption="${esc(e.titre)}"${e.affichePdf ? ` data-pdf="${esc(e.affichePdf)}"` : ''}>Voir l'affiche</a>${e.affichePdf ? ` · <a href="${esc(e.affichePdf)}" download>Télécharger l'affiche (PDF)</a>` : ` · <a href="${esc(e.affiche)}" download>Télécharger l'affiche</a>`}</p>` : ''}</div></article>`;
+        <h3>${esc(e.titre)}</h3><p>${esc(meta)}</p>${e.description ? `<p>${esc(e.description)}</p>` : ''}${e.points ? `<ul class="event-points">${e.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${e.lien ? `<p class="event-links"><a href="${esc(e.lien.url)}">${esc(e.lien.texte)}</a></p>` : ''}${e.affiche ? `<p class="event-links"><a href="${esc(e.affiche)}" data-lightbox data-caption="${esc(e.titre)}"${e.affichePdf ? ` data-pdf="${esc(e.affichePdf)}"` : ''}>Voir l'affiche</a>${e.affichePdf ? ` · <a href="${esc(e.affichePdf)}" download>Télécharger l'affiche (PDF)</a>` : ` · <a href="${esc(e.affiche)}" download>Télécharger l'affiche</a>`}</p>` : ''}</div></article>`;
   };
 
   /* Liste « À venir » + archives */
@@ -220,12 +235,16 @@
     const track = $('.t-track', tBox), dots = $('.t-dots', tBox), bar = $('.t-progress span', tBox);
     track.innerHTML = list.map((t, i) => `<div class="t-slide" role="group" aria-roledescription="témoignage" aria-label="${i + 1} sur ${list.length}"${i ? ' aria-hidden="true"' : ''}><blockquote>${esc(t.texte)}</blockquote>
       <div class="t-author"><span class="t-avatar" aria-hidden="true">${esc(t.prenom.charAt(0))}</span><div><strong>${esc(t.prenom)}</strong><span>${esc([t.qualite, t.contexte].filter(Boolean).join(', '))}</span></div></div></div>`).join('');
-    dots.innerHTML = list.map((t, i) => `<button type="button" class="t-dot" aria-label="Témoignage ${i + 1} : ${esc(t.prenom)}"${i ? '' : ' aria-current="true"'}></button>`).join('');
+    // Au-delà de 12 témoignages, un compteur remplace les points
+    const many = list.length > 12;
+    if (many) { dots.classList.add('t-dots--count'); dots.textContent = `1 / ${list.length}`; }
+    else dots.innerHTML = list.map((t, i) => `<button type="button" class="t-dot" aria-label="Témoignage ${i + 1} : ${esc(t.prenom)}"${i ? '' : ' aria-current="true"'}></button>`).join('');
     let i = 0, timer = null, paused = false; const DELAY = 7000;
     const go = (n) => {
       i = (n + list.length) % list.length;
       track.style.transform = `translateX(-${i * 100}%)`;
       $$('.t-slide', track).forEach((s, k) => s.setAttribute('aria-hidden', String(k !== i)));
+      if (many) dots.textContent = `${i + 1} / ${list.length}`;
       $$('.t-dot', dots).forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
       restart();
     };
@@ -314,7 +333,7 @@
   /* ---------- Galerie ---------- */
   const gal = $('[data-galerie]');
   if (gal) getJSON('galerie').then(({ photos }) => {
-    const CATS = { permanences: ['Permanences', '#E6F1F7'], animations: ['Animations', '#FBE3E1'], 'grands-jeux': ['Grands jeux en bois', '#FDEBD3'], collecte: ['Collecte', '#EEF5DC'], monde: ['Dans le monde', '#EAF3F7'] };
+    const CATS = { permanences: ['Permanences', '#E6F1F7'], animations: ['Animations', '#FBE3E1'], 'grands-jeux': ['Grands jeux en bois', '#FDEBD3'], collecte: ['Collecte', '#EEF5DC'], monde: ['Dans le monde', '#EAF3F7'], rallyes: ['Les Rallyes Escape Game', '#FBE3E1'] };
     const ARS = ['1', '4/5', '4/3', '3/4', '1', '5/4'];
     let html = photos.map((p, i) => `<a class="m-item reveal" data-cat="${esc(p.categorie)}" href="${esc(p.src)}" data-lightbox="galerie" data-caption="${esc(p.legende || p.alt || '')}"><img src="${esc(p.vignette || p.src)}" alt="${esc(p.alt || '')}"${p.largeur ? ` width="${p.largeur}" height="${p.hauteur}"` : ''} loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></a>`).join('');
     const cats = Object.keys(CATS); const have = new Set(photos.map((p) => p.categorie));
@@ -327,6 +346,8 @@
       $$('.m-item', gal).forEach((it) => it.classList.toggle('is-hidden', f !== 'tout' && it.dataset.cat !== f));
       $$('.m-item', gal).forEach((it) => { if (!it.classList.contains('is-hidden')) it.classList.add('is-in'); });
     }));
+    const wanted = new URLSearchParams(location.search).get('filtre');
+    if (wanted && CATS[wanted]) $(`[data-filter="${wanted}"]`)?.click();
   }).catch(() => {});
 
   /* ---------- Affiches (vignettes cliquables) ---------- */

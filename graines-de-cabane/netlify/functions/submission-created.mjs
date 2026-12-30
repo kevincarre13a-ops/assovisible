@@ -16,7 +16,7 @@ const FORMS = {
 const SUJETS = {
   devis: 'Devis animation', location: 'Location de jeux', adhesion: 'Adhésion', don: 'Don de jeux',
   'point-de-recolte': 'Devenir point de récolte', ambassadeur: 'Devenir ambassadeur',
-  benevolat: 'Bénévolat', temoignage: 'Témoignage', autre: 'Autre'
+  benevolat: 'Bénévolat', temoignage: 'Témoignage', gouter: 'Réservation du goûter du 27 février', autre: 'Autre'
 };
 
 const LABELS = {

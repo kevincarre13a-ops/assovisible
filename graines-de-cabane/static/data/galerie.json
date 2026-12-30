@@ -1,5 +1,5 @@
 {
-  "_aide": "Photos de la galerie. 'categorie' parmi : permanences, animations, grands-jeux, collecte, monde. Déposez les fichiers dans images/galerie/.",
+  "_aide": "Photos de la galerie. 'categorie' parmi : permanences, animations, grands-jeux, collecte, monde, rallyes. Déposez les fichiers dans images/galerie/.",
   "photos": [
     {
       "src": "images/galerie/animation-corridor-terrasse.jpg",
@@ -224,6 +224,238 @@
       "vignette": "images/galerie/vignettes/monde-ecole-jeu-de-plateau.webp",
       "largeur": 600,
       "hauteur": 451
+    },
+    {
+      "src": "images/galerie/rallye-marianne-et-coffre.jpg",
+      "alt": "Marianne veille sur le coffre dont il faut retrouver le code",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-marianne-et-coffre.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-adultes-puzzle.jpg",
+      "alt": "Des adultes cherchent ensemble la solution d'une énigme",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-adultes-puzzle.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-eleves-en-equipe.jpg",
+      "alt": "Une équipe d'élèves reconstitue un tableau en puzzle",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-eleves-en-equipe.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-table-symboles.jpg",
+      "alt": "Les symboles de la République à associer, sous le regard de Marianne",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-table-symboles.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-cryptex.jpg",
+      "alt": "Un cryptex à ouvrir pour avancer dans le jeu",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-cryptex.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-bonnets-phrygiens.jpg",
+      "alt": "Bonnets phrygiens et écharpes tricolores pour entrer dans le jeu",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-bonnets-phrygiens.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-message-a-dechiffrer.jpg",
+      "alt": "Un message à déchiffrer en équipe",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-message-a-dechiffrer.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-echarpes-tricolores.jpg",
+      "alt": "Les joueurs portent l'écharpe tricolore",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-echarpes-tricolores.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-jaures-et-les-cles.jpg",
+      "alt": "Le buste de Jean Jaurès et les clés de l'énigme",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-jaures-et-les-cles.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-clefs-de-la-republique.jpg",
+      "alt": "Un alphabet de symboles pour décoder les messages",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-clefs-de-la-republique.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-cartes-symboles.jpg",
+      "alt": "Les cartes des symboles de la République",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-cartes-symboles.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-lecture-jean-jaures.jpg",
+      "alt": "Pause lecture avec Jean Jaurès",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-lecture-jean-jaures.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-salle-du-rallye.jpg",
+      "alt": "Le décor du rallye, prêt à accueillir les joueurs",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-salle-du-rallye.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-puzzle-liberte.jpg",
+      "alt": "La Liberté guidant le peuple, pièce après pièce",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-puzzle-liberte.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-marseillaise.jpg",
+      "alt": "Retrouver les mots de La Marseillaise",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-marseillaise.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-portraits-presidents.jpg",
+      "alt": "Reconnaître les présidents de la République",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-portraits-presidents.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-laicite-jeu-d-enfant.jpg",
+      "alt": "Les cartes du jeu « La laïcité, un jeu d'enfant »",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-laicite-jeu-d-enfant.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-enigme-au-sol.jpg",
+      "alt": "Toute l'équipe penchée sur la même énigme",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-enigme-au-sol.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-livres-et-cartes.jpg",
+      "alt": "Livres, cartes et documents à explorer",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-livres-et-cartes.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-bandes-dessinees.jpg",
+      "alt": "Des livres pour remonter l'histoire de la République",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-bandes-dessinees.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-declaration-des-droits.jpg",
+      "alt": "Observer la Déclaration des droits de l'homme et du citoyen",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-declaration-des-droits.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-elus-d-un-jour.jpg",
+      "alt": "Élus d'un jour, écharpe à l'épaule",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-elus-d-un-jour.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-adultes-reconstitution.jpg",
+      "alt": "Reconstituer une image à plusieurs",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-adultes-reconstitution.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-elus-de-la-republique.jpg",
+      "alt": "Maires, députés, adjoints : qui fait quoi ?",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-elus-de-la-republique.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-boite-de-jeu.jpg",
+      "alt": "La boîte du jeu, une écharpe et un bonnet phrygien",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-boite-de-jeu.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-marianne-drapeau.jpg",
+      "alt": "Marianne et le drapeau tricolore",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-marianne-drapeau.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-bureau-du-maire.jpg",
+      "alt": "Jean Jaurès dans le bureau du maire",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-bureau-du-maire.webp",
+      "largeur": 600,
+      "hauteur": 450
+    },
+    {
+      "src": "images/galerie/rallye-puzzle-en-cours.jpg",
+      "alt": "Le puzzle prend forme",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-puzzle-en-cours.webp",
+      "largeur": 600,
+      "hauteur": 800
+    },
+    {
+      "src": "images/galerie/rallye-exposition-laicite.jpg",
+      "alt": "L'exposition sur la laïcité qui accompagne le rallye",
+      "categorie": "rallyes",
+      "vignette": "images/galerie/vignettes/rallye-exposition-laicite.webp",
+      "largeur": 600,
+      "hauteur": 800
     }
   ]
 }

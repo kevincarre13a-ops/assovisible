@@ -126,7 +126,19 @@
     {
       "date": "2027-02-27",
       "titre": "Journée jeux, bilan du défi 300 kg et lancement du 1er semi-marathon des jeux de Tyrosse !",
-      "type": "evenement"
+      "type": "evenement",
+      "horaires": "10h à 16h",
+      "points": [
+        "La participation de jeunes étudiants en BAC PRO SAPAT du lycée de Saubrigues",
+        "Les défis et les jeux du jour, avec des lots surprises à remporter",
+        "La tombola de la rentrée et de nombreux lots à gagner grâce aux commerçants de Tyrosse",
+        "Le RDV de 15h30 : découverte du nombre de kg de jeux collectés pour le 1er défi landais « 300 kg de jeux collectés »",
+        "Un goûter offert par l'association Graines de Cabane aux enfants venus jouer (sur réservation, en précisant le nombre d'enfants)"
+      ],
+      "lien": {
+        "texte": "Réserver le goûter",
+        "url": "contact.html?sujet=gouter"
+      }
     },
     {
       "date": "2027-03-05",

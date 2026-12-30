@@ -1,11 +1,25 @@
 {
-  "_aide": "Témoignages affichés dans le carrousel de l'accueil, dans l'ordre.",
+  "_aide": "Témoignages affichés dans le carrousel de l'accueil, dans l'ordre. Avec \"rallye\": true, le témoignage apparaît aussi sur la page Rallyes et Escape Game.",
   "temoignages": [
+    {
+      "prenom": "Patrick Penacq",
+      "qualite": "professeur et élu",
+      "contexte": "Saint-Vincent-de-Tyrosse, Landes, 15 décembre 2026",
+      "texte": "Excellent, ludique et instructif !",
+      "rallye": true
+    },
     {
       "prenom": "Justine",
       "qualite": "maman",
       "contexte": "Tyrosse, septembre 2026",
       "texte": "Un vrai moment de complicité avec mon enfant ! On est venus pour jouer, on est repartis avec le sourire et l'envie de revenir. C'est tellement agréable de partager un moment simple, sans écran et sans pression."
+    },
+    {
+      "prenom": "Hervé Pallas",
+      "qualite": "DGS",
+      "contexte": "Saint-Vincent-de-Tyrosse, Landes, 15 décembre 2026",
+      "texte": "Merci beaucoup pour la diffusion de ce principe essentiel au vivre ensemble en harmonie. L'aspect ludique permet de rendre la laïcité accessible à tous : BRAVO !",
+      "rallye": true
     },
     {
       "prenom": "Louis",
@@ -14,10 +28,24 @@
       "texte": "J'adore venir jouer avec les autres ! On découvre des jeux qu'on ne connaissait pas, on relève des défis et parfois on gagne tous ensemble. C'est quand la prochaine animation ?"
     },
     {
+      "prenom": "Murielle Blaizot",
+      "qualite": "professeure CM2, école des Arènes",
+      "contexte": "Saint-Vincent-de-Tyrosse, Landes, 15 décembre 2026",
+      "texte": "Un vrai moment de partage. Des élèves actifs !! Enthousiastes !! Merci beaucoup !",
+      "rallye": true
+    },
+    {
       "prenom": "Louise",
       "qualite": "grand-mère de Lilian, 7 ans, et Lili, 9 ans",
       "contexte": "Noëls insolites de Carpentras, 2024",
       "texte": "Ce que j'aime chez Graines de Cabane, c'est cette capacité à réunir les générations autour d'une même table. Peu importe l'âge, on joue, on échange, on rit… et on crée de jolis souvenirs ensemble."
+    },
+    {
+      "prenom": "Lydie Moreau",
+      "qualite": "collège Jean-Claude Sescousse",
+      "contexte": "Saint-Vincent-de-Tyrosse, Landes, 14 décembre 2026",
+      "texte": "Un moment très convivial et engageant pour les élèves. Bravo pour les épreuves attractives et enrichissantes. Personne ne reste sur le côté de la laïcité.",
+      "rallye": true
     },
     {
       "prenom": "Diana",
@@ -26,10 +54,24 @@
       "texte": "Les animations de Graines de Cabane sont de véritables supports pour apprendre autrement. Les jeunes développent leur coopération, leur créativité et leur capacité à agir et construire ensemble, tout en prenant énormément de plaisir."
     },
     {
+      "prenom": "École de la Lande",
+      "qualite": "",
+      "contexte": "Saint-Vincent-de-Tyrosse, Landes, 14 décembre 2026",
+      "texte": "Un très beau moment rondement mené. Bravo et merci car les enfants ont vécu ce rallye « laïcité » avec beaucoup d'enthousiasme. C'était riche et beau à voir ! Ils ont forcément appris et ils ont aimé apprendre ! Et moi aussi.",
+      "rallye": true
+    },
+    {
       "prenom": "Sylvie",
       "qualite": "bénévole depuis 2020",
       "contexte": "",
       "texte": "Ici, chaque jeu a une histoire et peut en commencer une nouvelle ailleurs. Participer à cette aventure, c'est donner un peu de son temps pour faire beaucoup de place au partage, à la solidarité et au plaisir de faire ensemble tout en se sentant utile."
+    },
+    {
+      "prenom": "Maxence",
+      "qualite": "10 ans",
+      "contexte": "12 décembre 2026",
+      "texte": "Merci pour cet escape game, j'ai ADORÉ ! C'est assez dommage que ce soit si court, mais les activités de logique et tout étaient géniales. Merci pour la leçon d'histoire (même si, de base, je n'aime pas ça !). ENCORE MERCI !",
+      "rallye": true
     },
     {
       "prenom": "Marie-Jo",
@@ -38,10 +80,24 @@
       "texte": "Nous avons été séduits par une association qui transforme une idée simple en véritable projet de territoire. Graines de Cabane donne une seconde vie aux jeux tout en créant du lien social : une initiative concrète, généreuse et porteuse de sens."
     },
     {
+      "prenom": "Jeune garçon",
+      "qualite": "10 ans",
+      "contexte": "12 décembre 2026",
+      "texte": "J'ai trouvé l'activité très cool, merci ! J'ai trouvé l'escape game sur l'histoire de la France génial.",
+      "rallye": true
+    },
+    {
       "prenom": "Vincent",
       "qualite": "donateur",
       "contexte": "2024",
       "texte": "Je ne savais pas quoi faire de tous ces jeux qui dormaient dans nos placards. Savoir qu'ils vont être vérifiés, complétés et retrouver de nouveaux joueurs plutôt que finir à la poubelle, c'est une belle satisfaction."
+    },
+    {
+      "prenom": "Caroline Lovera",
+      "qualite": "professeure CM1/CM2",
+      "contexte": "Mazan, Vaucluse, 10 décembre 2026",
+      "texte": "Une matinée très intéressante, ludique, dynamique, bien encadrée et riche de connaissances. Merci beaucoup pour ce très bon moment.",
+      "rallye": true
     },
     {
       "prenom": "Vasvija",
@@ -50,16 +106,65 @@
       "texte": "Recevoir ces jeux, c'est recevoir bien plus que des boîtes et des pions. C'est offrir aux enfants et aux apprenants de la langue française des occasions d'apprendre, de partager et de jouer ensemble. Une belle chaîne de solidarité qui traverse les frontières."
     },
     {
+      "prenom": "Florine Benedetto",
+      "qualite": "professeure CM1/CM2",
+      "contexte": "Carpentras, Vaucluse, 8 décembre 2026",
+      "texte": "Activités très intéressantes qui permettront de poursuivre notre programme d'histoire dans les meilleures conditions ! Discussions très intéressantes aussi. Les 2 h me semblent indispensables.",
+      "rallye": true
+    },
+    {
       "prenom": "Émilie",
       "qualite": "enseignante et maître formatrice",
       "contexte": "2025",
       "texte": "Ces jeux reconditionnés sont de véritables outils de transmission. Ils permettent de développer la coopération, l'imagination et les apprentissages, tout en rappelant aux enfants que les objets ont de la valeur et méritent qu'on en prenne soin."
     },
     {
+      "prenom": "Sylvie Juglanet",
+      "qualite": "professeure CM2",
+      "contexte": "Carpentras, Vaucluse, 8 décembre 2026",
+      "texte": "Activités indispensables pour nos jeunes ! Matinée très intéressante où les élèves ont bien participé. À moi de prendre le relais en classe. Merci !",
+      "rallye": true
+    },
+    {
       "prenom": "Partenaire mécène matériel",
       "qualite": "",
       "contexte": "Avignon, 2024",
       "texte": "Ce qui nous a convaincus, c'est la capacité de Graines de Cabane à transformer un geste simple, donner un jeu, en une aventure collective qui dépasse les frontières. Des milliers de jeux sauvés, reconditionnés et déjà diffusés dans 15 pays : voilà un engagement qui a du sens !"
+    },
+    {
+      "prenom": "Daniel Bazin",
+      "qualite": "intervenant FLE et membre du CA du centre social Tricadou",
+      "contexte": "Carpentras, Vaucluse, 7 décembre 2026",
+      "texte": "Quelle matinée incroyable passée ensemble ! Merci beaucoup Sabine, tu nous aides énormément à inculquer les valeurs de la République française à nos apprenants. Nous allons reprendre tous ces contenus dans l'animation de nos ateliers socio-culturels.",
+      "rallye": true
+    },
+    {
+      "prenom": "Chantal Bazin",
+      "qualite": "intervenante FLE au centre social Tricadou",
+      "contexte": "Carpentras, Vaucluse, 7 décembre 2026",
+      "texte": "Merci Sabine pour nous avoir appris ces belles références sur la laïcité. Nos apprenantes en FLE ont toutes apprécié tes démonstrations ! Merci encore et peut-être à nous revoir au Tricadou !",
+      "rallye": true
+    },
+    {
+      "prenom": "Valérie Dru",
+      "qualite": "professeure CM1/CM2",
+      "contexte": "Carpentras, Vaucluse, 4 décembre 2026",
+      "texte": "Apprendre en s'amusant. Deuxième année, et toujours un réel engouement ! J'espère à l'année prochaine !",
+      "rallye": true
+    },
+    {
+      "prenom": "Jean-Michel",
+      "qualite": "professeur CM2",
+      "contexte": "Carpentras, Vaucluse, 3 décembre 2026",
+      "texte": "Très bon jeu qui a su divertir tout le monde avec des surprises très complètes. Une façon d'apprendre qui assure l'apprentissage et qu'on n'oublie pas.",
+      "rallye": true
+    },
+    {
+      "prenom": "Maëlle Dassonville",
+      "qualite": "professeure CM1/CM2",
+      "contexte": "Carpentras, Vaucluse, 3 décembre 2026",
+      "texte": "Merci pour ce superbe jeu qui a séduit tout le monde (élèves et adultes). Bel apport pédagogique en plus du versant ludique.",
+      "rallye": true
     }
   ]
 }

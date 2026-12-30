@@ -70,6 +70,9 @@ const I = {
   download: '<path d="M12 3.5v12M7 11l5 5 5-5M4.5 20.5h15"/>',
   boat: '<path d="M3 17.5h18l-2.5 3.5h-13zM12 3v12M12 3l6.5 11H12M12 6L6.5 14H12"/>',
   scale: '<path d="M12 3.5v17M5 20.5h14M5.5 7.5h13M5.5 7.5L3 13.5a3 3 0 0 0 5 0zM18.5 7.5L16 13.5a3 3 0 0 0 5 0z"/>',
+  chevron: '<path d="M6 9l6 6 6-6"/>',
+  news: '<path d="M4 5h13v13.5a1.5 1.5 0 0 0 3 0V9h-3"/><path d="M4 5v13a2 2 0 0 0 2 2h12.5M7 9h7M7 12.5h7M7 16h4"/>',
+  radio: '<rect x="3" y="8.5" width="18" height="12" rx="3"/><path d="M6.5 8.5L17 3.5M13.5 12.5H18M13.5 16H18"/><circle cx="8.5" cy="14.5" r="2.6"/>',
   idea: '<path d="M12 2.5v2M4.6 5.6l1.4 1.4M19.4 5.6L18 7M2.5 12.5h2M19.5 12.5h2"/><path d="M8 15.5a5 5 0 1 1 8 0c-.8.9-1 1.6-1 2.5H9c0-.9-.2-1.6-1-2.5zM9.5 21h5"/>'
 };
 const icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[name] || I.dice}</svg>`;
@@ -111,7 +114,23 @@ const NAV = [
   ['contact', 'contact.html', 'Contact']
 ];
 
-const header = (active) => `
+// Sous-menus : s'ouvrent au clic sur l'onglet
+const SUBNAV = {
+  animations: [
+    ['animations.html#pour-chacun', 'Des animations pour chacun'],
+    ['animations.html#formats', "4 formats d'animation"],
+    ['rallyes-escape-game.html', 'Les Rallyes et Escape Game']
+  ]
+};
+const navItem = ([k, href, label], active, slug) => {
+  const cur = k === active ? ' aria-current="page"' : '';
+  const sub = SUBNAV[k];
+  if (!sub) return `<li><a href="${href}"${cur}>${label}</a></li>`;
+  return `<li class="has-sub"><a href="${href}"${cur} data-sub-toggle="sous-menu-${k}">${label}${icon('chevron', 'chev')}</a>
+          <ul class="sub-nav" id="sous-menu-${k}">${sub.map(([h, l]) => `<li><a href="${h}"${h === slug + '.html' ? ' class="is-current"' : ''}>${l}</a></li>`).join('')}</ul></li>`;
+};
+
+const header = (active, slug) => `
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header" data-header>
   <div class="container header-inner">
@@ -120,7 +139,7 @@ const header = (active) => `
     </a>
     <nav class="main-nav" id="menu-principal" aria-label="Menu principal" data-nav>
       <ul>
-        ${NAV.map(([k, href, label]) => `<li><a href="${href}"${k === active ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n        ')}
+        ${NAV.map((n) => navItem(n, active, slug)).join('\n        ')}
         <li class="nav-cta-mobile"><a href="contact.html">Nous contacter</a></li>
       </ul>
     </nav>
@@ -161,9 +180,11 @@ const footer = () => `
         <h2>Le site</h2>
         <ul>
           ${NAV.map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
+          <li><a href="rallyes-escape-game.html">Rallyes et Escape Game</a></li>
           <li><a href="seconde-vie.html">Seconde vie des jeux</a></li>
           <li><a href="ambassadeur.html">Devenir ambassadeur</a></li>
           <li><a href="point-de-recolte.html">Devenir point de récolte</a></li>
+          <li><a href="presse.html">Le coin presse</a></li>
         </ul>
       </div>
     </div>
@@ -224,6 +245,26 @@ function worldMap(opts = '') {
 const honeypot = `<p class="hp"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>`;
 const piece = (type, color, style) => `<div class="piece" data-parallax style="${style}">${PIECES[type](color)}</div>`;
 
+/* Photos d'une catégorie de la galerie (les n premières) */
+function photosGrid(cat, n) {
+  const photos = readJSON('galerie.json').photos.filter((p) => p.categorie === cat).slice(0, Number(n));
+  return `<div class="anim-photos anim-photos--4" data-stagger>${photos.map((p) => `<a class="anim-photo reveal" href="${p.src}" data-lightbox="${cat}" data-caption="${esc(p.alt)}"><img src="${p.vignette || p.src}" width="${p.largeur}" height="${p.hauteur}" alt="${esc(p.alt)}" loading="lazy"></a>`).join('')}</div>`;
+}
+/* Témoignages marqués "rallye": true */
+function avisRallye() {
+  const t = readJSON('temoignages.json').temoignages.filter((x) => x.rallye);
+  return `<div class="avis-grid">${t.map((x) => `<figure class="card avis"><blockquote>${esc(x.texte)}</blockquote><figcaption><strong>${esc(x.prenom)}</strong>${esc([x.qualite, x.contexte].filter(Boolean).join(', '))}</figcaption></figure>`).join('')}</div>`;
+}
+/* Revue de presse, du plus récent au plus ancien */
+function presseListe() {
+  const art = readJSON('presse.json').articles.slice().sort((a, b) => b.tri.localeCompare(a.tri));
+  return `<ul class="presse">${art.map((a) => {
+    const attrs = a.image ? `href="${esc(a.image)}" data-lightbox="presse" data-caption="${esc(a.titre)} (${esc(a.media)}, ${esc(a.date)})"` : `href="${esc(a.lien)}" target="_blank" rel="noopener"`;
+    const action = a.image ? "Lire l'article" : a.type === 'radio' ? "Écouter l'interview (nouvel onglet)" : 'Ouvrir le lien (nouvel onglet)';
+    return `<li class="reveal"><a class="presse-item" ${attrs}><time datetime="${a.tri}">${esc(a.date)}</time><span class="presse-txt"><strong>${esc(a.titre)}</strong><small>${esc(a.media)}</small><em>${icon(a.type === 'radio' ? 'radio' : 'news')}${action}</em></span></a></li>`;
+  }).join('')}</ul>`;
+}
+
 /* Rendez-vous de l'agenda au format Event de schema.org (lisible par Google) */
 function eventsLD() {
   const a = readJSON('agenda.json');
@@ -238,6 +279,7 @@ function eventsLD() {
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: place(lieu),
       organizer: { '@type': 'Organization', name: 'Graines de Cabane', url: SITE_URL + '/' }, image: SITE_URL + '/images/og-graines-de-cabane.jpg',
       description: e.description || (e.type === 'permanence' ? 'Permanence ludique de Graines de Cabane : jeux pour tous les âges, espace tout-petits, café et thème du samedi.' : e.titre) };
+    if (e.points) ev.description = [e.description, ...e.points].filter(Boolean).join('. ') + '.';
     if (e.affiche) ev.image = SITE_URL + '/' + e.affiche;
     return ev;
   });
@@ -276,7 +318,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 <script src="js/main.js?v=${V_JS}" defer></script>
 </head>
 <body class="page-${meta.slug}">
-${header(meta.nav)}
+${header(meta.nav, meta.slug)}
 <main id="contenu" tabindex="-1">
 ${body}
 </main>
@@ -286,8 +328,10 @@ ${footer()}
 `;
 }
 
+// Espaces insécables avant » ! ? ; : dans les textes (jamais dans les balises)
+const nbsp = (html) => html.replace(/>([^<]+)(?=<)/g, (_, t) => '>' + t.replace(/ ([»!?;:])/g, '\u00a0$1').replace(/« /g, '«\u00a0'));
 function render(content) {
-  return content
+  return nbsp(content
     .replace(/\{\{icon:([a-z]+)(?::([\w-]+))?\}\}/g, (_, n, c) => icon(n, c || ''))
     .replace(/\{\{decor:(\w)\}\}/g, (_, v) => decor(v))
     .replace(/\{\{wave:([^}|]+)(\|bottom)?\}\}/g, (_, c, b) => wave(c, !!b))
@@ -297,8 +341,11 @@ function render(content) {
     .replace(/\{\{grands-jeux-choices\}\}/g, gamesChoices)
     .replace(/\{\{lieux-list\}\}/g, lieuxList)
     .replace(/\{\{world-map(?::([^}]*))?\}\}/g, (_, o) => worldMap(o || ''))
+    .replace(/\{\{photos:([\w-]+):(\d+)\}\}/g, (_, c, n) => photosGrid(c, n))
+    .replace(/\{\{avis-rallye\}\}/g, avisRallye)
+    .replace(/\{\{presse-liste\}\}/g, presseListe)
     .replace(/\{\{honeypot\}\}/g, honeypot)
-    .replace(/\{\{nb-jeux\}\}/g, () => String(readJSON('grands-jeux.json').jeux.length));
+    .replace(/\{\{nb-jeux\}\}/g, () => String(readJSON('grands-jeux.json').jeux.length)));
 }
 
 /* ---------- Construction ---------- */

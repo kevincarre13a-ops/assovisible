@@ -1,0 +1,37 @@
+{
+  "_aide": "Le coin presse. Le classement se fait tout seul, du plus récent au plus ancien, d'après 'tri' (AAAA-MM-JJ). 'date' = date affichée. Mettre 'image' pour un article scanné, ou 'lien' pour une radio, une vidéo ou un article en ligne.",
+  "articles": [
+    {
+      "tri": "2026-12-16",
+      "date": "16 décembre 2026",
+      "titre": "À Saint-Vincent-de-Tyrosse, les jeux retrouvent une seconde vie",
+      "media": "ici Gascogne, L'éco d'ici dans les Landes",
+      "type": "radio",
+      "lien": "https://www.radiofrance.fr/ici/podcasts/l-eco-d-ici-dans-les-landes/a-saint-vincent-de-tyrosse-les-jeux-retrouvent-une-seconde-vie-7501427"
+    },
+    {
+      "tri": "2024-05-29",
+      "date": "Mai 2024",
+      "titre": "150 enfants au château Pamard pour la Journée mondiale du jeu",
+      "media": "Le Dauphiné Libéré, Sorgues",
+      "type": "presse",
+      "image": "images/presse/2024-05-sorgues-150-enfants.jpg"
+    },
+    {
+      "tri": "2023-06-10",
+      "date": "10 juin 2023",
+      "titre": "La journée mondiale du jeu réunit 140 enfants au château",
+      "media": "Vaucluse Matin, Sorgues",
+      "type": "presse",
+      "image": "images/presse/2023-06-10-sorgues-140-enfants.jpg"
+    },
+    {
+      "tri": "2021-07-29",
+      "date": "29 juillet 2021",
+      "titre": "Quartiers d'été : gros succès des rencontres jeux de Graines de Cabane et du TRP",
+      "media": "Le Dauphiné Libéré",
+      "type": "presse",
+      "image": "images/presse/2021-07-29-quartiers-d-ete.jpg"
+    }
+  ]
+}

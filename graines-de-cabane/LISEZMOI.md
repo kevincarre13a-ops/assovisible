@@ -52,6 +52,7 @@ cartes, le calendrier, la liste « À venir » et les archives se calculent avec
 { "prenom": "Justine", "qualite": "maman", "contexte": "Tyrosse, septembre 2026", "texte": "Un vrai moment…" }
 ```
 
+Ajoutez `"rallye": true` pour qu'un témoignage apparaisse aussi sur la page Rallyes et Escape Game.
 Ils défilent dans l'ordre du fichier. Ajoutez, retirez ou réordonnez librement.
 
 ### Les lieux de récolte : `lieux-recolte.json`
@@ -87,8 +88,19 @@ formulaire de location sont générées à partir de ce fichier.
 { "src": "images/galerie/fete-magescq-1.jpg", "alt": "Grands jeux en bois à la fête de Magescq", "categorie": "animations" }
 ```
 
-Catégories : `permanences`, `animations`, `grands-jeux`, `collecte`, `monde`. Tant qu'une catégorie n'a
+Catégories : `permanences`, `animations`, `grands-jeux`, `collecte`, `monde`, `rallyes`. Tant qu'une catégorie n'a
 pas de photo, des cases illustrées « Photos bientôt en ligne » s'affichent.
+
+### Le coin presse : `presse.json`
+
+```json
+{ "tri": "2026-12-16", "date": "16 décembre 2026", "titre": "Titre de l'article", "media": "Nom du journal", "type": "presse", "image": "images/presse/fichier.jpg" }
+```
+
+`image` pour un article scanné (à déposer dans `static/images/presse/`), ou `lien` avec `"type": "radio"` pour un podcast.
+Le classement du plus récent au plus ancien se fait tout seul d'après `tri`.
+
+Dans l'agenda, un rendez-vous peut aussi avoir une liste `points` (programme détaillé) et un `lien` (`texte` et `url`).
 
 ### Les affiches programme : `affiches.json`
 
