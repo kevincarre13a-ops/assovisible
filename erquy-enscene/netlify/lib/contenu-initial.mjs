@@ -77,7 +77,7 @@ export default {
       "accroche": "Condamner ou acquitter ? C'est vous, le jury, qui décidez.",
       "texte": "Le 26 septembre 2024, Laura Koch, pilote de chasse de l'armée allemande, abat un avion de ligne détourné par un terroriste. Le pirate de l'air menaçait d'écraser l'appareil sur un stade où 70 000 personnes assistaient à un match international. Laura Koch a choisi de désobéir à sa hiérarchie et de tirer. Avait-elle le droit de sacrifier les 164 occupants de l'avion pour sauver les spectateurs du stade ? Sur la scène transformée en salle d'audience, vous entendrez les témoins, la partie civile, la défense et l'avocat général, avant de voter en votre âme et conscience. Un évènement théâtral singulier, joué dans le monde entier.",
       "distribution": "Texte : Ferdinand von Schirach, traduction de Michel Deutsch (L'Arche, éditeur et agence théâtrale)\nCompagnie : Hercub'\nAvec : Michel Burstin, Frédéric Jeannot, Céline Martin-Sisteron, Bruno Rochette, Sylvie Rolland, Johanne Thibaut et Laëtitia Leroy\nMise en scène : M. Burstin, B. Rochette, S. Rolland",
-      "teaser": "",
+      "teaser": "D5bamHw-KyE",
       "critiques": [
         {
           "texte": "Une réflexion passionnante sur les démocraties face au terrorisme",
@@ -390,7 +390,7 @@ export default {
     "helloasso": "https://www.helloasso.com/associations/erquy-en-scene",
     "facebook": "https://www.facebook.com/erquy.enscene",
     "instagram": "",
-    "directeur": ""
+    "directeur": "Frédéric Bisson"
   },
   "fonds": {
     "accueil": "",
