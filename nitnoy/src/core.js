@@ -89,7 +89,7 @@ const KEY = 'nitnoy.v2', KEY_V1 = 'nitnoy.v1';
 const fresh = () => ({
   v: 2, name: 'Kevin', xp: 0, streak: { count: 0, last: null, best: 0 }, days: {}, lessons: {}, talks: {}, items: {}, fav: {},
   best: { quick: 0, numbers: 0 }, badges: {},
-  settings: { gender: 'm', rom: true, fr: true, autoplay: true, rate: 0.9, voice: '', sfx: true, speak: true, goal: 1 }
+  settings: { gender: 'm', rom: true, fr: true, autoplay: true, rate: 0.9, voice: '', source: 'rec', sfx: true, speak: true, goal: 1 }
 });
 let S = fresh();
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -124,7 +124,50 @@ function load() {
   if (raw) { try { S = migrateV1(JSON.parse(raw)); save(); return; } catch (e) {} }
   S = fresh();
 }
-function save() { store.set(KEY, JSON.stringify(S)); }
+function save() { S.at = Date.now(); store.set(KEY, JSON.stringify(S)); Cloud.push(); }
+
+/* ---------- progress kept in the Claude account, when the page runs as a Claude artifact ---------- */
+const Cloud = (() => {
+  let doc = null, ready = false, bootAt = 0, sentAt = 0, timer = null, busy = false, again = false, listeners = [];
+  const tell = () => listeners.forEach(f => { try { f(); } catch (e) {} });
+  const idle = () => typeof overlay !== 'undefined' && overlay.hidden && modal.hidden;
+  function adopt(o, at) {
+    if (!idle()) return setTimeout(() => adopt(o, at), 1500);
+    if ((S.at || 0) > bootAt && Object.keys(S.lessons).length >= Object.keys(o.lessons || {}).length) return;   /* this phone moved on meanwhile */
+    S = normalise(o); S.at = at; sentAt = at; store.set(KEY, JSON.stringify(S)); render(); toast('Progress loaded from your Claude account');
+  }
+  async function init() {
+    bootAt = S.at || 0;
+    try {
+      if (!window.claude || typeof window.claude.use !== 'function') return;
+      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db || !user) return;
+      const id = await user.id(); if (!id) return;
+      const d = db.doc('data/users/' + id + '/progress');
+      for (let k = 0; k < 3 && !ready; k++) {
+        const snap = await d.get();
+        if (snap.exists) {
+          const v = snap.data() || {}; let o = null; try { o = JSON.parse(v.json); } catch (e) {}
+          sentAt = Number(v.at) || 0;
+          if (o && typeof o === 'object' && sentAt > bootAt) adopt(o, sentAt);
+          ready = true;
+        } else if (!(snap.metadata && snap.metadata.fromCache)) ready = true;
+        else await new Promise(r => setTimeout(r, 4000));
+      }
+      if (!ready) return;
+      doc = d; tell(); push();
+    } catch (e) {}
+  }
+  async function write() {
+    if (busy) { again = true; return; }
+    if (!doc || !S.at || S.at <= sentAt) return;
+    busy = true; const at = S.at;
+    try { await doc.set({ json: JSON.stringify(S), at }); sentAt = at; } catch (e) {}
+    busy = false; if (again) { again = false; write(); }
+  }
+  function push() { if (!ready || !doc) return; clearTimeout(timer); timer = setTimeout(write, 2500); }
+  return { init, push, get on() { return !!doc; }, onChange: f => listeners.push(f) };
+})();
 const b64 = { enc: s => btoa(unescape(encodeURIComponent(s))), dec: s => decodeURIComponent(escape(atob(s))) };
 function exportCode() { return 'NITNOY2.' + b64.enc(JSON.stringify(S)); }
 function importCode(code) {
@@ -218,7 +261,67 @@ function numParts(n) {
 const numToThai = n => numParts(n).map(p => p[0]).join('');
 const numToRoman = n => numParts(n).map(p => p[1]).join('-');
 
-/* ---------- voice (text to speech) ---------- */
+/* ---------- recorded voice: real audio clips shipped with the app ---------- */
+const Clips = (() => {
+  /* NITNOY_NO_CLIPS is set by the tests of the phone voice */
+  const has = !window.NITNOY_NO_CLIPS && typeof AUDIO_CLIPS !== 'undefined' && typeof AUDIO_PACKS !== 'undefined' && typeof fetch === 'function' && typeof Blob !== 'undefined' && typeof Audio !== 'undefined';
+  const packs = {}, maxLen = has ? Object.keys(AUDIO_CLIPS).reduce((m, k) => Math.max(m, k.length), 0) : 0;
+  let el = null, url = null, token = 0, failed = 0, primed = false, pending = null, warmed = false;
+  const SILENCE = 'data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  function audio() { if (!el) { el = new Audio(); el.preload = 'auto'; } return el; }
+  function pack(i) {
+    if (!packs[i]) packs[i] = fetch('audio/' + AUDIO_PACKS[i] + '.mp3').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .catch(e => { delete packs[i]; failed++; throw e; });
+    return packs[i];
+  }
+  /* A text with no clip of its own is said with the clips of its parts: 4,321 = four thousand + three hundred + twenty-one. */
+  function parts(text) {
+    text = String(text || '').replace(/\s+/g, '');
+    if (!has || !text) return null;
+    if (AUDIO_CLIPS[text]) return [text];
+    const n = text.length, best = new Array(n + 1).fill(null); best[0] = [];
+    for (let i = 0; i < n; i++) {
+      if (!best[i]) continue;
+      for (let j = Math.min(n, i + maxLen); j > i; j--) {
+        const k = text.slice(i, j);
+        if (AUDIO_CLIPS[k] && (!best[j] || best[j].length > best[i].length + 1)) best[j] = best[i].concat(k);
+      }
+    }
+    return best[n] && best[n].length <= 8 ? best[n] : null;
+  }
+  const can = text => !!parts(text);
+  /* call inside the first tap: phones only let a page play sound once the player was started by a touch */
+  function prime() { if (!has || primed) return; primed = true; try { const a = audio(); a.src = SILENCE; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  function stop() { token++; if (pending) pending(false); if (el) { try { el.pause(); } catch (e) {} } }
+  /* fetch every pack quietly, one after the other, so later lessons answer at once and work offline for this visit */
+  async function warm() { if (!has || warmed) return; warmed = true; for (let i = 0; i < AUDIO_PACKS.length; i++) { try { await pack(i); } catch (e) {} } }
+  function preload(texts) { if (!has) return; const seen = {}; (texts || []).forEach(t => (parts(t) || []).forEach(k => { const i = AUDIO_CLIPS[k][0]; if (!seen[i]) { seen[i] = 1; pack(i).catch(() => {}); } })); }
+  async function play(text, rate) {
+    const ks = parts(text); if (!ks) return false;
+    const my = ++token;
+    try {
+      const bufs = await Promise.all(ks.map(k => pack(AUDIO_CLIPS[k][0])));
+      if (my !== token) return false;
+      const blob = new Blob(ks.map((k, i) => { const c = AUDIO_CLIPS[k]; return bufs[i].slice(c[1], c[1] + c[2]); }), { type: 'audio/mpeg' });
+      if (pending) pending(false);
+      const a = audio(); try { a.pause(); } catch (e) {}
+      if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+      url = URL.createObjectURL(blob); a.src = url;
+      try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+      a.defaultPlaybackRate = rate || 1; a.playbackRate = rate || 1;
+      return await new Promise(res => {
+        let done = false; const timer = setTimeout(() => fin(false), 20000);
+        const onEnd = () => fin(true), onErr = () => fin(false);
+        function fin(v) { if (done) return; done = true; clearTimeout(timer); if (pending === fin) pending = null; a.removeEventListener('ended', onEnd); a.removeEventListener('error', onErr); res(v); }
+        pending = fin; a.addEventListener('ended', onEnd); a.addEventListener('error', onErr);
+        const p = a.play(); if (p && p.catch) p.catch(() => fin(false));
+      });
+    } catch (e) { return false; }
+  }
+  return { has, can, play, stop, prime, preload, warm, parts, get failed() { return failed; } };
+})();
+
+/* ---------- voice: recorded clips first, the voice of the phone as a spare ---------- */
 const Voice = (() => {
   const ok = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
   let voices = [], token = 0, keep = null, unlocked = false, listeners = [];
@@ -244,11 +347,13 @@ const Voice = (() => {
   function best() { const t = ranked(); if (!t.length) return null; return t.find(v => v.voiceURI === S.settings.voice) || t[0]; }
   function english() { return voices.filter(v => /^en[-_]/i.test(v.lang || '')).sort((a, b) => score(b) - score(a))[0] || null; }
   let broken = false;
-  /* ok = a Thai voice is installed. none = no Thai voice. unknown = the phone did not list its voices (we still try). */
-  function status() { if (!ok) return 'unsupported'; if (thai().length && !broken) return 'ok'; return (voices.length || broken) ? 'none' : 'unknown'; }
-  function unlock() { if (!ok || unlocked) return; unlocked = true; if (!voices.length) refresh(); }
-  function stop() { token++; if (ok) { try { speechSynthesis.cancel(); } catch (e) {} } }
-  function say(text, opt = {}) {
+  const recorded = () => Clips.has && S.settings.source !== 'phone';
+  /* the voice of the phone. ok = a Thai voice is installed. none = no Thai voice. unknown = the phone did not list its voices (we still try). */
+  function phoneStatus() { if (!ok) return 'unsupported'; if (thai().length && !broken) return 'ok'; return (voices.length || broken) ? 'none' : 'unknown'; }
+  function status() { return recorded() ? 'ok' : phoneStatus(); }
+  function unlock() { Clips.prime(); if (recorded()) setTimeout(Clips.warm, 1200); if (!ok || unlocked) return; unlocked = true; if (!voices.length) refresh(); }
+  function stop() { token++; Clips.stop(); if (ok) { try { speechSynthesis.cancel(); } catch (e) {} } }
+  function synth(text, opt = {}) {
     return new Promise(res => {
       if (!ok || !text) return res(false);
       const my = ++token; let done = false, timer = null;
@@ -274,8 +379,23 @@ const Voice = (() => {
       setTimeout(go, 90);
     });
   }
+  /* the slider goes from 0.6 to 1.1 and 0.9 is the natural speed of the recordings */
+  const clipRate = opt => opt && opt.slow ? 0.68 : Math.max(0.6, Math.min(1.25, (S.settings.rate || 0.9) / 0.9));
+  async function say(text, opt = {}) {
+    if (!text) return false;
+    const thaiLang = !opt.lang || opt.lang === 'th-TH';
+    if (thaiLang && recorded() && Clips.can(text)) {
+      if (ok) { try { speechSynthesis.cancel(); } catch (e) {} }
+      const my = ++token, done = await Clips.play(text, clipRate(opt));
+      if (done || my !== token) return done;
+      /* the recording could not play (no network for the first download?): let the phone try */
+    }
+    if (!thaiLang && !english()) return false;   /* no English voice here: skip at once instead of waiting */
+    return synth(text, opt);
+  }
   const thaiText = th => joinTh(th);
-  return { ok, status, best, ranked, say, stop, unlock, thaiText, onChange: f => listeners.push(f),
+  return { ok, status, phoneStatus, recorded, best, ranked, say, stop, unlock, thaiText, onChange: f => listeners.push(f),
+    preload: ths => Clips.preload((ths || []).map(joinTh)),
     th: (th, opt) => say(thaiText(th), opt), en: (t, opt) => say(t, Object.assign({ lang: 'en-US', rate: 1 }, opt || {})) };
 })();
 

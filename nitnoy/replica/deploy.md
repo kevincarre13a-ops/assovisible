@@ -33,3 +33,20 @@
 ## Not done on purpose
 
 No domain bought, no store listing, no account system. Kevin says go before any of that.
+
+## v2.1 release (2027-01-01): recorded voice, Claude artifact first
+
+Why: on the phone, tapping Listen gave no sound. The app relied on the Thai voice of the device, and the Claude app has none.
+
+- Every Thai text now has a recorded clip: 965 clips in 19 packs (`audio/*.mp3`, 5.3 MB), built by `python3 tools/make_audio.py` (Google Translate voice through gTTS). Numbers with no clip of their own are glued from parts. The voice of the phone stays as a spare (Settings, Voice used).
+- The artifact declares `db` and `user`: progress is saved in the private path `data/users/<id>/progress` of the viewer and follows them across devices. The backup code still works.
+- Published to the artifact only (version `1798792302-954b`, index.html plus the 19 packs). Netlify was NOT redeployed, on Kevin's request, and still serves v2 without the recorded voice.
+
+| check | result |
+| --- | --- |
+| recorded voice (`node e2e/audio.e2e.cjs`, browser with no speech synthesis) | 20 passed: all 965 clips decode, every word, phrase and line has a sound for both genders, 0 to 9,999 covered |
+| account sync (`node e2e/cloud.e2e.cjs`, fake Claude runtime) | 8 passed |
+| e2e (`node e2e/nitnoy.e2e.cjs`, phone voice path) | 76 passed |
+| stress (`node e2e/stress.cjs`) | 3204 steps, 18/18 conversations, 0 problems |
+
+Not tested here: the page inside the real Claude frame on a phone (needs Kevin's login). The microphone is not offered by the Claude mobile apps, so speaking steps are listen-and-repeat there.

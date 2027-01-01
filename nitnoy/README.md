@@ -40,3 +40,7 @@ Every speaking step can be skipped.
 
 Saved in `localStorage` (`nitnoy.v2`, migrated from `nitnoy.v1`). Settings has a backup
 code to copy to another phone; old `NITNOY1.` codes still import.
+
+## Recorded voice (v2.1)
+
+Sound no longer depends on the phone. `tools/make_audio.py` builds `audio/<topic>.mp3` (clips glued end to end) and `src/audio-index.js` (text to byte range). Run it again after changing Thai text in `src/content.js`, then `python3 build.py`. Tests: `node e2e/audio.e2e.cjs` and `node e2e/cloud.e2e.cjs`.

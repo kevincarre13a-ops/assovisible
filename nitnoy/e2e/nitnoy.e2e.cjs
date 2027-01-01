@@ -16,6 +16,7 @@ const ok = (c, name, extra = '') => { if (c) { pass++; } else { fail++; fails.pu
 
 /* what the fake browser speech layer looks like */
 function mocks(opt) {
+  window.NITNOY_NO_CLIPS = !opt.clips;
   window.__spoken = [];
   if (opt.tts !== 'off') {
     const voices = opt.tts === 'nothai' ? [{ name: 'Samantha', lang: 'en-US', voiceURI: 'sam', localService: true }]

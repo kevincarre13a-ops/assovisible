@@ -192,10 +192,10 @@ function voiceHelp() {
   return h('ol', { class: 'steps' }, steps.map(s => h('li', null, s)));
 }
 function openSettings() {
-  const st = Voice.status(), voices = Voice.ranked(), cur = Voice.best();
-  const mode = Mic.mode();
-  const statusLine = st === 'ok' ? `Thai voice ready: ${cur ? cur.name : ''}` : st === 'unknown' ? 'Checking the voices of this device… Tap Test.' : st === 'none' ? 'No Thai voice is installed on this device.' : 'This browser cannot speak.';
-  const sel = voices.length > 1 ? h('select', { id: 'voice-select', 'aria-label': 'Thai voice' }, voices.map(v => h('option', { value: v.voiceURI, selected: cur && v.voiceURI === cur.voiceURI ? true : null }, v.name))) : null;
+  const rec = Voice.recorded(), st = Voice.status(), voices = Voice.ranked(), cur = Voice.best();
+  const mode = Mic.mode(), framed = window.top !== window;
+  const statusLine = rec ? 'Recorded Thai voice: ready. It works on every phone.' : st === 'ok' ? `Thai voice ready: ${cur ? cur.name : ''}` : st === 'unknown' ? 'Checking the voices of this device… Tap Test.' : st === 'none' ? 'No Thai voice is installed on this device.' : 'This browser cannot speak.';
+  const sel = !rec && voices.length > 1 ? h('select', { id: 'voice-select', 'aria-label': 'Thai voice' }, voices.map(v => h('option', { value: v.voiceURI, selected: cur && v.voiceURI === cur.voiceURI ? true : null }, v.name))) : null;
   if (sel) sel.addEventListener('change', () => { S.settings.voice = sel.value; save(); Voice.th('สวัสดีครับ'); });
   const rate = h('input', { type: 'range', min: '0.6', max: '1.1', step: '0.05', value: String(S.settings.rate), id: 'rate', 'aria-label': 'Voice speed' });
   rate.addEventListener('change', () => { S.settings.rate = Number(rate.value); save(); Voice.th('สบายดีไหมครับ'); });
@@ -221,8 +221,9 @@ function openSettings() {
     sel ? h('label', { class: 'set-row', for: 'voice-select' }, h('span', null, h('b', null, 'Voice')), sel) : null,
     h('label', { class: 'set-row', for: 'rate' }, h('span', null, h('b', null, 'Speed')), rate),
     h('div', { class: 'sheet-btns row' }, h('button', { class: 'btn soft small', id: 'voice-test', onclick: () => Voice.th('สวัสดีครับ ผมชื่อเควิน ผมอยู่ที่เชียงใหม่') }, 'Test the voice'), h('button', { class: 'btn soft small', onclick: () => Voice.th('สวัสดีครับ ผมชื่อเควิน', { slow: true }) }, 'Test slowly')),
-    st !== 'ok' ? h('div', { class: 'note' }, h('b', null, 'How to get the Thai voice'), voiceHelp()) : h('p', { class: 'muted small' }, 'Want a nicer voice? Your device may offer an "Enhanced" Thai voice to download.'),
-    st !== 'ok' ? null : h('details', null, h('summary', null, 'Voice sounds bad or silent?'), voiceHelp()),
+    Clips.has ? h('div', { class: 'set-row' }, h('span', null, h('b', null, 'Voice used'), h('span', { class: 'muted' }, 'Recorded is the safe choice')), h('div', { class: 'seg' }, [['rec', 'Recorded'], ['phone', 'Phone']].map(([v, label]) => h('button', { class: (S.settings.source === 'phone' ? 'phone' : 'rec') === v ? 'on' : '', 'data-source': v, onclick: () => { S.settings.source = v; save(); Voice.stop(); openSettings(); } }, label)))) : null,
+    rec ? h('details', null, h('summary', null, 'No sound?'), h('ol', { class: 'steps' }, h('li', null, 'Turn the media volume up with the side buttons'), h('li', null, 'Tap "Test the voice" once more: the first sound needs a tap'), h('li', null, 'The first time, each topic downloads its sounds: wait two seconds with internet on'), h('li', null, 'Close the page and open it again')))
+      : st !== 'ok' ? h('div', { class: 'note' }, h('b', null, 'How to get the Thai voice'), voiceHelp()) : h('details', null, h('summary', null, 'Voice sounds bad or silent?'), voiceHelp()),
     toggleRow('Play audio automatically', 'Each new card speaks by itself', 'autoplay'),
 
     h('h3', null, 'Speaking'),
@@ -235,18 +236,18 @@ function openSettings() {
     toggleRow('Sound effects', null, 'sfx'),
 
     h('h3', null, 'Keep my progress'),
-    h('p', { class: 'muted small' }, 'Progress lives on this phone. Copy this code somewhere safe (a note, an email to yourself). Paste it on another phone to continue there.'),
+    h('p', { class: 'muted small', id: 'keep-text' }, Cloud.on ? 'Your progress is saved in your Claude account and follows you on every device where you open Nitnoy in Claude. The code below is a spare copy.' : 'Progress lives on this phone. Copy this code somewhere safe (a note, an email to yourself). Paste it on another phone to continue there.'),
     code,
     h('div', { class: 'sheet-btns row' }, h('button', { class: 'btn soft small', id: 'copy-code', onclick: async () => { code.value = exportCode(); try { await navigator.clipboard.writeText(code.value); toast('Backup code copied'); } catch (e) { code.select(); toast('Select the code and copy it'); } } }, 'Copy my code')),
     paste,
     h('div', { class: 'sheet-btns row' }, h('button', { class: 'btn soft small', id: 'restore', onclick: () => { if (!paste.value.trim()) return toast('Paste a code first'); if (importCode(paste.value)) { toast('Progress restored'); tab = 'today'; closeModal(); } else toast('This code is not valid'); } }, 'Restore from a code')),
 
     h('h3', null, 'On my phone'),
-    standalone ? h('p', { class: 'muted small' }, 'Installed. It also works without internet.') : h('div', { class: 'note' }, h('b', null, 'Install it like an app'), h('ol', { class: 'steps' }, h('li', null, 'iPhone: open in Safari, tap Share, then "Add to Home Screen"'), h('li', null, 'Android: open in Chrome, tap the three dots, then "Add to Home screen"'))),
+    framed ? h('p', { class: 'muted small' }, 'Open Nitnoy from your artifacts in the Claude app. On a computer, Claude can also install it as an app.') : standalone ? h('p', { class: 'muted small' }, 'Installed. It also works without internet.') : h('div', { class: 'note' }, h('b', null, 'Install it like an app'), h('ol', { class: 'steps' }, h('li', null, 'iPhone: open in Safari, tap Share, then "Add to Home Screen"'), h('li', null, 'Android: open in Chrome, tap the three dots, then "Add to Home screen"'))),
 
     h('h3', null, 'Start again'),
     h('div', { class: 'sheet-btns row' }, h('button', { class: 'btn danger small', id: 'reset', onclick: e => { const b = e.currentTarget; if (b.dataset.sure) { store.del(KEY); store.del(KEY_V1); S = fresh(); save(); toast('Progress erased'); tab = 'today'; closeModal(); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to erase everything'; } } }, 'Erase my progress')),
-    h('p', { class: 'muted small center' }, `Nitnoy 2.0 · ${ITEMS.length} words · ${LESSONS.length} lessons`)), 'page');
+    h('p', { class: 'muted small center' }, `Nitnoy 2.1 · ${ITEMS.length} words · ${LESSONS.length} lessons`)), 'page');
 }
 
 /* ---------- start ---------- */
@@ -264,5 +265,7 @@ document.addEventListener('keydown', e => {
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.top === window) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
-window.NITNOY = { get S() { return S; }, set S(v) { S = v; }, get session() { return session; }, quickSeconds: 0, save, load, render, fresh, ITEMS, ITEM, LESSONS, LESSON, TOPICS, PATH, Voice, Mic, numToThai, numToRoman, similarity, normSpeech, bestMatch, exportCode, importCode, adapt, migrateV1, dueItems, learnedItems, startLesson, startReview, startTalk, startOne, dayNum, dayKey, showStep: () => showStep() };
+Cloud.init();
+{ const l = nextLesson(); if (l) Voice.preload(l.items.map(i => i.th)); }
+window.NITNOY = { Clips, Cloud, get S() { return S; }, set S(v) { S = v; }, get session() { return session; }, quickSeconds: 0, save, load, render, fresh, ITEMS, ITEM, LESSONS, LESSON, TOPICS, PATH, Voice, Mic, numToThai, numToRoman, similarity, normSpeech, bestMatch, exportCode, importCode, adapt, migrateV1, dueItems, learnedItems, startLesson, startReview, startTalk, startOne, dayNum, dayKey, showStep: () => showStep() };
 render();
